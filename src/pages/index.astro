@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Compressor from '../components/Compressor.astro';
+
+const steps = [
+  { title: 'Add your video', body: 'Drop it in, paste it, or choose a file. It opens right here in your browser.' },
+  { title: 'Choose how small', body: 'Pick a quality, or tell us the file size you need. Change the resolution if you want to save even more.' },
+  { title: 'Download it', body: 'Check the preview and the new size, then save the smaller video.' },
+];
+
+const features = [
+  {
+    title: 'Your video stays on your device',
+    body: 'Compression runs inside your browser, so there is no upload. Nothing is sent to a server, stored, or seen by anyone else.',
+  },
+  {
+    title: 'No size cap from us',
+    body: "Many online tools stop at a few hundred megabytes unless you pay. We don't set a limit. Your device's memory is the only one.",
+  },
+  {
+    title: 'Free, with no watermark',
+    body: 'No account, no trial, no logo stamped on your video.',
+  },
+  {
+    title: 'You choose the trade-off',
+    body: 'Pick a quality, aim for a file size, or change the resolution, format and frame rate.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is my video uploaded anywhere?',
+    a: 'No. The compressor runs on your own device, inside this page. Your video is never sent over the internet, which is why it works for private footage too.',
+  },
+  {
+    q: 'How long does it take?',
+    a: "Usually much faster than uploading to a website and waiting in a queue. Your device does the work with its own video hardware, so a short clip takes seconds and a long 4K video can take a few minutes. You'll see progress and a time estimate, and you can cancel at any time.",
+  },
+  {
+    q: 'What is the biggest video I can use?',
+    a: "We don't set a limit. Your browser's memory does. Large 4K videos can fail on phones and older laptops. If that happens, choose a lower resolution or try a shorter clip.",
+  },
+  {
+    q: 'Which formats work?',
+    a: 'You can add MP4, MOV, MKV and WebM files. The compressed video is saved as an MP4, which plays almost everywhere. Older formats such as AVI, WMV and FLV are not supported yet.',
+  },
+  {
+    q: 'Will the quality get worse?',
+    a: 'Making a file smaller always involves a trade-off. The Best quality setting is meant to look the same to most people while still saving space. Smallest file saves the most but looks softer.',
+  },
+  {
+    q: 'What is H.265, and should I use it?',
+    a: "H.265 makes smaller files than the default H.264, but some players and browsers can't open them. The option only appears if your device can create H.265 video. Stick with H.264 unless you know where the file will be played.",
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'EZ Video Compressor',
+    url: 'https://ezvideocompressor.com/',
+    description: 'Compress videos in your browser. Nothing is uploaded, and there is no sign-up or watermark.',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  hero
+  title="Video Compressor Online: Make Videos Smaller in Your Browser"
+  description="Compress MP4, MOV, MKV and WebM videos right in your browser. Free, private, no upload, no sign-up and no watermark."
+  schema={schema}
+>
+  <section slot="hero" aria-label="Compress a video" class="mx-auto max-w-6xl px-5 pt-8 pb-0 sm:px-8 sm:pt-14">
+    <h1 class="squeeze-in max-w-5xl text-[clamp(3.25rem,11vw,8.5rem)] leading-[0.92] font-extrabold">
+      Make big videos small.
+    </h1>
+    <p class="mt-6 max-w-xl text-xl text-white/90">
+      Compress video right in your browser. Nothing is uploaded, and there is no sign-up or watermark.
+    </p>
+    <div class="relative z-10 mt-10 -mb-28 sm:-mb-24">
+      <Compressor />
+    </div>
+  </section>
+
+  <div class="mx-auto flex max-w-6xl flex-col gap-28 px-5 pt-44 pb-28 sm:px-8 sm:pt-40">
+    <section aria-labelledby="steps-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="steps-title" class="text-4xl font-bold sm:text-5xl">Three steps. No account.</h2>
+      <ol class="flex flex-col">
+        {
+          steps.map((step, i) => (
+            <li class="grid grid-cols-[3.5rem_1fr] items-baseline gap-4 border-t border-line py-6 first:border-t-0 first:pt-0">
+              <span class="font-display text-5xl font-bold text-cobalt tabular dark:text-butter">{i + 1}</span>
+              <div>
+                <h3 class="text-2xl font-semibold">{step.title}</h3>
+                <p class="mt-1 max-w-prose text-muted">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="why-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="why-title" class="text-4xl font-bold sm:text-5xl">Made for people who just want a smaller file.</h2>
+      <dl class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {
+          features.map((feature) => (
+            <div class="border-t-2 border-cobalt pt-4 dark:border-butter">
+              <dt class="font-display text-xl font-semibold">{feature.title}</dt>
+              <dd class="mt-2 text-muted">{feature.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="faq-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="faq-title" class="text-4xl font-bold sm:text-5xl">Questions</h2>
+      <div class="flex flex-col">
+        {
+          faqs.map((faq) => (
+            <details class="group border-t border-line py-5 last:border-b">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-semibold">
+                {faq.q}
+                <span
+                  aria-hidden="true"
+                  class="text-2xl text-cobalt transition-transform group-open:rotate-45 dark:text-butter"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 max-w-prose text-muted">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Layout>

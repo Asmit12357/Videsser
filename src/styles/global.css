@@ -1,0 +1,146 @@
+@import '@fontsource-variable/bricolage-grotesque/wdth.css';
+@import '@fontsource-variable/figtree/wght.css';
+@import 'tailwindcss';
+
+/* Semantic tokens: flip between light and dark. Brand colors below never change. */
+:root {
+  --bg: #f4f6fd;
+  --fg: #0b1030;
+  --muted: #4a5280;
+  --line: #dde3fa;
+  --card: #ffffff;
+  --card-soft: #eef1fc;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1030;
+    --fg: #f4f6fd;
+    --muted: #a9b2e0;
+    --line: #232b66;
+    --card: #121847;
+    --card-soft: #181f58;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-card-soft: var(--card-soft);
+}
+
+@theme {
+  --color-cobalt: #2338ff;
+  --color-cobalt-deep: #1626c9;
+  --color-ink: #0b1030;
+  --color-paper: #f4f6fd;
+  --color-butter: #ffd84a;
+  --color-mist: #dde3fa;
+  --color-danger: #ff4d4d;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-press: 2rem;
+  --ease-squeeze: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-butter);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  ::selection {
+    background: var(--color-butter);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* The saved space: what the compressed file no longer takes up. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--color-butter) 0 5px,
+      transparent 5px 11px
+    );
+  }
+
+  /* One orchestrated page-load moment: the headline gets squeezed to its final width. */
+  .squeeze-in {
+    font-stretch: 100%;
+    animation: squeeze 1.1s var(--ease-squeeze) 0.15s forwards;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-7 py-3.5 font-semibold text-white transition-colors hover:bg-cobalt-deep disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-5 py-2.5 font-medium text-fg transition-colors hover:bg-card-soft;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-fg;
+  }
+
+  .tile {
+    @apply flex cursor-pointer flex-col gap-0.5 rounded-2xl border-2 border-line bg-card p-4 transition-colors hover:border-cobalt/50 has-checked:border-cobalt has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-butter;
+  }
+}
+
+@keyframes squeeze {
+  from {
+    font-stretch: 100%;
+  }
+  to {
+    font-stretch: 78%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squeeze-in {
+    animation: none;
+    font-stretch: 78%;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

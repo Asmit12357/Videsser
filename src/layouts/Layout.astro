@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+  /** Puts the header on the cobalt band and renders the "hero" slot inside it. */
+  hero?: boolean;
+}
+
+const { title, description, schema = [], hero = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/privacy', label: 'Privacy' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#2338ff" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EZ Video Compressor" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {schema.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-butter focus:px-4 focus:py-2 focus:font-semibold focus:text-ink"
+      >Skip to content</a
+    >
+    <div class={hero ? 'bg-cobalt text-white' : ''}>
+      <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <a href="/" class="font-display text-base font-bold tracking-tight whitespace-nowrap sm:text-xl">EZ Video Compressor</a>
+        <nav aria-label="Main" class="flex gap-3 text-sm font-medium whitespace-nowrap sm:gap-5 sm:text-[0.95rem]">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                aria-current={path === item.href ? 'page' : undefined}
+                class="underline-offset-4 hover:underline aria-[current=page]:underline"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </header>
+      <slot name="hero" />
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="border-t border-line">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8"
+      >
+        <p>Videos are compressed on your device and never uploaded.</p>
+        <nav aria-label="Footer" class="flex gap-5">
+          <a href="/how-it-works" class="underline-offset-4 hover:underline">How it works</a>
+          <a href="/privacy" class="underline-offset-4 hover:underline">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

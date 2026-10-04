@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Privacy | EZ Video Compressor"
+  description="EZ Video Compressor compresses videos on your own device. Your videos are never uploaded, and the site has no accounts."
+>
+  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <h1 class="text-5xl font-bold sm:text-6xl">Your videos never leave your device.</h1>
+    <p class="mt-6 text-xl text-muted">
+      EZ Video Compressor is built so that we can't see your videos, even if we wanted to.
+    </p>
+
+    <div class="mt-14 flex flex-col gap-10 [&_h2]:text-3xl [&_h2]:font-bold [&_p]:mt-3 [&_p]:text-muted [&_p]:max-w-prose">
+      <section>
+        <h2>What happens to your video</h2>
+        <p>
+          When you add a video, it is opened and compressed by code running in your browser. The video is not uploaded,
+          copied to a server or stored by us. The compressed file is created in your browser's memory, and it is gone
+          when you close or reload the page.
+        </p>
+      </section>
+
+      <section>
+        <h2>What we collect</h2>
+        <p>
+          There are no accounts and no sign-up. The site has no database, and we don't ask for your name, email address
+          or payment details. We don't use advertising or tracking cookies.
+        </p>
+      </section>
+
+      <section>
+        <h2>What our host can see</h2>
+        <p>
+          Like any website, this one is delivered by a hosting provider (Cloudflare), which receives standard request
+          details such as your IP address and browser type when you load a page. That information concerns the page
+          visit only. It never includes your video, because your video is never sent anywhere.
+        </p>
+      </section>
+
+      <section>
+        <h2>How to check for yourself</h2>
+        <p>
+          Open your browser's developer tools, switch to the Network tab and compress a video. You'll see the page and
+          the compressor load once, and no upload of your file.
+        </p>
+      </section>
+
+      <section>
+        <h2>Changes to this page</h2>
+        <p>If we ever change how the site handles data, we'll update this page before the change goes live.</p>
+      </section>
+    </div>
+  </article>
+</Layout>

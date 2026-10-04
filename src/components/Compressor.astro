@@ -1,0 +1,246 @@
+---
+import { PRESETS, RESOLUTIONS } from '../lib/settings';
+
+const presets = Object.entries(PRESETS);
+---
+
+<div
+  id="tool"
+  data-tool
+  data-state="idle"
+  class="rounded-[2rem] bg-card p-4 text-fg shadow-[0_40px_90px_-40px_rgba(5,8,40,0.7)] sm:p-7"
+>
+  <p class="sr-only" role="status" aria-live="polite" data-el="live"></p>
+
+  <!-- 1. Pick a file -->
+  <div data-panel="idle">
+    <label
+      data-el="drop"
+      class="group flex min-h-72 cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-cobalt/40 bg-card-soft px-6 py-12 text-center transition-colors hover:border-cobalt focus-within:border-cobalt focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-butter data-[over=true]:border-cobalt data-[over=true]:bg-butter/25"
+    >
+      <input
+        data-el="input"
+        type="file"
+        class="sr-only"
+        accept="video/*,.mp4,.mov,.mkv,.webm,.m4v,.3gp,.mpg,.mpeg,.ts,.mts,.m2ts"
+      />
+      <svg
+        viewBox="0 0 96 64"
+        class="h-16 w-24 text-cobalt transition-transform duration-300 group-hover:scale-x-90 group-data-[over=true]:scale-x-75"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M6 12v40M90 12v40"></path>
+        <path d="M18 24l10 8-10 8M78 24l-10 8 10 8"></path>
+        <rect x="36" y="14" width="24" height="36" rx="5" fill="currentColor" stroke="none"></rect>
+      </svg>
+      <span class="font-display text-3xl font-bold sm:text-4xl">Drop a video here</span>
+      <span class="text-muted">
+        or <span class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">choose a file</span> from
+        your device
+      </span>
+      <span class="max-w-md text-sm text-muted">Works with MP4, MOV, MKV and WebM. You can also paste a video.</span>
+    </label>
+  </div>
+
+  <!-- 2. Choose settings -->
+  <div data-panel="ready" hidden class="flex flex-col gap-7">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+      <video
+        data-el="thumb"
+        class="aspect-video w-full rounded-2xl bg-ink object-cover sm:w-44"
+        muted
+        playsinline
+        preload="metadata"
+        aria-hidden="true"></video>
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-display text-xl font-semibold" data-el="fileName"></p>
+        <p class="text-muted tabular" data-el="fileMeta"></p>
+        <p class="mt-1 text-sm font-medium text-danger" data-el="fileWarning" hidden></p>
+      </div>
+      <button type="button" class="btn-quiet self-start sm:self-center" data-action="change-file">Change video</button>
+    </div>
+
+    <fieldset class="flex flex-col gap-3">
+      <legend class="mb-1 font-display text-lg font-semibold">How should we shrink it?</legend>
+      <div class="inline-flex w-full rounded-full bg-card-soft p-1 sm:w-auto sm:self-start" role="radiogroup">
+        <label
+          class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-butter sm:flex-none"
+        >
+          <input type="radio" name="mode" value="preset" class="sr-only" checked />
+          Pick a quality
+        </label>
+        <label
+          class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-butter sm:flex-none"
+        >
+          <input type="radio" name="mode" value="target" class="sr-only" />
+          Hit a file size
+        </label>
+      </div>
+
+      <div data-el="presetPanel" class="grid gap-3 sm:grid-cols-3">
+        {
+          presets.map(([id, preset]) => (
+            <label class="tile">
+              <input type="radio" name="preset" value={id} class="sr-only" checked={id === 'balanced'} />
+              <span class="font-display text-lg font-semibold">{preset.label}</span>
+              <span class="text-sm opacity-80">{preset.blurb}</span>
+            </label>
+          ))
+        }
+      </div>
+
+      <div data-el="targetPanel" hidden class="flex flex-col gap-2">
+        <label for="target-size" class="font-medium">Aim for about</label>
+        <div class="flex max-w-xs gap-2">
+          <input id="target-size" data-el="targetValue" type="number" inputmode="decimal" min="1" step="any" value="25" class="field" />
+          <select data-el="targetUnit" class="field w-24" aria-label="Unit">
+            <option value="MB" selected>MB</option>
+            <option value="GB">GB</option>
+          </select>
+        </div>
+        <p class="text-sm text-muted tabular" data-el="targetHint"></p>
+      </div>
+    </fieldset>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div class="flex flex-col gap-2">
+        <label for="resolution" class="font-medium">Resolution</label>
+        <select id="resolution" data-el="resolution" class="field">
+          {RESOLUTIONS.map((r) => <option value={r.id}>{r.label}</option>)}
+        </select>
+        <p class="text-sm text-muted">Lower resolutions save the most space. Smaller videos are never enlarged.</p>
+      </div>
+
+      <details class="group rounded-2xl border border-line px-4 py-3 sm:self-start">
+        <summary class="cursor-pointer list-none font-medium after:ml-2 after:inline-block after:transition-transform group-open:after:rotate-90 after:content-['›']">
+          More options
+        </summary>
+        <div class="mt-4 flex flex-col gap-4">
+          <fieldset class="flex flex-col gap-2">
+            <legend class="mb-1 text-sm font-medium">Video format</legend>
+            <label class="flex items-start gap-2">
+              <input type="radio" name="codec" value="h264" checked class="mt-1.5 accent-cobalt" />
+              <span>H.264 <span class="text-sm text-muted">plays everywhere</span></span>
+            </label>
+            <label class="flex items-start gap-2" data-el="hevcOption" hidden>
+              <input type="radio" name="codec" value="h265" class="mt-1.5 accent-cobalt" />
+              <span>H.265 <span class="text-sm text-muted">smaller files, but some players can't open it</span></span>
+            </label>
+          </fieldset>
+          <div class="flex flex-col gap-2" data-el="crfRow">
+            <label class="flex items-center gap-2 text-sm font-medium">
+              <input type="checkbox" data-el="crfOn" class="accent-cobalt" />
+              Set the quality myself
+            </label>
+            <input data-el="crf" type="range" min="18" max="40" value="28" disabled class="accent-cobalt disabled:opacity-40" aria-label="Quality level" />
+            <p class="text-sm text-muted tabular" data-el="crfHint">Lower numbers look better and make bigger files.</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="fps" class="text-sm font-medium">Frame rate</label>
+            <select id="fps" data-el="fps" class="field">
+              <option value="">Keep original</option>
+              <option value="30">Up to 30 fps</option>
+              <option value="24">Up to 24 fps</option>
+            </select>
+          </div>
+          <label class="flex items-center gap-2">
+            <input type="checkbox" data-el="mute" class="accent-cobalt" />
+            Remove the sound
+          </label>
+        </div>
+      </details>
+    </div>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <button type="button" class="btn-primary text-lg" data-action="compress" data-el="compressButton">Compress video</button>
+      <p class="text-sm text-muted tabular" data-el="engineStatus"></p>
+    </div>
+  </div>
+
+  <!-- 3. Working -->
+  <div data-panel="working" hidden class="flex flex-col gap-6 py-4">
+    <div class="flex items-end justify-between gap-4">
+      <p class="font-display text-6xl leading-none font-bold tabular sm:text-8xl" data-el="percent">0%</p>
+      <p class="pb-1 text-right text-muted tabular" data-el="eta"></p>
+    </div>
+    <div
+      class="h-5 overflow-hidden rounded-full bg-card-soft"
+      role="progressbar"
+      aria-label="Compression progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      data-el="bar"
+    >
+      <div class="h-full w-0 rounded-full bg-cobalt transition-[width] duration-300 ease-out" data-el="barFill"></div>
+    </div>
+    <p class="font-medium" data-el="phase">Compressing your video</p>
+    <p class="text-sm text-muted" data-el="phaseNote">
+      Keep this tab open. Your video stays on your device the whole time.
+    </p>
+    <button type="button" class="btn-quiet self-start" data-action="cancel">Cancel</button>
+  </div>
+
+  <!-- 4. Result -->
+  <div data-panel="done" hidden class="flex flex-col gap-7">
+    <div class="flex flex-col gap-1">
+      <p class="font-display text-7xl leading-none font-bold tabular sm:text-9xl" data-el="savedBig"></p>
+      <p class="text-lg font-medium" data-el="savedLine"></p>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div
+        class="relative flex h-16 overflow-hidden rounded-2xl bg-card-soft"
+        role="img"
+        data-el="sizeBar"
+        aria-label="Original and compressed size compared"
+      >
+        <div
+          class="h-full w-full bg-cobalt transition-[width] duration-1000 ease-squeeze"
+          data-el="sizeBarKept"></div>
+        <div class="hatch h-full min-w-0 flex-1" data-el="sizeBarSaved"></div>
+      </div>
+      <dl class="grid grid-cols-2 gap-4">
+        <div>
+          <dt class="text-sm text-muted">Original</dt>
+          <dd class="font-display text-2xl font-semibold tabular" data-el="sizeBefore"></dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">Compressed</dt>
+          <dd class="font-display text-2xl font-semibold tabular" data-el="sizeAfter"></dd>
+        </div>
+      </dl>
+    </div>
+
+    <video data-el="preview" class="aspect-video w-full rounded-2xl bg-ink" controls playsinline preload="metadata"></video>
+    <p class="text-sm text-muted" data-el="doneNote" hidden></p>
+
+    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <a data-el="download" class="btn-primary text-lg" href="#" download>Download compressed video</a>
+      <button type="button" class="btn-quiet" data-action="adjust">Change settings</button>
+      <button type="button" class="btn-quiet" data-action="another">Compress another</button>
+    </div>
+  </div>
+
+  <!-- Something went wrong -->
+  <div data-panel="error" hidden class="flex flex-col items-start gap-5 py-6">
+    <p class="font-display text-3xl font-bold">That didn't work</p>
+    <p class="max-w-xl text-lg" data-el="errorMessage"></p>
+    <div class="flex flex-wrap gap-3">
+      <button type="button" class="btn-primary" data-action="adjust">Try again</button>
+      <button type="button" class="btn-quiet" data-action="another">Choose another video</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initTool } from '../lib/tool';
+
+  const root = document.querySelector<HTMLElement>('[data-tool]');
+  if (root) initTool(root);
+</script>
