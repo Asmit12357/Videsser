@@ -24,6 +24,17 @@ export function formatDuration(totalSeconds: number): string {
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
 }
 
+/** Rough time left: whole minutes up to 90 of them, then half hours. */
+export function etaText(secondsLeft: number): string {
+  if (!Number.isFinite(secondsLeft) || secondsLeft < 45) return 'Less than a minute left';
+  if (secondsLeft >= 90 * 60) {
+    const hours = Math.round(secondsLeft / 1800) / 2;
+    return `About ${hours} hours left`;
+  }
+  const minutes = Math.ceil(secondsLeft / 60);
+  return minutes === 1 ? 'About 1 minute left' : `About ${minutes} minutes left`;
+}
+
 /** Turns a typed number and unit into bytes, or null when the input isn't usable. */
 export function parseSizeToBytes(value: number, unit: 'KB' | 'MB' | 'GB'): number | null {
   if (!Number.isFinite(value) || value <= 0) return null;

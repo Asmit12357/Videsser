@@ -19,3 +19,21 @@ export async function supportsHevcEncode(): Promise<boolean> {
     return false;
   }
 }
+
+/** Whether this device has a hardware encoder for a video of this size. Without one, encoding is much slower. */
+export async function supportsHardwareEncode(width: number, height: number, codec: 'h264' | 'h265'): Promise<boolean> {
+  if (typeof VideoEncoder === 'undefined') return false;
+  try {
+    const { supported } = await VideoEncoder.isConfigSupported({
+      codec: codec === 'h265' ? 'hvc1.1.6.L153.B0' : 'avc1.640033',
+      width,
+      height,
+      bitrate: 10_000_000,
+      framerate: 30,
+      hardwareAcceleration: 'prefer-hardware',
+    });
+    return supported === true;
+  } catch {
+    return false;
+  }
+}

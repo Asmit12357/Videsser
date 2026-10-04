@@ -1,5 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { formatBytes, formatDuration, savedPercent, parseSizeToBytes } from '../src/lib/format';
+import { etaText, formatBytes, formatDuration, savedPercent, parseSizeToBytes } from '../src/lib/format';
+
+describe('etaText', () => {
+  it('stays vague for the last stretch', () => {
+    expect(etaText(0)).toBe('Less than a minute left');
+    expect(etaText(44)).toBe('Less than a minute left');
+  });
+
+  it('counts whole minutes, rounding up', () => {
+    expect(etaText(45)).toBe('About 1 minute left');
+    expect(etaText(61)).toBe('About 2 minutes left');
+    expect(etaText(25 * 60)).toBe('About 25 minutes left');
+    expect(etaText(89 * 60)).toBe('About 89 minutes left');
+  });
+
+  it('switches to half hours for long jobs, like a 5 GB file', () => {
+    expect(etaText(90 * 60)).toBe('About 1.5 hours left');
+    expect(etaText(2 * 3600)).toBe('About 2 hours left');
+    expect(etaText(2 * 3600 + 20 * 60)).toBe('About 2.5 hours left');
+    expect(etaText(9 * 3600)).toBe('About 9 hours left');
+  });
+
+  it('never says nonsense for odd numbers', () => {
+    expect(etaText(Number.NaN)).toBe('Less than a minute left');
+    expect(etaText(-5)).toBe('Less than a minute left');
+    expect(etaText(Infinity)).toBe('Less than a minute left');
+  });
+});
 
 describe('formatBytes', () => {
   it('formats common sizes', () => {

@@ -8,8 +8,11 @@ import {
   Mp4OutputFormat,
   Output,
   Quality,
+  StreamTarget,
+  type StreamTargetChunk,
 } from 'mediabunny';
-import { planOutput, type SourceInfo } from './plan';
+import { formatBytes } from './format';
+import { fallbackAttempts, planOutput, retryForTarget, type Attempt, type SourceInfo } from './plan';
 import type { CompressSettings } from './settings';
 
 export type EngineErrorKind = 'cancelled' | 'unsupported' | 'failed';
@@ -29,6 +32,31 @@ export interface CompressResult {
   elapsedMs: number;
   /** Things the person should know, e.g. that the sound could not be kept. */
   warnings: string[];
+  /** True when the file was written straight to the place the person chose, so there is nothing to download. */
+  savedToDisk: boolean;
+}
+
+export interface CompressOptions {
+  /** When set, the result is written to this file as it is made instead of being held in memory. */
+  saveTo?: FileSystemFileHandle;
+  /** Called when an attempt failed and another way of encoding is about to be tried. */
+  onRetry?: (message: string) => void;
+}
+
+interface AttemptResult {
+  blob: Blob;
+  warnings: string[];
+  savedToDisk: boolean;
+}
+
+/** How many extra passes may be spent getting a result under the size the person asked for. */
+const MAX_SQUEEZES = 2;
+
+/** The place the person chose to save to can't be written, so no other way of encoding will help. */
+class SaveLocationError extends EngineError {
+  constructor() {
+    super('failed', "We couldn't save to the place you chose. Try again and pick a different folder.");
+  }
 }
 
 const UNREADABLE =
@@ -69,10 +97,38 @@ export async function inspect(file: File): Promise<SourceInfo> {
     };
   } catch (error) {
     if (error instanceof EngineError) throw error;
+    console.error('[inspect] could not read file', error);
     throw new EngineError('unsupported', UNREADABLE);
   } finally {
     input.dispose();
   }
+}
+
+/** Turns whatever the browser threw into a plain message, and says whether another way of encoding could help. */
+function explain(error: unknown): { failure: EngineError; retry: boolean } {
+  if (error instanceof SaveLocationError) return { failure: error, retry: false };
+  if (error instanceof EngineError) return { failure: error, retry: true };
+  const name = error instanceof Error ? error.name : '';
+  const message = error instanceof Error ? error.message : String(error);
+  if (name === 'NotReadableError' || name === 'NotFoundError' || name === 'SecurityError') {
+    return {
+      failure: new EngineError(
+        'failed',
+        "Your computer stopped sharing this file part-way through. If it's in OneDrive, iCloud or on a network drive, copy it to a local folder first and try again.",
+      ),
+      retry: false,
+    };
+  }
+  if (name === 'QuotaExceededError' || name === 'RangeError' || /memory|allocation/i.test(message)) {
+    return {
+      failure: new EngineError('failed', 'This video is too big for your browser to handle. Try a smaller resolution, or a shorter clip.'),
+      retry: true,
+    };
+  }
+  return {
+    failure: new EngineError('failed', 'Compression stopped unexpectedly. Try the Balanced preset, or a lower resolution.'),
+    retry: true,
+  };
 }
 
 export class Engine {
@@ -80,7 +136,8 @@ export class Engine {
   private cancelled = false;
 
   /**
-   * Re-encodes `file` to an MP4 using the browser's hardware-accelerated encoder.
+   * Re-encodes `file` to an MP4 using the browser's hardware-accelerated encoder. If that fails it
+   * tries software encoding, then H.264, then smaller sizes before giving up.
    * `onProgress` receives a fraction from 0 to 1.
    */
   async compress(
@@ -88,12 +145,104 @@ export class Engine {
     settings: CompressSettings,
     source: SourceInfo,
     onProgress: (fraction: number) => void,
+    options: CompressOptions = {},
   ): Promise<CompressResult> {
     this.cancelled = false;
-    const plan = planOutput(settings, source);
-    const input = openInput(file);
-    const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
     const started = performance.now();
+    let firstFailure: EngineError | null = null;
+
+    for (const [index, attempt] of fallbackAttempts(settings, source).entries()) {
+      if (index > 0) {
+        onProgress(0);
+        options.onRetry?.("That didn't work, so we're trying another way. This can take longer.");
+      }
+      try {
+        const first = await this.runAttempt(file, attempt, source, onProgress, options.saveTo);
+        const { blob, warnings, savedToDisk } = await this.fitTarget(file, attempt, first, settings.targetBytes, source, onProgress, options);
+        return { blob, elapsedMs: performance.now() - started, warnings: [...attempt.notes, ...warnings], savedToDisk };
+      } catch (error) {
+        if (this.cancelled || error instanceof ConversionCanceledError) {
+          throw new EngineError('cancelled', 'Compression cancelled.');
+        }
+        console.error('[compress] attempt', index + 1, 'failed', error);
+        const { failure, retry } = explain(error);
+        firstFailure ??= failure;
+        if (!retry) throw failure;
+      }
+    }
+    throw firstFailure ?? new EngineError('failed', 'Compression stopped unexpectedly.');
+  }
+
+  /**
+   * Very detailed video can come out over a size target. Tries again with less video (and a smaller
+   * picture when it was far over) and keeps the smallest result. A file being saved straight to disk
+   * is left alone, since another attempt would overwrite it.
+   */
+  private async fitTarget(
+    file: File,
+    attempt: Attempt,
+    first: AttemptResult,
+    wantedBytes: number,
+    source: SourceInfo,
+    onProgress: (fraction: number) => void,
+    options: CompressOptions,
+  ): Promise<AttemptResult> {
+    if (attempt.settings.mode !== 'target') return first;
+
+    let best = first;
+    let current = attempt.settings;
+    const notes: string[] = [];
+    for (let pass = 0; pass < MAX_SQUEEZES && !options.saveTo && best.blob.size > wantedBytes; pass++) {
+      const next = retryForTarget(current, source, best.blob.size, wantedBytes);
+      if (!next) break;
+      onProgress(0);
+      options.onRetry?.("That came out over your size, so we're trying again.");
+      let result: AttemptResult;
+      try {
+        result = await this.runAttempt(file, { ...attempt, settings: next.settings }, source, onProgress, undefined);
+      } catch (error) {
+        if (this.cancelled || error instanceof ConversionCanceledError) {
+          throw new EngineError('cancelled', 'Compression cancelled.');
+        }
+        console.error('[compress] squeeze', pass + 1, 'failed', error);
+        break;
+      }
+      current = next.settings;
+      if (result.blob.size >= best.blob.size) break;
+      best = result;
+      if (next.note) notes.push(next.note);
+    }
+    if (best.blob.size > wantedBytes) {
+      notes.push(
+        `We couldn't get this video under ${formatBytes(wantedBytes)}. The smallest we could make it was ${formatBytes(best.blob.size)}.`,
+      );
+    }
+    return { ...best, warnings: [...best.warnings, ...notes] };
+  }
+
+  private async runAttempt(
+    file: File,
+    attempt: Attempt,
+    source: SourceInfo,
+    onProgress: (fraction: number) => void,
+    saveTo: FileSystemFileHandle | undefined,
+  ): Promise<AttemptResult> {
+    const { settings } = attempt;
+    const plan = planOutput(settings, source);
+    const writable = saveTo
+      ? await saveTo.createWritable().catch((error: unknown) => {
+          console.error('[compress] could not open the save location', error);
+          throw new SaveLocationError();
+        })
+      : null;
+    const input = openInput(file);
+    const output = writable
+      ? new Output({
+          format: new Mp4OutputFormat({ fastStart: false }),
+          target: new StreamTarget(writable as unknown as WritableStream<StreamTargetChunk>, { chunked: true }),
+        })
+      : new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
+    let finished = false;
 
     try {
       const conversion = await Conversion.init({
@@ -107,6 +256,7 @@ export class Engine {
           ...(plan.frameRate ? { frameRate: plan.frameRate } : {}),
           codec: settings.codec === 'h265' ? 'hevc' : 'avc',
           quality: new Quality({ bitrate: plan.videoBps }),
+          hardwareAcceleration: attempt.hardware,
           forceTranscode: true,
         },
         audio: plan.audioBps
@@ -133,23 +283,20 @@ export class Engine {
 
       conversion.onProgress = (fraction) => onProgress(Math.min(Math.max(fraction, 0), 1));
       await conversion.execute();
+      finished = true;
 
-      const buffer = output.target.buffer;
+      if (saveTo) {
+        const saved = await saveTo.getFile();
+        if (saved.size === 0) throw new EngineError('failed', 'The compressed file came back empty.');
+        return { blob: saved, warnings, savedToDisk: true };
+      }
+      const buffer = (output.target as BufferTarget).buffer;
       if (!buffer || buffer.byteLength === 0) throw new EngineError('failed', 'The compressed file came back empty.');
-      return { blob: new Blob([buffer], { type: 'video/mp4' }), elapsedMs: performance.now() - started, warnings };
-    } catch (error) {
-      if (this.cancelled || error instanceof ConversionCanceledError) {
-        throw new EngineError('cancelled', 'Compression cancelled.');
-      }
-      if (error instanceof EngineError) throw error;
-      const message = error instanceof Error ? error.message : String(error);
-      if (/memory|allocation/i.test(message)) {
-        throw new EngineError('failed', 'This video is too big for your browser to handle. Try a smaller resolution, or a shorter clip.');
-      }
-      throw new EngineError('failed', 'Compression stopped unexpectedly. Try the Balanced preset, or a lower resolution.');
+      return { blob: new Blob([buffer], { type: 'video/mp4' }), warnings, savedToDisk: false };
     } finally {
       this.conversion = null;
       input.dispose();
+      if (writable && !finished) await writable.abort().catch(() => {});
     }
   }
 

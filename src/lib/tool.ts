@@ -1,7 +1,7 @@
 import type { Engine } from './engine';
-import { formatBytes, formatDuration, parseSizeToBytes, savedPercent } from './format';
-import type { SourceInfo } from './plan';
-import { supportsCompression, supportsHevcEncode } from './support';
+import { etaText, formatBytes, formatDuration, parseSizeToBytes, savedPercent } from './format';
+import { shouldSaveToDisk, type SourceInfo } from './plan';
+import { supportsCompression, supportsHardwareEncode, supportsHevcEncode } from './support';
 import {
   DEFAULT_SETTINGS,
   PRESETS,
@@ -15,19 +15,18 @@ import {
 type State = 'idle' | 'ready' | 'working' | 'done' | 'error';
 
 const VIDEO_EXTENSIONS = /\.(mp4|mov|mkv|webm|m4v|3gp|mpe?g|ts|mts|m2ts|avi|wmv|flv)$/i;
-const LARGE_FILE_BYTES = 1.5 * 1024 ** 3;
+const LARGE_FILE_BYTES = 1024 ** 3;
+
+type SavePicker = (options: {
+  suggestedName: string;
+  types: { description: string; accept: Record<string, string[]> }[];
+}) => Promise<FileSystemFileHandle>;
 
 /** The video library is large, so it loads on demand instead of with the page. */
 const loadEngine = () => import('./engine');
 
 function isVideo(file: File): boolean {
   return file.type.startsWith('video/') || VIDEO_EXTENSIONS.test(file.name);
-}
-
-function etaText(secondsLeft: number): string {
-  if (secondsLeft < 45) return 'Less than a minute left';
-  const minutes = Math.ceil(secondsLeft / 60);
-  return minutes === 1 ? 'About 1 minute left' : `About ${minutes} minutes left`;
 }
 
 function tookText(ms: number): string {
@@ -61,8 +60,28 @@ export function initTool(root: HTMLElement): void {
     $('live').textContent = text;
   }
 
+  // A long job shouldn't be cut short because the computer fell asleep. Browsers drop the lock when
+  // the tab is hidden, so it is taken again when the person comes back.
+  let wakeLock: WakeLockSentinel | null = null;
+  async function keepAwake(on: boolean) {
+    try {
+      if (!on) {
+        await wakeLock?.release();
+        wakeLock = null;
+      } else if (!wakeLock || wakeLock.released) {
+        wakeLock = (await navigator.wakeLock?.request('screen')) ?? null;
+      }
+    } catch {
+      wakeLock = null; // not supported, or the battery is low: compression still works
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && root.dataset.state === 'working') void keepAwake(true);
+  });
+
   function setState(next: State, focus = true) {
     root.dataset.state = next;
+    void keepAwake(next === 'working');
     panels.forEach((panel, name) => {
       panel.hidden = name !== next;
     });
@@ -106,7 +125,7 @@ export function initTool(root: HTMLElement): void {
     $('fileName').textContent = picked.name;
     const warning = $('fileWarning');
     warning.hidden = picked.size < LARGE_FILE_BYTES;
-    warning.textContent = 'This is a large file. If compression fails, try a lower resolution.';
+    warning.textContent = 'This is a large file, so it can take a while. Keep this tab open until it finishes.';
     $('fileMeta').textContent = formatBytes(picked.size);
     $('engineStatus').textContent = 'Reading your video';
     $<HTMLButtonElement>('compressButton').disabled = true;
@@ -123,6 +142,14 @@ export function initTool(root: HTMLElement): void {
       $<HTMLButtonElement>('compressButton').disabled = false;
       renderMeta();
       refreshTargetHint();
+      if (Math.min(read.width, read.height) > 1080) {
+        void supportsHardwareEncode(read.width, read.height, 'h264').then((fast) => {
+          if (fast || file !== picked) return;
+          warning.hidden = false;
+          warning.textContent =
+            "This device has no fast encoder for video this sharp, so keeping the original size can take a long time. Choosing 1080p is much faster.";
+        });
+      }
     } catch (error) {
       if (file !== picked) return;
       releaseFile();
@@ -234,6 +261,20 @@ export function initTool(root: HTMLElement): void {
       return;
     }
 
+    // Very large results are written straight to disk. The picker needs the click that started this.
+    let saveTo: FileSystemFileHandle | undefined;
+    const picker = (window as unknown as { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
+    if (picker && shouldSaveToDisk(settings, info)) {
+      try {
+        saveTo = await picker.call(window, {
+          suggestedName: `${file.name.replace(/\.[^.]+$/, '') || 'video'}-compressed.mp4`,
+          types: [{ description: 'MP4 video', accept: { 'video/mp4': ['.mp4'] } }],
+        });
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+
     firstProgressAt = 0;
     $('eta').textContent = '';
     setProgress(0);
@@ -244,9 +285,16 @@ export function initTool(root: HTMLElement): void {
     try {
       const { Engine: EngineClass } = await loadEngine();
       engine ??= new EngineClass();
-      const { blob, elapsedMs, warnings } = await engine.compress(source, settings, info, setProgress);
+      const { blob, elapsedMs, warnings, savedToDisk } = await engine.compress(source, settings, info, setProgress, {
+        saveTo,
+        onRetry: (message) => {
+          firstProgressAt = 0;
+          $('eta').textContent = message;
+          announce(message);
+        },
+      });
       if (file !== source) return;
-      showResult(source, blob, elapsedMs, warnings);
+      showResult(source, blob, elapsedMs, warnings, savedToDisk ? (saveTo?.name ?? null) : null);
     } catch (error) {
       if (file !== source) return;
       if (error instanceof Error && error.name === 'EngineError' && (error as { kind?: string }).kind === 'cancelled') {
@@ -258,7 +306,7 @@ export function initTool(root: HTMLElement): void {
     }
   }
 
-  function showResult(source: File, blob: Blob, elapsedMs: number, warnings: string[]) {
+  function showResult(source: File, blob: Blob, elapsedMs: number, warnings: string[], savedAs: string | null) {
     releaseResult();
     resultUrl = URL.createObjectURL(blob);
 
@@ -291,9 +339,11 @@ export function initTool(root: HTMLElement): void {
     download.href = resultUrl;
     download.download = `${baseName}-compressed.mp4`;
     download.textContent = smaller ? 'Download compressed video' : 'Download anyway';
+    download.hidden = savedAs !== null;
 
     $<HTMLVideoElement>('preview').src = `${resultUrl}#t=0.1`;
     const notes = [...warnings];
+    if (savedAs) notes.unshift(`Saved to your computer as ${savedAs}, in the place you chose.`);
     if (settings.codec === 'h265') {
       notes.push(
         "H.265 files are smaller, but some players and browsers can't open them. If the preview stays blank, compress again with H.264.",
