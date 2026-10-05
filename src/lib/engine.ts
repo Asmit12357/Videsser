@@ -2,6 +2,7 @@ import {
   ALL_FORMATS,
   BlobSource,
   BufferTarget,
+  canEncodeAudio,
   Conversion,
   ConversionCanceledError,
   Input,
@@ -64,6 +65,36 @@ const UNREADABLE =
 
 function openInput(file: File): Input {
   return new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+}
+
+/** AAC bitrates every encoder offers. Windows' encoder makes nothing below 96 kbps. */
+const AAC_BITRATES = [96_000, 128_000, 160_000, 192_000];
+
+/**
+ * Sound settings that keep the audio as AAC, which plays everywhere. When the browser can't make
+ * AAC at the planned bitrate or sample rate, the nearest workable one is used instead, rather than
+ * letting the library quietly switch to a format many players can't open.
+ */
+async function audioOptions(input: Input, plannedBps: number) {
+  const track = await input.getPrimaryAudioTrack();
+  if (track) {
+    const numberOfChannels = await track.getNumberOfChannels();
+    const original = await track.getSampleRate();
+    const bitrates = [plannedBps, ...AAC_BITRATES.filter((bitrate) => bitrate > plannedBps)];
+    for (const sampleRate of original === 48_000 ? [original] : [original, 48_000]) {
+      for (const bitrate of bitrates) {
+        if (await canEncodeAudio('aac', { numberOfChannels, sampleRate, bitrate })) {
+          return {
+            codec: 'aac' as const,
+            quality: new Quality({ bitrate }),
+            ...(sampleRate === original ? {} : { sampleRate }),
+            forceTranscode: true,
+          };
+        }
+      }
+    }
+  }
+  return { quality: new Quality({ bitrate: plannedBps }), forceTranscode: true };
 }
 
 /** Reads length, size, frame rate and bitrates without decoding the whole video. */
@@ -259,9 +290,7 @@ export class Engine {
           hardwareAcceleration: attempt.hardware,
           forceTranscode: true,
         },
-        audio: plan.audioBps
-          ? { quality: new Quality({ bitrate: plan.audioBps }), forceTranscode: true }
-          : { discard: true },
+        audio: plan.audioBps ? await audioOptions(input, plan.audioBps) : { discard: true },
       });
       this.conversion = conversion;
       if (this.cancelled) throw new ConversionCanceledError();

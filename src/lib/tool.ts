@@ -1,11 +1,10 @@
 import type { Engine } from './engine';
 import { etaText, formatBytes, formatDuration, parseSizeToBytes, savedPercent } from './format';
-import { shouldSaveToDisk, type SourceInfo } from './plan';
+import { shouldSaveToDisk, targetProblem, type SourceInfo } from './plan';
 import { supportsCompression, supportsHardwareEncode, supportsHevcEncode } from './support';
 import {
   DEFAULT_SETTINGS,
   PRESETS,
-  minTargetBytes,
   type Codec,
   type CompressSettings,
   type PresetId,
@@ -48,6 +47,8 @@ export function initTool(root: HTMLElement): void {
   });
 
   let engine: Engine | null = null;
+  /** Set when Cancel is pressed before the video library has finished loading. */
+  let cancelRequested = false;
   let file: File | null = null;
   let info: SourceInfo | null = null;
   let thumbUrl: string | null = null;
@@ -95,14 +96,21 @@ export function initTool(root: HTMLElement): void {
     setState('error');
   }
 
+  /** Stops a video element reading its file, so the file's URL can be released without errors. */
+  function detach(video: HTMLVideoElement) {
+    video.removeAttribute('src');
+    video.load();
+  }
+
   function releaseResult() {
+    detach($<HTMLVideoElement>('preview'));
     if (resultUrl) URL.revokeObjectURL(resultUrl);
     resultUrl = null;
-    $<HTMLVideoElement>('preview').removeAttribute('src');
   }
 
   function releaseFile() {
     releaseResult();
+    detach($<HTMLVideoElement>('thumb'));
     if (thumbUrl) URL.revokeObjectURL(thumbUrl);
     thumbUrl = null;
     file = null;
@@ -199,17 +207,8 @@ export function initTool(root: HTMLElement): void {
       hint.textContent = '';
       return null;
     }
-    let problem: string | null = null;
     const bytes = targetBytes();
-    const mute = $<HTMLInputElement>('mute').checked;
-
-    if (!bytes) {
-      problem = 'Enter a size greater than zero.';
-    } else if (bytes >= file.size) {
-      problem = `That's not smaller than the original (${formatBytes(file.size)}). Choose a smaller size.`;
-    } else if (bytes < minTargetBytes(info.durationSec, mute)) {
-      problem = `Too small for a ${formatDuration(info.durationSec)} video. Try at least ${formatBytes(minTargetBytes(info.durationSec, mute))}.`;
-    }
+    const problem = targetProblem(bytes, file.size, info, $<HTMLInputElement>('mute').checked);
 
     if (problem) hint.textContent = problem;
     else if (bytes) {
@@ -275,6 +274,7 @@ export function initTool(root: HTMLElement): void {
       }
     }
 
+    cancelRequested = false;
     firstProgressAt = 0;
     $('eta').textContent = '';
     setProgress(0);
@@ -284,6 +284,11 @@ export function initTool(root: HTMLElement): void {
     const source = file;
     try {
       const { Engine: EngineClass } = await loadEngine();
+      if (cancelRequested) {
+        announce('Cancelled.');
+        setState('ready');
+        return;
+      }
       engine ??= new EngineClass();
       const { blob, elapsedMs, warnings, savedToDisk } = await engine.compress(source, settings, info, setProgress, {
         saveTo,
@@ -401,7 +406,10 @@ export function initTool(root: HTMLElement): void {
   root.addEventListener('click', (e) => {
     const action = (e.target as HTMLElement).closest<HTMLElement>('[data-action]')?.dataset.action;
     if (action === 'compress') void compress();
-    else if (action === 'cancel') engine?.cancel();
+    else if (action === 'cancel') {
+      cancelRequested = true;
+      engine?.cancel();
+    }
     else if (action === 'adjust') {
       releaseResult();
       setState(file ? 'ready' : 'idle');

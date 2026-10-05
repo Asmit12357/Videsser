@@ -1,3 +1,4 @@
+import { formatBytes, formatDuration } from './format';
 import {
   AUDIO_KBPS,
   PRESETS,
@@ -24,7 +25,7 @@ export interface SourceInfo {
 export interface OutputPlan {
   width: number;
   height: number;
-  /** null keeps the source frame rate. */
+  /** The rate to encode at: the person's cap, or a fast source's own rate. null keeps the source rate. */
   frameRate: number | null;
   videoBps: number;
   /** null drops the audio track. */
@@ -53,19 +54,31 @@ export function bitsPerPixel(crf: number, codec: Codec): number {
 export function fitShortSide(width: number, height: number, limit: number | null): { width: number; height: number } {
   const short = Math.min(width, height);
   const scale = limit && short > limit ? limit / short : 1;
-  return { width: even(width * scale), height: even(height * scale) };
+  // An odd original size rounds down, so it is never stretched by a pixel.
+  const fit = (side: number) => Math.min(even(side * scale), Math.max(2, side - (side % 2)));
+  return { width: fit(width), height: fit(height) };
 }
+
+/**
+ * Encoders assume about 30 fps unless told otherwise, so faster video would get far more bits
+ * than planned. Above this rate the real rate is passed on.
+ */
+const ORDINARY_FPS = 31;
 
 export function planOutput(s: CompressSettings, src: SourceInfo): OutputPlan {
   const limit = s.resolution === 'original' ? null : Number(s.resolution);
   const { width, height } = fitShortSide(src.width, src.height, limit);
 
   const srcFps = src.fps > 0 ? src.fps : 30;
-  const frameRate = s.fps && srcFps > s.fps + 0.5 ? s.fps : null;
+  const cap = s.fps && srcFps > s.fps + 0.5 ? s.fps : null;
+  const frameRate = cap ?? (srcFps > ORDINARY_FPS ? Math.round(srcFps * 100) / 100 : null);
   const fps = frameRate ?? srcFps;
 
+  // Rounded because the original's measured average is a fraction, and encoders take whole bits only.
   const audioBps =
-    s.muteAudio || !src.hasAudio ? null : Math.max(32_000, Math.min(AUDIO_KBPS * 1000, src.audioBps ?? Infinity));
+    s.muteAudio || !src.hasAudio
+      ? null
+      : Math.round(Math.max(32_000, Math.min(AUDIO_KBPS * 1000, src.audioBps ?? Infinity)));
 
   let videoBps: number;
   if (s.mode === 'target') {
@@ -120,6 +133,15 @@ export function retryForTarget(
     }
   }
   return canAimLower ? { settings: { ...s, targetBytes: aimLower }, note: null } : null;
+}
+
+/** What's wrong with a size target, in words for the person, or null when it's usable. */
+export function targetProblem(bytes: number | null, fileBytes: number, src: SourceInfo, muteAudio: boolean): string | null {
+  if (!bytes) return 'Enter a size greater than zero.';
+  if (bytes >= fileBytes) return `That's not smaller than the original (${formatBytes(fileBytes)}). Choose a smaller size.`;
+  const min = minTargetBytes(src.durationSec, muteAudio || !src.hasAudio);
+  if (bytes < min) return `Too small for a ${formatDuration(src.durationSec)} video. Try at least ${formatBytes(min)}.`;
+  return null;
 }
 
 export function shouldSaveToDisk(s: CompressSettings, src: SourceInfo): boolean {

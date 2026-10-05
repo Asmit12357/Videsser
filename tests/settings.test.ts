@@ -70,8 +70,13 @@ describe('fitShortSide', () => {
     expect(width).toBe(854);
   });
 
-  it('rounds odd source dimensions to even', () => {
-    expect(fitShortSide(1281, 721, null)).toEqual({ width: 1282, height: 722 });
+  it('rounds odd source dimensions down to even, so the original is never enlarged', () => {
+    expect(fitShortSide(1281, 721, null)).toEqual({ width: 1280, height: 720 });
+    expect(fitShortSide(853, 479, null)).toEqual({ width: 852, height: 478 });
+  });
+
+  it('still rounds scaled sizes to the nearest even number', () => {
+    expect(fitShortSide(853, 479, 360)).toEqual({ width: 642, height: 360 });
   });
 });
 
@@ -121,12 +126,32 @@ describe('planOutput (frame rate and audio)', () => {
   it('caps the frame rate only when the source is faster', () => {
     expect(planOutput({ ...base, fps: 30 }, { ...hd, fps: 60 }).frameRate).toBe(30);
     expect(planOutput({ ...base, fps: 30 }, { ...hd, fps: 30 }).frameRate).toBeNull();
-    expect(planOutput(base, { ...hd, fps: 60 }).frameRate).toBeNull();
+    expect(planOutput({ ...base, fps: 30 }, { ...hd, fps: 24 }).frameRate).toBeNull();
+  });
+
+  it('tells the encoder the real rate of fast video, which it would otherwise assume is 30', () => {
+    expect(planOutput(base, { ...hd, fps: 60 }).frameRate).toBe(60);
+    expect(planOutput(base, { ...hd, fps: 120 }).frameRate).toBe(120);
+    expect(planOutput(base, { ...hd, fps: 60000 / 1001 }).frameRate).toBe(59.94);
+  });
+
+  it('leaves ordinary frame rates to the encoder', () => {
+    for (const fps of [24, 25, 29.97, 30]) expect(planOutput(base, { ...hd, fps }).frameRate).toBeNull();
   });
 
   it('keeps audio at 96 kbps at most, and never above the source', () => {
     expect(planOutput(base, hd).audioBps).toBe(96_000);
     expect(planOutput(base, { ...hd, audioBps: 64_000 }).audioBps).toBe(64_000);
+  });
+
+  it('asks for a whole number of bits per second, because the encoder refuses anything else', () => {
+    // The measured average of a real file is a fraction, like 33,247.8, whenever it is under 96 kbps.
+    for (const measured of [32_000.4, 33_247.8, 47_999.5, 64_000.2, 95_999.9]) {
+      const { audioBps } = planOutput(base, { ...hd, audioBps: measured });
+      expect(Number.isInteger(audioBps)).toBe(true);
+      expect(audioBps).toBeGreaterThanOrEqual(32_000);
+      expect(audioBps).toBeLessThanOrEqual(96_000);
+    }
   });
 
   it('drops audio when muted or absent', () => {

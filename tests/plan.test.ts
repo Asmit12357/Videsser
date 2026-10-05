@@ -7,8 +7,45 @@ import {
   fallbackAttempts,
   planOutput,
   retryForTarget,
+  targetProblem,
   type SourceInfo,
 } from '../src/lib/plan';
+
+describe('targetProblem', () => {
+  const MB = 1024 ** 2;
+  const clip: SourceInfo = { ...DEFAULT_SOURCE(), durationSec: 60 };
+  const silent: SourceInfo = { ...clip, hasAudio: false, audioBps: null };
+
+  it('accepts a sensible size', () => {
+    expect(targetProblem(10 * MB, 50 * MB, clip, false)).toBeNull();
+  });
+
+  it('asks for a size above zero', () => {
+    expect(targetProblem(null, 50 * MB, clip, false)).toBe('Enter a size greater than zero.');
+  });
+
+  it('refuses a size that is not smaller than the original', () => {
+    expect(targetProblem(50 * MB, 50 * MB, clip, false)).toBe(
+      "That's not smaller than the original (50.0 MB). Choose a smaller size.",
+    );
+  });
+
+  it('refuses a size too small to hold the video and its sound', () => {
+    expect(targetProblem(1 * MB, 50 * MB, clip, false)).toBe('Too small for a 1:00 video. Try at least 1.4 MB.');
+  });
+
+  it('allows smaller sizes for a video that has no sound to begin with', () => {
+    expect(targetProblem(1 * MB, 50 * MB, silent, false)).toBeNull();
+  });
+
+  it('allows smaller sizes when the sound is being removed', () => {
+    expect(targetProblem(1 * MB, 50 * MB, clip, true)).toBeNull();
+  });
+});
+
+function DEFAULT_SOURCE(): SourceInfo {
+  return { durationSec: 60, width: 1920, height: 1080, fps: 30, videoBps: 8_000_000, audioBps: 128_000, hasAudio: true };
+}
 
 const base: CompressSettings = { ...DEFAULT_SETTINGS };
 const uhd: SourceInfo = {

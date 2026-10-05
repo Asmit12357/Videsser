@@ -20,6 +20,8 @@ const fake = vi.hoisted(() => ({
   inputsOpened: 0,
   inputsDisposed: 0,
   onExecute: null as null | (() => void),
+  audioTrack: { channels: 2, sampleRate: 48000 } as null | { channels: number; sampleRate: number },
+  canMakeAac: (_config: { numberOfChannels: number; sampleRate: number; bitrate: number }): boolean => true,
 }));
 
 vi.mock('mediabunny', () => {
@@ -34,7 +36,19 @@ vi.mock('mediabunny', () => {
     dispose() {
       fake.inputsDisposed++;
     }
+    async getPrimaryAudioTrack() {
+      const t = fake.audioTrack;
+      return t && { getNumberOfChannels: async () => t.channels, getSampleRate: async () => t.sampleRate };
+    }
   }
+  // Like the real library, refuse anything but a whole, positive number of bits per second.
+  const wholeBits = (bitrate: number) => {
+    if (!Number.isInteger(bitrate) || bitrate <= 0) throw new TypeError('bitrate must be a positive integer.');
+  };
+  const canEncodeAudio = async (codec: string, config: { numberOfChannels: number; sampleRate: number; bitrate: number }) => {
+    wholeBits(config.bitrate);
+    return codec === 'aac' && fake.canMakeAac(config);
+  };
   class BufferTarget {
     buffer: ArrayBuffer | null = null;
   }
@@ -54,7 +68,9 @@ vi.mock('mediabunny', () => {
     }
   }
   class Quality {
-    constructor(readonly options: { bitrate: number }) {}
+    constructor(readonly options: { bitrate: number }) {
+      wholeBits(options.bitrate);
+    }
   }
 
   const track = (type: 'video' | 'audio') => ({ isVideoTrack: () => type === 'video', isAudioTrack: () => type === 'audio' });
@@ -95,6 +111,7 @@ vi.mock('mediabunny', () => {
     ALL_FORMATS: [],
     BlobSource,
     BufferTarget,
+    canEncodeAudio,
     Conversion,
     ConversionCanceledError,
     Input,
@@ -153,7 +170,57 @@ beforeEach(() => {
   fake.inputsOpened = 0;
   fake.inputsDisposed = 0;
   fake.onExecute = null;
+  fake.audioTrack = { channels: 2, sampleRate: 48000 };
+  fake.canMakeAac = () => true;
   vi.spyOn(console, 'error').mockImplementation(() => {});
+});
+
+describe('keeping the sound as AAC, which plays everywhere', () => {
+  const audioOf = () => fake.inits[0].audio;
+
+  it('uses the planned bitrate when the browser can make it', async () => {
+    await run(s(), { ...hd, audioBps: 64_000 }).result;
+    expect(audioOf().codec).toBe('aac');
+    expect(audioOf().quality.options.bitrate).toBe(64_000);
+    expect(audioOf()).not.toHaveProperty('sampleRate');
+  });
+
+  it('copes with the fractional bitrate that a real file measures to', async () => {
+    // Found in the browser: a voice clip at about 33 kbps made every attempt fail.
+    await run(s(), { ...hd, audioBps: 64_321.7 }).result;
+    expect(audioOf().codec).toBe('aac');
+    expect(audioOf().quality.options.bitrate).toBe(64_322);
+  });
+
+  it('steps up to a bitrate the browser accepts instead of switching to another format', async () => {
+    fake.canMakeAac = ({ bitrate }) => bitrate >= 96_000; // Windows' AAC encoder
+    await run(s(), { ...hd, audioBps: 32_000 }).result;
+    expect(audioOf().codec).toBe('aac');
+    expect(audioOf().quality.options.bitrate).toBe(96_000);
+  });
+
+  it('resamples to 48 kHz when the original rate cannot be made into AAC', async () => {
+    fake.audioTrack = { channels: 1, sampleRate: 22_050 };
+    fake.canMakeAac = ({ sampleRate, bitrate }) => sampleRate === 48_000 && bitrate >= 96_000;
+    await run(s(), { ...hd, audioBps: 48_000 }).result;
+    expect(audioOf()).toMatchObject({ codec: 'aac', sampleRate: 48_000 });
+    expect(audioOf().quality.options.bitrate).toBe(96_000);
+  });
+
+  it('lets the library choose another format when AAC cannot be made at all', async () => {
+    fake.canMakeAac = () => false;
+    await run(s(), hd).result;
+    expect(audioOf()).not.toHaveProperty('codec');
+    expect(audioOf().quality.options.bitrate).toBe(96_000);
+  });
+
+  it('does not look for sound when it is being removed', async () => {
+    fake.canMakeAac = () => {
+      throw new Error('should not be asked');
+    };
+    await run(s({ muteAudio: true }), hd).result;
+    expect(audioOf()).toEqual({ discard: true });
+  });
 });
 
 describe('keeping the result in memory', () => {
