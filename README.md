@@ -26,6 +26,7 @@ src/lib/engine.ts     Reads the file and re-encodes it with Mediabunny (loaded o
 src/lib/support.ts    Feature detection (WebCodecs, H.265 encode)
 src/lib/tool.ts       The tool's UI controller: states, events, progress, results
 src/lib/format.ts     Byte, duration and percent formatting
+src/lib/theme.ts      Light/dark choice: follows the device until the header button is used
 src/components/Compressor.astro   Markup for every state of the tool
 ```
 

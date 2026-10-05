@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { BOOT_SCRIPT } from '../lib/theme';
 
 interface Props {
   title: string;
@@ -25,6 +26,7 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline set:html={BOOT_SCRIPT} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -48,21 +50,60 @@ const nav = [
       >Skip to content</a
     >
     <div class={hero ? 'bg-cobalt text-white' : ''}>
-      <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+      <header class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-5 sm:px-8">
         <a href="/" class="font-display text-base font-bold tracking-tight whitespace-nowrap sm:text-xl">EZ Video Compressor</a>
-        <nav aria-label="Main" class="flex gap-3 text-sm font-medium whitespace-nowrap sm:gap-5 sm:text-[0.95rem]">
-          {
-            nav.map((item) => (
-              <a
-                href={item.href}
-                aria-current={path === item.href ? 'page' : undefined}
-                class="underline-offset-4 hover:underline aria-[current=page]:underline"
-              >
-                {item.label}
-              </a>
-            ))
-          }
-        </nav>
+        <div class="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Main" class="flex gap-3 text-sm font-medium whitespace-nowrap sm:gap-5 sm:text-[0.95rem]">
+            {
+              nav.map((item) => (
+                <a
+                  href={item.href}
+                  aria-current={path === item.href ? 'page' : undefined}
+                  class="underline-offset-4 hover:underline aria-[current=page]:underline"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+          <!-- Shows a moon in light mode and a sun in dark mode. See src/lib/theme.ts. -->
+          <button
+            type="button"
+            data-theme-toggle
+            aria-pressed="false"
+            aria-label="Dark mode"
+            title="Dark mode"
+            class="-my-2 -mr-2.5 grid size-10 place-items-center rounded-full transition-colors hover:bg-current/10"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="size-5 dark:hidden"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              class="hidden size-5 dark:block"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <path
+                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+              ></path>
+            </svg>
+          </button>
+        </div>
       </header>
       <slot name="hero" />
     </div>
@@ -80,5 +121,12 @@ const nav = [
         </nav>
       </div>
     </footer>
+
+    <script>
+      import { initTheme } from '../lib/theme';
+
+      const toggle = document.querySelector<HTMLElement>('[data-theme-toggle]');
+      if (toggle) initTheme(toggle);
+    </script>
   </body>
 </html>

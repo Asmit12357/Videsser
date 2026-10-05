@@ -13,14 +13,54 @@
   color-scheme: light dark;
 }
 
+/*
+ * Dark follows the device until the header button picks a side. That choice is <html data-theme>
+ * (see src/lib/theme.ts). The dark values appear twice, for the device and for the button: keep
+ * them identical. color-scheme also flips the browser's own controls, such as dropdowns and the
+ * video player.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #0b1030;
     --fg: #f4f6fd;
     --muted: #a9b2e0;
     --line: #232b66;
     --card: #121847;
     --card-soft: #181f58;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b1030;
+  --fg: #f4f6fd;
+  --muted: #a9b2e0;
+  --line: #232b66;
+  --card: #121847;
+  --card-soft: #181f58;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* On for an instant while the theme changes (see src/lib/theme.ts), so every color switches together. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* The dark: utilities follow the same rule as the tokens above. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
   }
 }
 
