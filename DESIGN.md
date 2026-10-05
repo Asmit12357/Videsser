@@ -8,13 +8,13 @@ People who need a video to be smaller right now (to send, upload or free up spac
 ## Color
 | Token | Hex | Use |
 | --- | --- | --- |
-| Cobalt | `#2338FF` | Hero band, primary actions, the "original" bar |
+| Cobalt | `#2338FF` | Hero band, primary actions, the "original" bar, focus rings on light surfaces |
 | Ink | `#0B1030` | Text on light, page background in dark mode (navy, not black) |
 | Paper | `#F4F6FD` | Page background in light mode, text on dark |
-| Butter | `#FFD84A` | The saved space (hatched), focus rings, selection |
+| Butter | `#FFD84A` | The saved space (hatched), focus rings on dark surfaces and the hero band, selection |
 | Mist | `#DDE3FA` | Hairlines and soft fills |
 
-Cobalt and butter never change between light and dark. Everything else flips through the semantic tokens in `src/styles/global.css`. Dark follows the device until someone presses the moon/sun button in the header; that choice is remembered on their device (`src/lib/theme.ts`).
+Cobalt and butter never change between light and dark. Warning text is red: `#C92A2A` in light mode and `#FF4D4D` in dark, so it is readable on both. Everything else flips through the semantic tokens in `src/styles/global.css`. Dark follows the device until someone presses the moon/sun button in the header; that choice is remembered on their device (`src/lib/theme.ts`).
 
 ## Type
 - **Display: Bricolage Grotesque** (variable, width 75–100%). Headlines start at full width and are squeezed to 78% on load, the one orchestrated motion on the page.

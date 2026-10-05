@@ -2,7 +2,11 @@
 @import '@fontsource-variable/figtree/wght.css';
 @import 'tailwindcss';
 
-/* Semantic tokens: flip between light and dark. Brand colors below never change. */
+/*
+ * Semantic tokens: flip between light and dark. Brand colors below never change.
+ * Warnings are a darker red on light surfaces so they stay readable. Focus rings are cobalt on
+ * light surfaces and butter on dark ones (and on the cobalt band, see Layout.astro).
+ */
 :root {
   --bg: #f4f6fd;
   --fg: #0b1030;
@@ -10,6 +14,8 @@
   --line: #dde3fa;
   --card: #ffffff;
   --card-soft: #eef1fc;
+  --danger: #c92a2a;
+  --focus: #2338ff;
   color-scheme: light dark;
 }
 
@@ -27,6 +33,8 @@
     --line: #232b66;
     --card: #121847;
     --card-soft: #181f58;
+    --danger: #ff4d4d;
+    --focus: #ffd84a;
   }
 }
 
@@ -37,6 +45,8 @@
   --line: #232b66;
   --card: #121847;
   --card-soft: #181f58;
+  --danger: #ff4d4d;
+  --focus: #ffd84a;
   color-scheme: dark;
 }
 
@@ -71,6 +81,8 @@
   --color-line: var(--line);
   --color-card: var(--card);
   --color-card-soft: var(--card-soft);
+  --color-danger: var(--danger);
+  --color-focus: var(--focus);
 }
 
 @theme {
@@ -80,7 +92,6 @@
   --color-paper: #f4f6fd;
   --color-butter: #ffd84a;
   --color-mist: #dde3fa;
-  --color-danger: #ff4d4d;
 
   --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
@@ -113,7 +124,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-butter);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
     border-radius: 0.25rem;
   }
@@ -157,7 +168,7 @@
   }
 
   .tile {
-    @apply flex cursor-pointer flex-col gap-0.5 rounded-2xl border-2 border-line bg-card p-4 transition-colors hover:border-cobalt/50 has-checked:border-cobalt has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-butter;
+    @apply flex cursor-pointer flex-col gap-0.5 rounded-2xl border-2 border-line bg-card p-4 transition-colors hover:border-cobalt/50 has-checked:border-cobalt has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus;
   }
 }
 

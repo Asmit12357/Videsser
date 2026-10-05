@@ -16,7 +16,7 @@ const presets = Object.entries(PRESETS);
   <div data-panel="idle">
     <label
       data-el="drop"
-      class="group flex min-h-72 cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-cobalt/40 bg-card-soft px-6 py-12 text-center transition-colors hover:border-cobalt focus-within:border-cobalt focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-butter data-[over=true]:border-cobalt data-[over=true]:bg-butter/25"
+      class="group flex min-h-72 cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border-2 border-dashed border-cobalt/40 bg-card-soft px-6 py-12 text-center transition-colors hover:border-cobalt focus-within:border-cobalt focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-focus data-[over=true]:border-cobalt data-[over=true]:bg-butter/25"
     >
       <input
         data-el="input"
@@ -69,13 +69,13 @@ const presets = Object.entries(PRESETS);
       <legend class="mb-1 font-display text-lg font-semibold">How should we shrink it?</legend>
       <div class="inline-flex w-full rounded-full bg-card-soft p-1 sm:w-auto sm:self-start" role="radiogroup">
         <label
-          class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-butter sm:flex-none"
+          class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
           <input type="radio" name="mode" value="preset" class="sr-only" checked />
           Pick a quality
         </label>
         <label
-          class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-butter sm:flex-none"
+          class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
           <input type="radio" name="mode" value="target" class="sr-only" />
           Hit a file size
