@@ -21,8 +21,16 @@ type SavePicker = (options: {
   types: { description: string; accept: Record<string, string[]> }[];
 }) => Promise<FileSystemFileHandle>;
 
-/** The video library is large, so it loads on demand instead of with the page. */
-const loadEngine = () => import('./engine');
+/**
+ * The video library is large, so it loads on demand instead of with the page. When it can't be
+ * fetched (offline, or the site was updated mid-visit) the browser's own error names a script URL,
+ * so say what to do instead.
+ */
+const loadEngine = () =>
+  import('./engine').catch((error: unknown) => {
+    console.error('[tool] could not load the video library', error);
+    throw new Error("The compressor couldn't load. Check your internet connection, then reload the page.");
+  });
 
 function isVideo(file: File): boolean {
   return file.type.startsWith('video/') || VIDEO_EXTENSIONS.test(file.name);
@@ -441,8 +449,9 @@ export function initTool(root: HTMLElement): void {
     showError("This browser can't compress video yet. Try the latest Chrome, Edge, Safari or Firefox on a computer.");
   } else {
     setState('idle', false);
-    // Fetch the video library once the page is idle, so choosing a file feels instant.
-    const warm = () => void loadEngine();
+    // Fetch the video library once the page is idle, so choosing a file feels instant. If that
+    // fails, it is tried again (and explained) when a file is chosen.
+    const warm = () => void loadEngine().catch(() => {});
     if ('requestIdleCallback' in window) requestIdleCallback(warm);
     else setTimeout(warm, 2000);
     void supportsHevcEncode().then((ok) => {

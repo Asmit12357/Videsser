@@ -8,7 +8,8 @@ import type { SourceInfo } from '../src/lib/plan';
  * succeed or fail as each test scripts them. Every Conversion.init call takes the next outcome.
  */
 type Outcome =
-  | { kind: 'ok'; bytes?: number }
+  /** `reachedSec` is how far into the video the conversion got, as Mediabunny reports it at the end. */
+  | { kind: 'ok'; bytes?: number; reachedSec?: number }
   | { kind: 'throw'; error: unknown }
   | { kind: 'discard'; track: 'video' | 'audio'; reason: string; then?: Outcome }
   | { kind: 'invalid' }
@@ -93,12 +94,12 @@ vi.mock('mediabunny', () => {
       const conversion = {
         isValid: outcome.kind !== 'invalid',
         discardedTracks: outcome.kind === 'discard' ? [{ track: track(outcome.track), reason: outcome.reason }] : [],
-        onProgress: undefined as undefined | ((fraction: number) => void),
+        onProgress: undefined as undefined | ((fraction: number, reachedSec?: number) => void),
         async execute() {
           fake.onExecute?.();
           if (outcome.kind === 'cancel') throw new ConversionCanceledError();
           conversion.onProgress?.(0.5);
-          conversion.onProgress?.(1.2);
+          conversion.onProgress?.(1.2, outcome.kind === 'ok' ? outcome.reachedSec : undefined);
           await finish(outcome, options.output);
         },
         cancel: async () => {},
@@ -258,6 +259,21 @@ describe('keeping the result in memory', () => {
   it('fails clearly when the encoder hands back nothing', async () => {
     fake.outcomes = Array(4).fill({ kind: 'ok', bytes: 0 });
     await expect(run(s(), uhd).result).rejects.toThrow('The compressed file came back empty.');
+  });
+
+  // A file cut off part-way (an interrupted copy or download) can still open, because its index
+  // survives. The conversion then simply stops where the video data does.
+  it('says so when only the start of a damaged video could be read', async () => {
+    fake.outcomes = [{ kind: 'ok', reachedSec: 10.2 }];
+    const done = await run(s(), hd).result;
+    expect(done.warnings).toEqual([
+      'Only the first 0:10 of this video could be read, so the compressed copy is shorter. The original file may be damaged.',
+    ]);
+  });
+
+  it('stays quiet when the whole video was read', async () => {
+    fake.outcomes = [{ kind: 'ok', reachedSec: hd.durationSec - 0.1 }];
+    expect((await run(s(), hd).result).warnings).toEqual([]);
   });
 });
 

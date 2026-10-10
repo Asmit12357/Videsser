@@ -12,7 +12,7 @@ import {
   StreamTarget,
   type StreamTargetChunk,
 } from 'mediabunny';
-import { formatBytes } from './format';
+import { formatBytes, formatDuration } from './format';
 import { fallbackAttempts, planOutput, retryForTarget, type Attempt, type SourceInfo } from './plan';
 import type { CompressSettings } from './settings';
 
@@ -52,6 +52,9 @@ interface AttemptResult {
 
 /** How many extra passes may be spent getting a result under the size the person asked for. */
 const MAX_SQUEEZES = 2;
+
+/** A result this much shorter than the original means the video data ran out early. */
+const MISSING_END_SEC = 0.5;
 
 /** The place the person chose to save to can't be written, so no other way of encoding will help. */
 class SaveLocationError extends EngineError {
@@ -310,9 +313,20 @@ export class Engine {
       }
       if (!conversion.isValid) throw new EngineError('unsupported', UNREADABLE);
 
-      conversion.onProgress = (fraction) => onProgress(Math.min(Math.max(fraction, 0), 1));
+      let readSec: number | null = null;
+      conversion.onProgress = (fraction, processedSec) => {
+        onProgress(Math.min(Math.max(fraction, 0), 1));
+        if (Number.isFinite(processedSec)) readSec = processedSec;
+      };
       await conversion.execute();
       finished = true;
+      // A file cut off part-way can still open, because its index survives, and then the video
+      // simply runs out. Say so, rather than hand back a shorter video as if nothing happened.
+      if (readSec !== null && source.durationSec - readSec > MISSING_END_SEC) {
+        warnings.push(
+          `Only the first ${formatDuration(readSec)} of this video could be read, so the compressed copy is shorter. The original file may be damaged.`,
+        );
+      }
 
       if (saveTo) {
         const saved = await saveTo.getFile();
