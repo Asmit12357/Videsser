@@ -13,9 +13,10 @@ Built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.c
 | `npm run build` | Static build into `dist/` |
 | `npm run preview` | Serve the production build |
 | `npm test` | Unit tests (Vitest) |
+| `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4329, compresses real clips in your installed Chrome and checks the downloaded files |
 | `npm run check` | Type-check Astro and TypeScript files |
 
-Needs Node 22.12 or newer.
+Needs Node 22.12 or newer. The browser tests use the installed Google Chrome, because Playwright's own Chromium has no H.264. Their test clips are in `e2e/fixtures/`; `node e2e/fixtures/generate.ts` remakes them.
 
 ## How it fits together
 

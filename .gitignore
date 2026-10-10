@@ -26,3 +26,7 @@ pnpm-debug.log*
 
 # test coverage reports
 coverage/
+
+# Playwright results and reports
+test-results/
+playwright-report/
