@@ -11,9 +11,11 @@ Built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.c
 | `npm install` | Install dependencies |
 | `npm run dev` | Dev server at `localhost:4321` |
 | `npm run build` | Static build into `dist/` |
+| `npm run build:pages` | Type-check, unit tests, then build. Cloudflare Pages runs this, so a failing check stops the deploy |
 | `npm run preview` | Serve the production build |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4329, compresses real clips in your installed Chrome and checks the downloaded files |
+| `npm run test:live` | Smoke-tests the deployed site: page checks, one real compression, and Cloudflare's headers. Set `LIVE_URL` to check a `*.pages.dev` preview instead of ezvideocompressor.com |
 | `npm run check` | Type-check Astro and TypeScript files |
 
 Needs Node 22.12 or newer. The browser tests use the installed Google Chrome, because Playwright's own Chromium has no H.264. Their test clips are in `e2e/fixtures/`; `node e2e/fixtures/generate.ts` remakes them.
@@ -37,15 +39,23 @@ The tool is a small vanilla TypeScript island: `Compressor.astro` renders all fi
 
 | Setting | Value |
 | --- | --- |
-| Build command | `npm run build` |
+| Build command | `npm run build:pages` |
 | Build output directory | `dist` |
 | Environment variable | `NODE_VERSION` = `22` |
+
+Every push to `master` deploys straight to production. The build command runs the type check and unit tests first, so a push that breaks them fails the build, and the last good version stays live. The browser tests don't run there, because they need a real Chrome that can encode video. Run `npm run test:e2e` before pushing, and `npm run test:live` after a deploy:
+
+```bash
+LIVE_URL=https://<project>.pages.dev npm run test:live
+```
+
+In PowerShell, set the address first: `$env:LIVE_URL = 'https://<project>.pages.dev'; npm run test:live`. Without `LIVE_URL` it checks ezvideocompressor.com.
 
 Security and cache headers live in `public/_headers`. No special isolation headers are needed.
 
 ## Browser support
 
-Compression needs WebCodecs. It has been tested in Chromium (Chrome and Edge). Safari and Firefox also ship WebCodecs but have not been tested yet, so check them before launch. Browsers without it see a clear message instead of a broken tool. Input files can be MP4, MOV, MKV or WebM. Output is always MP4 (H.264, with audio re-encoded to about 96 kbps). AVI, WMV and FLV are not supported; the tool says so instead of failing silently. H.265 output is offered only on devices that can encode it.
+Compression needs WebCodecs. It has been tested in Chromium (Chrome and Edge). Safari and Firefox also ship WebCodecs but have not been tested yet, so check them before launch with [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Browsers without it see a clear message instead of a broken tool. Input files can be MP4, MOV, MKV or WebM. Output is always MP4 (H.264, with audio re-encoded to about 96 kbps). AVI, WMV and FLV are not supported; the tool says so instead of failing silently. H.265 output is offered only on devices that can encode it.
 
 ## Notes for future work
 
