@@ -29,44 +29,40 @@ const features = [
 
 const faqs = [
   {
-    q: 'Is my video uploaded anywhere?',
-    a: 'No. The compressor runs on your own device, inside this page. Your video is never sent over the internet, which is why it works for private footage too.',
+    q: 'What is a video compressor?',
+    a: 'A video compressor is a tool that makes video files smaller. It re-encodes the video more efficiently, so the file takes less space while looking much the same. EZ Video Compressor is a free one that runs in your web browser, with nothing to install.',
   },
   {
-    q: 'How long does it take?',
-    a: "Usually much faster than uploading to a website and waiting in a queue. Your device does the work with its own video hardware, so a short clip takes seconds and a long 4K video can take a few minutes. You'll see progress and a time estimate, and you can cancel at any time.",
+    q: 'What does a video compressor do?',
+    a: 'It lowers the amount of data used for each second of video, and can also lower the resolution or frame rate. That turns a large file into a smaller one that is quicker to upload, send by email or chat, and store on your phone or computer.',
   },
   {
-    q: 'What is the biggest video I can use?',
-    a: "We don't set a limit. Your browser's memory does. Large 4K videos can fail on phones and older laptops. If that happens, choose a lower resolution or try a shorter clip.",
+    q: 'What is the best free video compressor?',
+    a: 'The best one is the one that gets your file small enough without spoiling it, and without catches. EZ Video Compressor is free, adds no watermark, needs no account, sets no size limit and never uploads your video, because it compresses on your own device. You can aim for an exact file size, which most free tools can’t do.',
   },
   {
-    q: 'Which formats work?',
-    a: 'You can add MP4, MOV, MKV and WebM files. The compressed video is saved as an MP4, which plays almost everywhere. Older formats such as AVI, WMV and FLV are not supported yet.',
+    q: 'How do I use this video compressor, step by step?',
+    a: '1. Drop your video onto the box at the top of this page, paste it, or click "choose a file". 2. Pick a quality (Smallest file, Balanced or Best quality), or choose "Hit a file size" and type the size you need. 3. Optionally lower the resolution under the same settings. 4. Click "Compress video" and wait for the progress bar to finish. 5. Check the preview and the new size, then download your smaller MP4.',
   },
   {
-    q: 'Will the quality get worse?',
-    a: 'Making a file smaller always involves a trade-off. The Best quality setting is meant to look the same to most people while still saving space. Smallest file saves the most but looks softer.',
-  },
-  {
-    q: 'How do I compress a video for Discord?',
-    a: 'Add your video, choose "Hit a file size" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit. Then compress and download it. The file lands at or a little under the size you typed, so Discord will accept it.',
-  },
-  {
-    q: 'Can it compress a video to 8MB?',
-    a: 'Yes. Choose "Hit a file size" and type 8 MB. Short clips will still look sharp. For a longer video, also pick a lower resolution such as 720p or 480p, so the picture stays clean at that size.',
+    q: 'How do I compress a video?',
+    a: 'Open a video compressor such as this one, add your video, choose how small you want it, and save the result. Here you can pick a quality level or type a target size in MB. A short clip takes seconds and a long 4K video can take a few minutes, depending on your device.',
   },
   {
     q: 'Is this video compressor really free?',
-    a: 'Yes. There is no paid plan, no trial and no watermark. Your own device does the compressing, so there is no server bill per video for us to pass on to you.',
+    a: 'Yes. EZ Video Compressor is completely free, with no paid plan, no trial and no limit on how many videos you compress. Your own device does the work, so there is no server cost per video for us to pass on to you.',
   },
   {
-    q: "How is this different from FreeConvert's video compressor?",
-    a: 'FreeConvert and most other online video compressors upload your file to their servers, compress it there and send it back, and upload-based sites usually limit file size on their free plans. EZ Video Compressor compresses on your device, so nothing is uploaded and we set no size limit.',
+    q: 'Is there a free video compressor with no watermark?',
+    a: 'Yes, this one. EZ Video Compressor never adds a watermark or logo to your video, and you don’t need to sign up. The file you download is just your video, smaller.',
   },
   {
-    q: 'What is H.265, and should I use it?',
-    a: "H.265 makes smaller files than the default H.264, but some players and browsers can't open them. The option only appears if your device can create H.265 video. Stick with H.264 unless you know where the file will be played.",
+    q: 'Can I use this video compressor for Discord?',
+    a: 'Yes. Choose "Hit a file size" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit, or 8 MB to fit older limits. The result lands at or a little under the size you typed, so Discord will accept it. For long videos, also pick 720p or 480p so the picture stays clean.',
+  },
+  {
+    q: 'Does compressing a video reduce quality?',
+    a: 'A little, but often not so you would notice. The Best quality setting is meant to look the same to most people while still saving space. Balanced suits sharing, and Smallest file saves the most but looks softer. The smaller you make a long video, the more detail it loses, so lowering the resolution often looks better than squeezing a large picture into a tiny file.',
   },
 ];
 
@@ -83,6 +79,7 @@ const guide = [
     body: [
       'Most online video compressors upload your file to a server, compress it there, and make you download it again. That means waiting for the upload, sometimes waiting in a queue, and trusting someone else’s server with your footage. Free plans often add a size limit, a daily limit or a watermark to push you towards paying.',
       'This free video compressor works differently. The page loads once, and then your browser does the work with the video encoder built into your device, using its graphics hardware where it can. Your video never leaves your computer or phone, which makes it a good fit for family clips, work recordings and anything you would rather keep to yourself. There is no watermark and no sign-up, and we don’t cap the file size. Your device’s memory is the only limit.',
+      'It is free for real, too, with no paid plan and no trial. Your own device does the compressing, so there is no server bill per video for us to pass on to you.',
     ],
   },
   {
@@ -104,7 +101,7 @@ const guide = [
   {
     title: 'Formats and devices',
     body: [
-      'You can add MP4, MOV, MKV and WebM files, which covers video from iPhones, Android phones, screen recorders, cameras and most downloads. The compressed file is always an MP4 with H.264 video, which plays almost everywhere: Windows, Mac, iPhone, Android, Discord, WhatsApp and social media. If your device can make H.265 video, you will also see that option for even smaller files.',
+      'You can add MP4, MOV, MKV and WebM files, which covers video from iPhones, Android phones, screen recorders, cameras and most downloads. The compressed file is always an MP4 with H.264 video, which plays almost everywhere: Windows, Mac, iPhone, Android, Discord, WhatsApp and social media. If your device can make H.265 video, you will also see that option for even smaller files, though some players can’t open H.265. Older formats such as AVI, WMV and FLV are not supported yet.',
       'The compressor uses WebCodecs, a feature of modern browsers, and works best in Chrome and Edge. If your browser can’t compress video, the page tells you so up front instead of failing halfway.',
     ],
   },
@@ -210,7 +207,7 @@ const schema = [
     </section>
 
     <section aria-labelledby="faq-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-      <h2 id="faq-title" class="text-4xl font-bold sm:text-5xl">Questions</h2>
+      <h2 id="faq-title" class="text-4xl font-bold sm:text-5xl">Video compressor FAQ</h2>
       <div class="flex flex-col">
         {
           faqs.map((faq) => (
