@@ -27,6 +27,10 @@ pnpm-debug.log*
 # test coverage reports
 coverage/
 
+# benchmark clips (made on first run) and the last run's numbers
+bench/clips/
+bench/last.json
+
 # Playwright results and reports
 test-results/
 playwright-report/

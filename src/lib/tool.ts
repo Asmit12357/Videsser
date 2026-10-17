@@ -158,7 +158,8 @@ export function initTool(root: HTMLElement): void {
       $<HTMLButtonElement>('compressButton').disabled = false;
       renderMeta();
       refreshTargetHint();
-      if (Math.min(read.width, read.height) > 1080) {
+      suggestResolution(read);
+      if (Math.min(read.width, read.height) > 1080 && $<HTMLSelectElement>('resolution').value === 'original') {
         void supportsHardwareEncode(read.width, read.height, 'h264').then((fast) => {
           if (fast || file !== picked) return;
           warning.hidden = false;
@@ -183,6 +184,30 @@ export function initTool(root: HTMLElement): void {
   }
 
   // ---------- settings ----------
+
+  const RESOLUTION_HINT = $('resolutionHint').textContent ?? '';
+  /** True while the resolution is one picked for a big video, rather than one the person chose. */
+  let autoResolution = false;
+
+  /**
+   * Videos sharper than 1080p are made 1080p unless the person chose a resolution themselves.
+   * Encoding 4K is about four times the work of 1080p, and 1080p still looks sharp on phones and laptops.
+   */
+  function suggestResolution(read: SourceInfo) {
+    const select = $<HTMLSelectElement>('resolution');
+    const short = Math.min(read.width, read.height);
+    if (short > 1080 && select.value === 'original') {
+      select.value = '1080';
+      autoResolution = true;
+    } else if (short <= 1080 && autoResolution) {
+      select.value = 'original';
+      autoResolution = false;
+    }
+    $('resolutionHint').textContent =
+      autoResolution && short > 1080
+        ? `Set to 1080p for this ${short >= 2160 ? '4K' : `${short}p`} video: much faster to compress, and still sharp on phones and laptops. Choose Keep original for full detail.`
+        : RESOLUTION_HINT;
+  }
 
   const radio = (name: string) =>
     root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
@@ -432,6 +457,10 @@ export function initTool(root: HTMLElement): void {
     if (target.matches('input[name="mode"]')) syncMode();
     else if (target.matches('[data-el="targetValue"], [data-el="targetUnit"], [data-el="mute"]')) refreshTargetHint();
     else if (target.matches('[data-el="crfOn"], [data-el="crf"]')) syncCrf();
+    else if (target.matches('[data-el="resolution"]')) {
+      autoResolution = false;
+      $('resolutionHint').textContent = RESOLUTION_HINT;
+    }
   });
 
   // Keep the manual quality slider in step with the chosen preset.

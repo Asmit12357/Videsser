@@ -17,6 +17,7 @@ Built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.c
 | `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4329, compresses real clips in your installed Chrome and checks the downloaded files |
 | `npm run test:live` | Smoke-tests the deployed site: page checks, one real compression, and Cloudflare's headers. Set `LIVE_URL` to check a `*.pages.dev` preview instead of ezvideocompressor.com |
 | `npm run check` | Type-check Astro and TypeScript files |
+| `npm run bench` | Times real compressions in your installed Chrome (1080p phone video, 4K, a screen recording) and shows them next to the last run's numbers. `-- 4k` picks clips by name, `-- --repeat=2` keeps the faster of two runs |
 
 Needs Node 22.12 or newer. The browser tests use the installed Google Chrome, because Playwright's own Chromium has no H.264. Their test clips are in `e2e/fixtures/`; `node e2e/fixtures/generate.ts` remakes them.
 
@@ -26,6 +27,8 @@ Needs Node 22.12 or newer. The browser tests use the installed Google Chrome, be
 src/lib/settings.ts   Types, presets, defaults, target-size maths
 src/lib/plan.ts       Settings + source info -> output size, frame rate, bitrates (pure, tested)
 src/lib/engine.ts     Reads the file and re-encodes it with Mediabunny (loaded on demand)
+src/lib/resize.ts     Resizes and turns frames on the graphics chip with WebGL (about 5x faster for 4K)
+bench/                The speed benchmark (npm run bench)
 src/lib/support.ts    Feature detection (WebCodecs, H.265 encode)
 src/lib/tool.ts       The tool's UI controller: states, events, progress, results
 src/lib/format.ts     Byte, duration and percent formatting
@@ -55,9 +58,10 @@ Security and cache headers live in `public/_headers`. No special isolation heade
 
 ## Browser support
 
-Compression needs WebCodecs. It has been tested in Chromium (Chrome and Edge). Safari and Firefox also ship WebCodecs but have not been tested yet, so check them before launch with [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Browsers without it see a clear message instead of a broken tool. Input files can be MP4, MOV, MKV or WebM. Output is always MP4 (H.264, with audio re-encoded to about 96 kbps). AVI, WMV and FLV are not supported; the tool says so instead of failing silently. H.265 output is offered only on devices that can encode it.
+Compression needs WebCodecs. It has been tested in Chromium (Chrome and Edge). Safari and Firefox also ship WebCodecs but have not been tested yet, so check them before launch with [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Browsers without it see a clear message instead of a broken tool. Input files can be MP4, MOV, MKV or WebM. Output is always MP4 (H.264, with AAC audio: copied as it is when it's already 96 kbps or less, otherwise re-encoded to about 96 kbps). Videos sharper than 1080p are made 1080p unless the person picks another size. AVI, WMV and FLV are not supported; the tool says so instead of failing silently. H.265 output is offered only on devices that can encode it.
 
 ## Notes for future work
 
 - The first version used ffmpeg.wasm. In testing it was far too slow (about 5 minutes for 4 seconds of 720p) and its multi-thread build crashed, so it was replaced. If AVI/WMV/FLV support is ever needed, a server-side fallback would be the realistic route.
 - Hardware encoders aim at a bitrate rather than an exact size, so "Hit a file size" lands at or a little under the target.
+- Speed, measured with `npm run bench` on a 2015 laptop (Intel HD 5500). Decoding runs at 200–800 fps, so the time goes on resizing and encoding. Mediabunny's canvas resizer managed 11 fps on 4K, so `src/lib/resize.ts` does it in WebGL (53 fps). Tried and dropped: two or three encoders at once (no gain: the chip's encoder was already the limit), mixing hardware and software encoders (slower), the encoder's real-time mode (no change), constant bitrate for size targets (slower, and they never needed a second pass), and letting Mediabunny queue 16 frames at the encoder instead of 4 (faster in an encoder-only test, but no difference in whole compressions). Timings on that laptop vary by about 15–20% from run to run, so compare changes with alternating runs. Rewriting the encoder in Rust or C++ would not help: in a browser it would run as WebAssembly on the CPU, without the graphics chip, like ffmpeg.wasm above. Run the benchmark on a newer computer before revisiting parallel encoding.

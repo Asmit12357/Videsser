@@ -113,7 +113,7 @@ const presets = Object.entries(PRESETS);
         <select id="resolution" data-el="resolution" class="field">
           {RESOLUTIONS.map((r) => <option value={r.id}>{r.label}</option>)}
         </select>
-        <p class="text-sm text-muted">Lower resolutions save the most space. Smaller videos are never enlarged.</p>
+        <p class="text-sm text-muted" data-el="resolutionHint">Lower resolutions save the most space. Smaller videos are never enlarged.</p>
       </div>
 
       <details class="group rounded-2xl border border-line px-4 py-3 sm:self-start">

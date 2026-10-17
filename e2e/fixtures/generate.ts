@@ -1,6 +1,6 @@
 /**
  * Makes the small test videos in this folder. They are committed, so this only needs to run when a
- * fixture changes:  node e2e/fixtures/generate.ts
+ * fixture changes:  node e2e/fixtures/generate.ts [name filter]
  *
  * The clips are drawn on a canvas (moving shapes over seeded noise, so encoders have real work to
  * do) and encoded with Mediabunny in the installed Chrome, which has the H.264 and AAC encoders.
@@ -19,6 +19,8 @@ export interface ClipSpec {
   seconds: number;
   videoBps: number;
   audio: boolean;
+  /** The sound's bitrate. 128 kbps when not set. */
+  audioBps?: number;
   /** Stored as metadata only: the picture is drawn landscape and players turn it. */
   rotation?: 90;
   /** Frames alternate between short and long gaps instead of arriving at a steady rate. */
@@ -34,10 +36,17 @@ export const CLIPS: ClipSpec[] = [
   { file: 'portrait-rotated.mp4', format: 'mp4', width: 640, height: 360, fps: 30, seconds: 2, videoBps: 1_000_000, audio: true, rotation: 90 },
   { file: 'vfr.mp4', format: 'mp4', width: 640, height: 360, fps: 30, seconds: 3, videoBps: 1_000_000, audio: true, variableFrameRate: true },
   { file: '1080p.mp4', format: 'mp4', width: 1920, height: 1080, fps: 30, seconds: 2, videoBps: 4_000_000, audio: true },
+  // Sound already at the tool's 96 kbps, so it is copied rather than re-encoded.
+  { file: 'aac-96k.mp4', format: 'mp4', width: 640, height: 360, fps: 30, seconds: 2, videoBps: 1_000_000, audio: true, audioBps: 96_000 },
+  // Sharper than 1080p, so the tool picks 1080p for it.
+  { file: '1440p.mp4', format: 'mp4', width: 2560, height: 1440, fps: 30, seconds: 1, videoBps: 4_000_000, audio: true },
 ];
 
-/** Runs in the page. Everything it needs comes in through `spec`, since it can't see this module. */
-async function makeClip(spec: ClipSpec): Promise<number[]> {
+/**
+ * Runs in the page, with Mediabunny on `window.mb`. Everything it needs comes in through `spec`, since
+ * it can't see this module. Returns the file as base64. The benchmark (bench/run.ts) uses it too.
+ */
+export async function makeClip(spec: ClipSpec): Promise<string> {
   const mb = (window as unknown as { mb: typeof Mediabunny }).mb;
   const vp9 = spec.format === 'webm';
   const format =
@@ -75,7 +84,7 @@ async function makeClip(spec: ClipSpec): Promise<number[]> {
     ...(spec.variableFrameRate ? {} : { frameRate: spec.fps }),
     ...(spec.rotation ? { rotation: spec.rotation } : {}),
   });
-  const audio = spec.audio ? new mb.AudioBufferSource({ codec: vp9 ? 'opus' : 'aac', bitrate: 128_000 }) : null;
+  const audio = spec.audio ? new mb.AudioBufferSource({ codec: vp9 ? 'opus' : 'aac', bitrate: spec.audioBps ?? 128_000 }) : null;
   if (audio) output.addAudioTrack(audio);
   await output.start();
 
@@ -122,7 +131,11 @@ async function makeClip(spec: ClipSpec): Promise<number[]> {
   video.close();
   audio?.close();
   await output.finalize();
-  return Array.from(new Uint8Array((output.target as Mediabunny.BufferTarget).buffer!));
+  // Base64 crosses back to Node far faster than an array of numbers, which matters for big clips.
+  const bytes = new Uint8Array((output.target as Mediabunny.BufferTarget).buffer!);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
 }
 
 async function main() {
@@ -142,9 +155,11 @@ async function main() {
   await page.goto('https://fixtures.test/');
   await page.waitForFunction(() => document.title === 'ready');
 
-  for (const spec of CLIPS) {
-    const bytes = await page.evaluate(makeClip, spec);
-    await writeFile(here + spec.file, Uint8Array.from(bytes));
+  // `node e2e/fixtures/generate.ts 1440p` remakes only the clips whose name contains "1440p".
+  const only = process.argv[2];
+  for (const spec of CLIPS.filter((clip) => !only || clip.file.includes(only))) {
+    const bytes = Buffer.from(await page.evaluate(makeClip, spec), 'base64');
+    await writeFile(here + spec.file, bytes);
     console.log(`${spec.file.padEnd(22)} ${(bytes.length / 1024).toFixed(0).padStart(6)} KB`);
   }
   await browser.close();

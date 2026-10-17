@@ -36,6 +36,10 @@ const CASES: Case[] = [
   // Frames arrive at uneven gaps. Timing (and so the length) must survive.
   { file: 'vfr.mp4', options: {}, width: 640, height: 360, audio: true, seconds: 3 },
   { file: '1080p.mp4', options: { resolution: '720', mute: true }, width: 1280, height: 720, audio: false, seconds: 2 },
+  // Sound already at 96 kbps or less is copied as it is, and must still play.
+  { file: 'aac-96k.mp4', options: {}, width: 640, height: 360, audio: true, seconds: 2 },
+  // Sharper than 1080p: made 1080p unless the person picks a size.
+  { file: '1440p.mp4', options: {}, width: 1920, height: 1080, audio: true, seconds: 1 },
 ];
 
 for (const c of CASES) {

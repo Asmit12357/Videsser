@@ -9,12 +9,16 @@ import {
   Mp4OutputFormat,
   Output,
   Quality,
+  registerVideoSampleTransformer,
   StreamTarget,
   type StreamTargetChunk,
 } from 'mediabunny';
 import { formatBytes, formatDuration } from './format';
 import { fallbackAttempts, planOutput, retryForTarget, type Attempt, type SourceInfo } from './plan';
+import { resizeOnGpu } from './resize';
 import type { CompressSettings } from './settings';
+
+registerVideoSampleTransformer(resizeOnGpu);
 
 export type EngineErrorKind = 'cancelled' | 'unsupported' | 'failed';
 
@@ -73,14 +77,21 @@ function openInput(file: File): Input {
 /** AAC bitrates every encoder offers. Windows' encoder makes nothing below 96 kbps. */
 const AAC_BITRATES = [96_000, 128_000, 160_000, 192_000];
 
+/** Sound already this close to the planned bitrate gains nothing from being re-encoded. */
+const COPY_AUDIO_SLACK = 1.05;
+
 /**
- * Sound settings that keep the audio as AAC, which plays everywhere. When the browser can't make
- * AAC at the planned bitrate or sample rate, the nearest workable one is used instead, rather than
- * letting the library quietly switch to a format many players can't open.
+ * Sound settings that keep the audio as AAC, which plays everywhere. AAC that is already at or under
+ * the planned bitrate is copied as it is, which skips decoding and re-encoding it. When the browser
+ * can't make AAC at the planned bitrate or sample rate, the nearest workable one is used instead,
+ * rather than letting the library quietly switch to a format many players can't open.
  */
-async function audioOptions(input: Input, plannedBps: number) {
+async function audioOptions(input: Input, plannedBps: number, source: SourceInfo) {
   const track = await input.getPrimaryAudioTrack();
   if (track) {
+    if ((await track.getCodec()) === 'aac' && source.audioBps && source.audioBps <= plannedBps * COPY_AUDIO_SLACK) {
+      return { codec: 'aac' as const };
+    }
     const numberOfChannels = await track.getNumberOfChannels();
     const original = await track.getSampleRate();
     const bitrates = [plannedBps, ...AAC_BITRATES.filter((bitrate) => bitrate > plannedBps)];
@@ -293,7 +304,7 @@ export class Engine {
           hardwareAcceleration: attempt.hardware,
           forceTranscode: true,
         },
-        audio: plan.audioBps ? await audioOptions(input, plan.audioBps) : { discard: true },
+        audio: plan.audioBps ? await audioOptions(input, plan.audioBps, source) : { discard: true },
       });
       this.conversion = conversion;
       if (this.cancelled) throw new ConversionCanceledError();
