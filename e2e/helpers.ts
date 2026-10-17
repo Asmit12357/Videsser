@@ -152,7 +152,8 @@ export interface Options {
 export async function choose(page: Page, options: Options) {
   if (options.preset) await page.locator('label.tile', { hasText: options.preset }).click();
   if (options.target) {
-    await page.getByText('Hit a file size').click();
+    // Exact, since the page's own help text also says "Hit a file size".
+    await page.getByText('Hit a file size', { exact: true }).click();
     await page.getByLabel('Aim for about').fill(options.target.value);
     if (options.target.unit) await page.getByLabel('Unit').selectOption(options.target.unit);
   }
