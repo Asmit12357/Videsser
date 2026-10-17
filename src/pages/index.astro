@@ -49,8 +49,70 @@ const faqs = [
     a: 'Making a file smaller always involves a trade-off. The Best quality setting is meant to look the same to most people while still saving space. Smallest file saves the most but looks softer.',
   },
   {
+    q: 'How do I compress a video for Discord?',
+    a: 'Add your video, choose "Hit a file size" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit. Then compress and download it. The file lands at or a little under the size you typed, so Discord will accept it.',
+  },
+  {
+    q: 'Can it compress a video to 8MB?',
+    a: 'Yes. Choose "Hit a file size" and type 8 MB. Short clips will still look sharp. For a longer video, also pick a lower resolution such as 720p or 480p, so the picture stays clean at that size.',
+  },
+  {
+    q: 'Is this video compressor really free?',
+    a: 'Yes. There is no paid plan, no trial and no watermark. Your own device does the compressing, so there is no server bill per video for us to pass on to you.',
+  },
+  {
+    q: "How is this different from FreeConvert's video compressor?",
+    a: 'FreeConvert and most other online video compressors upload your file to their servers, compress it there and send it back, and upload-based sites usually limit file size on their free plans. EZ Video Compressor compresses on your device, so nothing is uploaded and we set no size limit.',
+  },
+  {
     q: 'What is H.265, and should I use it?',
     a: "H.265 makes smaller files than the default H.264, but some players and browsers can't open them. The option only appears if your device can create H.265 video. Stick with H.264 unless you know where the file will be played.",
+  },
+];
+
+const guide = [
+  {
+    title: 'What a video compressor does',
+    body: [
+      'A video compressor makes a video file smaller, so it is quicker to send, upload and store. Phone cameras record at very high bitrates, so a one-minute clip can easily pass 100 MB. Most of that data is detail you will never notice on a phone screen or in a chat window. Compression re-encodes the video more efficiently: it keeps the picture you see and drops the data you don’t.',
+      'EZ Video Compressor does this on your own device. Add a video, choose how small you want it, and download the result as an MP4. There is nothing to install and no account to make.',
+    ],
+  },
+  {
+    title: 'A free online video compressor with no upload',
+    body: [
+      'Most online video compressors upload your file to a server, compress it there, and make you download it again. That means waiting for the upload, sometimes waiting in a queue, and trusting someone else’s server with your footage. Free plans often add a size limit, a daily limit or a watermark to push you towards paying.',
+      'This free video compressor works differently. The page loads once, and then your browser does the work with the video encoder built into your device, using its graphics hardware where it can. Your video never leaves your computer or phone, which makes it a good fit for family clips, work recordings and anything you would rather keep to yourself. There is no watermark and no sign-up, and we don’t cap the file size. Your device’s memory is the only limit.',
+    ],
+  },
+  {
+    title: 'A video compressor for Discord',
+    body: [
+      'Discord limits how big a file you can send without Nitro. Since August 2026 the free limit is 20 MB per file. Before that it was 10 MB, and for years it was 8 MB, which is why so many guides still talk about an 8MB video compressor. When a clip is too big, Discord refuses it and suggests upgrading.',
+      'To use this as a Discord video compressor, choose “Hit a file size” and type the size you need. About 19 MB keeps you safely under the current free limit. Type 8 MB if you want a file that also fits older limits or a server’s own rules. The compressor works out the bitrate from the length of your video, and the result lands at or a little under the size you asked for.',
+      'Short clips stay sharp at these sizes. For a long video, also pick a lower resolution such as 720p or 480p, so each frame gets more of the space. The same approach works for any site with an upload cap, such as email attachments, forms, chat apps and course portals.',
+    ],
+  },
+  {
+    title: 'How to get the best result',
+    body: [
+      'Start with Balanced. It is tuned for sharing and usually makes a big difference to the file size without a visible change. Use Best quality for videos you want to keep, and Smallest file when size matters more than detail.',
+      'Lowering the resolution saves the most. A 4K video watched on a phone looks almost the same at 1080p and takes far less space. Screen recordings and talking-head videos also shrink well at a lower frame rate, and if a clip doesn’t need sound, removing it saves a little more.',
+      'Before you download, check the preview and the new size. If it’s not small enough, go back and try a stronger setting. Your original file is never changed.',
+    ],
+  },
+  {
+    title: 'Formats and devices',
+    body: [
+      'You can add MP4, MOV, MKV and WebM files, which covers video from iPhones, Android phones, screen recorders, cameras and most downloads. The compressed file is always an MP4 with H.264 video, which plays almost everywhere: Windows, Mac, iPhone, Android, Discord, WhatsApp and social media. If your device can make H.265 video, you will also see that option for even smaller files.',
+      'The compressor uses WebCodecs, a feature of modern browsers, and works best in Chrome and Edge. If your browser can’t compress video, the page tells you so up front instead of failing halfway.',
+    ],
+  },
+  {
+    title: 'Why use EZ Video Compressor',
+    body: [
+      'When you just need a smaller file, a video compressor shouldn’t ask for an account, an upload or a subscription. EZ Video Compressor is a free video compressor online that keeps your video private, lets you aim for an exact size, and gives you a clean MP4 with no watermark. Drop a video in at the top of this page to try it.',
+    ],
   },
 ];
 
@@ -60,9 +122,12 @@ const schema = [
     '@type': 'WebApplication',
     name: 'EZ Video Compressor',
     url: 'https://ezvideocompressor.com/',
-    description: 'Compress videos in your browser. Nothing is uploaded, and there is no sign-up or watermark.',
+    description:
+      'Free online video compressor that runs in your browser. Shrink videos to any size, such as 8 MB for Discord. Nothing is uploaded, and there is no sign-up or watermark.',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Any',
+    browserRequirements: 'Requires a browser with WebCodecs, such as Chrome or Edge',
+    image: 'https://ezvideocompressor.com/og.png',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   },
   {
@@ -79,16 +144,17 @@ const schema = [
 
 <Layout
   hero
-  title="Video Compressor Online: Make Videos Smaller in Your Browser"
-  description="Compress MP4, MOV, MKV and WebM videos right in your browser. Free, private, no upload, no sign-up and no watermark."
+  title="Video Compressor: Free Online, No Upload, No Watermark"
+  description="Free online video compressor that runs in your browser. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord. No upload, no sign-up, no watermark."
   schema={schema}
 >
   <section slot="hero" aria-label="Compress a video" class="mx-auto max-w-6xl px-5 pt-8 pb-0 sm:px-8 sm:pt-14">
-    <h1 class="squeeze-in max-w-5xl text-[clamp(3.25rem,11vw,8.5rem)] leading-[0.92] font-extrabold">
-      Make big videos small.
+    <h1 class="max-w-5xl font-extrabold">
+      <span class="mb-4 block font-display text-lg font-semibold tracking-normal text-butter sm:text-xl">Free online video compressor</span>{' '}
+      <span class="squeeze-in block text-[clamp(3.25rem,11vw,8.5rem)] leading-[0.92]">Make big videos small.</span>
     </h1>
     <p class="mt-6 max-w-xl text-xl text-white/90">
-      Compress video right in your browser. Nothing is uploaded, and there is no sign-up or watermark.
+      Compress video right in your browser, for Discord, email or anywhere with a size limit. Nothing is uploaded, and there is no sign-up or watermark.
     </p>
     <div class="relative z-10 mt-10 -mb-28 sm:-mb-24">
       <Compressor />
@@ -125,6 +191,22 @@ const schema = [
           ))
         }
       </dl>
+    </section>
+
+    <section aria-labelledby="guide-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="guide-title" class="text-4xl font-bold sm:text-5xl">A free video compressor that works in your browser.</h2>
+      <div class="flex flex-col gap-10">
+        {
+          guide.map((part) => (
+            <article>
+              <h3 class="text-2xl font-semibold">{part.title}</h3>
+              {part.body.map((para) => (
+                <p class="mt-3 max-w-prose text-muted">{para}</p>
+              ))}
+            </article>
+          ))
+        }
+      </div>
     </section>
 
     <section aria-labelledby="faq-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">

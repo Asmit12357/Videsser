@@ -77,7 +77,7 @@ test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('the words on the page are still there', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Make big videos small.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free online video compressor Make big videos small.');
     await expect(page.getByText('Is my video uploaded anywhere?')).toBeVisible();
     await page.goto('/how-it-works/');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
