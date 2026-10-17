@@ -1,14 +1,13 @@
 import type { Engine } from './engine';
 import { etaText, formatBytes, formatDuration, parseSizeToBytes, savedPercent } from './format';
 import { shouldSaveToDisk, targetProblem, type SourceInfo } from './plan';
-import { supportsCompression, supportsHardwareEncode, supportsHevcEncode } from './support';
+import { supportsCompression, supportsHevcEncode } from './support';
 import {
   DEFAULT_SETTINGS,
   PRESETS,
   type Codec,
   type CompressSettings,
   type PresetId,
-  type ResolutionId,
 } from './settings';
 
 type State = 'idle' | 'ready' | 'working' | 'done' | 'error';
@@ -158,15 +157,6 @@ export function initTool(root: HTMLElement): void {
       $<HTMLButtonElement>('compressButton').disabled = false;
       renderMeta();
       refreshTargetHint();
-      suggestResolution(read);
-      if (Math.min(read.width, read.height) > 1080 && $<HTMLSelectElement>('resolution').value === 'original') {
-        void supportsHardwareEncode(read.width, read.height, 'h264').then((fast) => {
-          if (fast || file !== picked) return;
-          warning.hidden = false;
-          warning.textContent =
-            "This device has no fast encoder for video this sharp, so keeping the original size can take a long time. Choosing 1080p is much faster.";
-        });
-      }
     } catch (error) {
       if (file !== picked) return;
       releaseFile();
@@ -185,30 +175,6 @@ export function initTool(root: HTMLElement): void {
 
   // ---------- settings ----------
 
-  const RESOLUTION_HINT = $('resolutionHint').textContent ?? '';
-  /** True while the resolution is one picked for a big video, rather than one the person chose. */
-  let autoResolution = false;
-
-  /**
-   * Videos sharper than 1080p are made 1080p unless the person chose a resolution themselves.
-   * Encoding 4K is about four times the work of 1080p, and 1080p still looks sharp on phones and laptops.
-   */
-  function suggestResolution(read: SourceInfo) {
-    const select = $<HTMLSelectElement>('resolution');
-    const short = Math.min(read.width, read.height);
-    if (short > 1080 && select.value === 'original') {
-      select.value = '1080';
-      autoResolution = true;
-    } else if (short <= 1080 && autoResolution) {
-      select.value = 'original';
-      autoResolution = false;
-    }
-    $('resolutionHint').textContent =
-      autoResolution && short > 1080
-        ? `Set to 1080p for this ${short >= 2160 ? '4K' : `${short}p`} video: much faster to compress, and still sharp on phones and laptops. Choose Keep original for full detail.`
-        : RESOLUTION_HINT;
-  }
-
   const radio = (name: string) =>
     root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
 
@@ -224,7 +190,7 @@ export function initTool(root: HTMLElement): void {
     return {
       mode: radio('mode') === 'target' ? 'target' : 'preset',
       preset: (radio('preset') || DEFAULT_SETTINGS.preset) as PresetId,
-      resolution: $<HTMLSelectElement>('resolution').value as ResolutionId,
+      resolution: DEFAULT_SETTINGS.resolution,
       targetBytes: targetBytes() ?? DEFAULT_SETTINGS.targetBytes,
       codec: (radio('codec') || 'h264') as Codec,
       crf: $<HTMLInputElement>('crfOn').checked ? Number($<HTMLInputElement>('crf').value) : null,
@@ -323,14 +289,7 @@ export function initTool(root: HTMLElement): void {
         return;
       }
       engine ??= new EngineClass();
-      const { blob, elapsedMs, warnings, savedToDisk } = await engine.compress(source, settings, info, setProgress, {
-        saveTo,
-        onRetry: (message) => {
-          firstProgressAt = 0;
-          $('eta').textContent = message;
-          announce(message);
-        },
-      });
+      const { blob, elapsedMs, warnings, savedToDisk } = await engine.compress(source, settings, info, setProgress, { saveTo });
       if (file !== source) return;
       showResult(source, blob, elapsedMs, warnings, savedToDisk ? (saveTo?.name ?? null) : null);
     } catch (error) {
@@ -357,7 +316,7 @@ export function initTool(root: HTMLElement): void {
     $('savedBig').textContent = smaller ? `−${saved}%` : 'No savings';
     $('savedLine').textContent = smaller
       ? `Your video went from ${formatBytes(before)} to ${formatBytes(after)} in ${tookText(elapsedMs)}.`
-      : `This video was already well compressed, so the result is ${Math.abs(saved)}% bigger. Try the smallest file setting or a lower resolution.`;
+      : `This video was already well compressed, so the result is ${Math.abs(saved)}% bigger. Try the smallest file setting.`;
     $('sizeBefore').textContent = formatBytes(before);
     $('sizeAfter').textContent = formatBytes(after);
     $('sizeBar').setAttribute(
@@ -457,10 +416,6 @@ export function initTool(root: HTMLElement): void {
     if (target.matches('input[name="mode"]')) syncMode();
     else if (target.matches('[data-el="targetValue"], [data-el="targetUnit"], [data-el="mute"]')) refreshTargetHint();
     else if (target.matches('[data-el="crfOn"], [data-el="crf"]')) syncCrf();
-    else if (target.matches('[data-el="resolution"]')) {
-      autoResolution = false;
-      $('resolutionHint').textContent = RESOLUTION_HINT;
-    }
   });
 
   // Keep the manual quality slider in step with the chosen preset.

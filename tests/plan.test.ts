@@ -4,9 +4,7 @@ import { minTargetBytes } from '../src/lib/settings';
 import {
   SAVE_TO_DISK_BYTES,
   estimateOutputBytes,
-  fallbackAttempts,
   planOutput,
-  retryForTarget,
   targetProblem,
   type SourceInfo,
 } from '../src/lib/plan';
@@ -44,11 +42,12 @@ describe('targetProblem', () => {
 });
 
 function DEFAULT_SOURCE(): SourceInfo {
-  return { durationSec: 60, width: 1920, height: 1080, fps: 30, videoBps: 8_000_000, audioBps: 128_000, hasAudio: true };
+  return { bytes: 60 * 1024 ** 2, durationSec: 60, width: 1920, height: 1080, fps: 30, videoBps: 8_000_000, audioBps: 128_000, hasAudio: true };
 }
 
 const base: CompressSettings = { ...DEFAULT_SETTINGS };
 const uhd: SourceInfo = {
+  bytes: 300 * 1024 ** 2,
   durationSec: 60,
   width: 3840,
   height: 2160,
@@ -57,48 +56,79 @@ const uhd: SourceInfo = {
   audioBps: 192_000,
   hasAudio: true,
 };
-const hd: SourceInfo = { ...uhd, width: 1920, height: 1080 };
+const hd: SourceInfo = { ...uhd, width: 1920, height: 1080, bytes: 60 * 1024 ** 2, videoBps: 8_000_000 };
 
-describe('fallbackAttempts', () => {
-  it('starts with the person\'s own settings and the default encoder', () => {
-    const [first] = fallbackAttempts(base, uhd);
-    expect(first.hardware).toBe('no-preference');
-    expect(first.settings).toEqual(base);
-    expect(first.notes).toEqual([]);
+describe('the automatic size', () => {
+  const MB = 1024 ** 2;
+  const plan = (over: Partial<CompressSettings>, src: SourceInfo = hd) => planOutput({ ...base, ...over }, src);
+  const size = (p: { width: number; height: number }) => [p.width, p.height];
+
+  it('makes most videos 360p', () => {
+    expect(size(plan({}))).toEqual([640, 360]);
+    expect(size(plan({}, uhd))).toEqual([640, 360]);
   });
 
-  it('steps down through software, 1080p and 720p for 4K video', () => {
-    const attempts = fallbackAttempts(base, uhd);
-    expect(attempts.map((a) => [a.hardware, a.settings.resolution])).toEqual([
-      ['no-preference', 'original'],
-      ['prefer-software', 'original'],
-      ['prefer-software', '1080'],
-      ['prefer-software', '720'],
-    ]);
+  it('keeps portrait video upright, with the short side at 360', () => {
+    expect(size(plan({}, { ...hd, width: 1080, height: 1920 }))).toEqual([360, 640]);
   });
 
-  it('keeps notes growing so the person is told everything that changed', () => {
-    const attempts = fallbackAttempts(base, uhd);
-    expect(attempts.map((a) => a.notes.length)).toEqual([0, 1, 2, 3]);
+  it('never enlarges a video that is already small', () => {
+    expect(size(plan({}, { ...hd, width: 480, height: 270 }))).toEqual([480, 270]);
   });
 
-  it('skips sizes the video is already at or below', () => {
-    const attempts = fallbackAttempts(base, hd);
-    expect(attempts.map((a) => a.settings.resolution)).toEqual(['original', 'original', '720']);
+  it('makes files over 500 MB, or longer than 10 minutes, 240p', () => {
+    expect(size(plan({}, { ...hd, bytes: 501 * MB }))).toEqual([426, 240]);
+    expect(size(plan({}, { ...hd, durationSec: 601 }))).toEqual([426, 240]);
+    expect(size(plan({}, { ...hd, bytes: 499 * MB, durationSec: 599 }))).toEqual([640, 360]);
   });
 
-  it('respects a size the person already chose', () => {
-    const attempts = fallbackAttempts({ ...base, resolution: '720' }, uhd);
-    expect(attempts.map((a) => a.settings.resolution)).toEqual(['720', '720']);
+  it('makes Smallest file 240p', () => {
+    expect(size(plan({ preset: 'small' }))).toEqual([426, 240]);
   });
 
-  it('falls back from H.265 to H.264 once software encoding has been tried', () => {
-    const attempts = fallbackAttempts({ ...base, codec: 'h265', resolution: '720' }, uhd);
-    expect(attempts.map((a) => [a.hardware, a.settings.codec])).toEqual([
-      ['no-preference', 'h265'],
-      ['prefer-software', 'h265'],
-      ['prefer-software', 'h264'],
-    ]);
+  it('keeps Best quality sharp: up to 1080p, at the original frame rate', () => {
+    expect(size(plan({ preset: 'high' }, uhd))).toEqual([1920, 1080]);
+    expect(size(plan({ preset: 'high' }, { ...hd, width: 1280, height: 720 }))).toEqual([1280, 720]);
+    expect(plan({ preset: 'high' }, { ...hd, fps: 60 }).frameRate).toBe(60);
+  });
+
+  it('brings fast video down to 30 fps, which halves the frames to encode', () => {
+    expect(plan({}, { ...hd, fps: 60 }).frameRate).toBe(30);
+    expect(plan({}, { ...hd, fps: 30 }).frameRate).toBeNull();
+  });
+
+  it('lets a frame rate the person picked win', () => {
+    expect(plan({ fps: 24 }, { ...hd, fps: 60 }).frameRate).toBe(24);
+  });
+
+  it('uses an exact size when one is given, which the benchmark compares against', () => {
+    expect(size(plan({ resolution: 'original' }, uhd))).toEqual([3840, 2160]);
+    expect(size(plan({ resolution: '720' }, uhd))).toEqual([1280, 720]);
+  });
+
+  describe('for a size target', () => {
+    const target = (targetBytes: number, src: SourceInfo = hd) => plan({ mode: 'target', targetBytes }, src);
+    const bitsPerPixel = (p: ReturnType<typeof target>) => p.videoBps / (p.width * p.height * 30);
+
+    it('stays 360p when the target leaves room', () => {
+      expect(size(target(10 * MB))).toEqual([640, 360]);
+    });
+
+    it('makes the picture smaller when the target is tight, so it lands under in one pass', () => {
+      // About 160 kbps of video over a minute: too thin for 360p, enough for 240p.
+      expect(size(target(2 * MB))).toEqual([426, 240]);
+      expect(bitsPerPixel(target(2 * MB))).toBeGreaterThanOrEqual(0.04);
+    });
+
+    it('goes down to 144p for the tightest targets', () => {
+      const tightest = minTargetBytes(hd.durationSec, false);
+      expect(size(target(tightest))).toEqual([256, 144]);
+      expect(bitsPerPixel(target(tightest))).toBeGreaterThanOrEqual(0.04);
+    });
+
+    it('starts from 240p for a big file', () => {
+      expect(size(target(10 * MB, { ...hd, bytes: 600 * MB }))).toEqual([426, 240]);
+    });
   });
 });
 
@@ -113,7 +143,7 @@ describe('estimateOutputBytes', () => {
     expect(estimateOutputBytes(plan, 10)).toBe(10_000_000);
   });
 
-  it('flags a long 4K video at original quality as worth saving straight to disk', () => {
+  it('flags a long video at best quality as worth saving straight to disk', () => {
     const long: SourceInfo = { ...uhd, durationSec: 1800, videoBps: null };
     const plan = planOutput({ ...base, preset: 'high' }, long);
     expect(estimateOutputBytes(plan, long.durationSec)).toBeGreaterThan(SAVE_TO_DISK_BYTES);
@@ -122,57 +152,5 @@ describe('estimateOutputBytes', () => {
   it('keeps a typical 170 MB phone clip in memory', () => {
     const clip: SourceInfo = { ...hd, durationSec: 40 };
     expect(estimateOutputBytes(planOutput(base, clip), clip.durationSec)).toBeLessThan(SAVE_TO_DISK_BYTES);
-  });
-});
-
-describe('retryForTarget', () => {
-  const MB = 1024 ** 2;
-  const wanted = 50 * MB;
-  const target: CompressSettings = { ...base, mode: 'target', targetBytes: wanted };
-
-  it('aims lower in proportion to the miss, keeping the size, when it only just missed', () => {
-    const next = retryForTarget(target, hd, 54 * MB, wanted)!;
-    expect(next.note).toBeNull();
-    expect(next.settings.resolution).toBe('original');
-    expect(next.settings.targetBytes).toBeLessThan(wanted * (50 / 54));
-    expect(next.settings.targetBytes).toBeGreaterThan(wanted * (50 / 54) * 0.9);
-  });
-
-  it('steps down to the next smaller size when it missed by a lot, without also shrinking the bitrate twice', () => {
-    const next = retryForTarget(target, hd, 97 * MB, wanted)!;
-    expect(next.settings.resolution).toBe('720');
-    expect(next.note).toBe('To get under your size, it was saved at 720p.');
-    expect(next.settings.targetBytes).toBe(wanted);
-  });
-
-  it('steps a 4K video down to 1080p first', () => {
-    expect(retryForTarget(target, uhd, 97 * MB, wanted)!.settings.resolution).toBe('1080');
-  });
-
-  it('steps down from the size already chosen, not from the original', () => {
-    const next = retryForTarget({ ...target, resolution: '720' }, uhd, 97 * MB, wanted)!;
-    expect(next.settings.resolution).toBe('480');
-  });
-
-  it('keeps aiming lower at the smallest size when there is room', () => {
-    const next = retryForTarget({ ...target, resolution: '360' }, hd, 97 * MB, wanted)!;
-    expect(next.settings.resolution).toBe('360');
-    expect(next.settings.targetBytes).toBeLessThan(wanted);
-  });
-
-  it('never aims below the smallest size that still gives a watchable picture', () => {
-    const floor = minTargetBytes(hd.durationSec, target.muteAudio);
-    const next = retryForTarget({ ...target, targetBytes: floor * 1.02 }, hd, floor * 1.5, floor * 1.02)!;
-    expect(next.settings.targetBytes).toBeGreaterThanOrEqual(floor);
-  });
-
-  it('gives up when nothing smaller is left to try', () => {
-    const floor = minTargetBytes(hd.durationSec, target.muteAudio);
-    expect(retryForTarget({ ...target, resolution: '360', targetBytes: floor }, hd, floor * 2, floor)).toBeNull();
-  });
-
-  it('has nothing to do for quality presets or when the target was met', () => {
-    expect(retryForTarget(base, hd, 97 * MB, wanted)).toBeNull();
-    expect(retryForTarget(target, hd, 49 * MB, wanted)).toBeNull();
   });
 });

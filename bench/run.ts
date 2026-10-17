@@ -22,14 +22,16 @@ const lastFile = `${here}last.json`;
 /** Longer and heavier than the test fixtures, shaped like what people compress: phone video, 4K, a screen recording. */
 const CLIPS: ClipSpec[] = [
   { file: 'phone-1080p.mp4', format: 'mp4', width: 1920, height: 1080, fps: 30, seconds: 20, videoBps: 12_000_000, audio: true },
+  { file: 'phone-1080p60.mp4', format: 'mp4', width: 1920, height: 1080, fps: 60, seconds: 10, videoBps: 16_000_000, audio: true },
   { file: 'uhd-2160p.mp4', format: 'mp4', width: 3840, height: 2160, fps: 30, seconds: 6, videoBps: 40_000_000, audio: true },
   { file: 'screen-720p.mp4', format: 'mp4', width: 1280, height: 720, fps: 30, seconds: 40, videoBps: 3_000_000, audio: true },
 ];
 
-const RUNS: { label: string; settings: BenchSettings; minShortSide?: number }[] = [
+const RUNS: { label: string; settings: BenchSettings }[] = [
   { label: 'Balanced', settings: {} },
-  { label: 'Balanced, 1080p', settings: { resolution: '1080' }, minShortSide: 1081 },
-  { label: 'Balanced, 720p', settings: { resolution: '720' }, minShortSide: 721 },
+  // What the tool did before it picked the size itself, to compare against.
+  { label: 'Balanced, original size', settings: { resolution: 'original' } },
+  { label: 'Best quality', settings: { preset: 'high' } },
   { label: 'Size 25%', settings: { mode: 'target', targetShare: 0.25 } },
 ];
 
@@ -40,7 +42,6 @@ interface Row {
   before?: number;
   speed: string;
   size: string;
-  retries: number;
 }
 
 const mb = (bytes: number) => (bytes / 1024 ** 2).toFixed(1);
@@ -79,7 +80,6 @@ async function main() {
   for (const spec of clips) {
     const shortSide = Math.min(spec.width, spec.height);
     for (const run of RUNS) {
-      if (run.minShortSide && shortSide < run.minShortSide) continue;
       let result: BenchResult | null = null;
       for (let i = 0; i < repeat; i++) {
         const attempt = await page.evaluate(
@@ -97,11 +97,10 @@ async function main() {
         ...(before !== undefined ? { before } : {}),
         speed: `${result.speed.toFixed(2)}x`,
         size: `${mb(result.inBytes)} -> ${mb(result.outBytes)} MB`,
-        retries: result.retries,
       });
       console.log(`${spec.file} · ${run.label}: ${(result.ms / 1000).toFixed(1)} s`);
     }
-    for (const resize of shortSide > 720 ? [null, 720] : [null]) {
+    for (const resize of shortSide > 360 ? [null, 360] : [null]) {
       const result = await page.evaluate(
         ([name, side]) => (window as unknown as { stage: (n: string, s: number | null) => Promise<StageResult> }).stage(name, side),
         [spec.file, resize] as const,

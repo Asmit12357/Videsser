@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS, type CompressSettings } from '../src/lib/settings';
 import {
   SAVE_TO_DISK_BYTES,
+  autoSize,
   estimateOutputBytes,
-  fallbackAttempts,
   planOutput,
   shouldSaveToDisk,
   type SourceInfo,
@@ -21,14 +21,14 @@ const PROFILES = {
   'web clip 720p': { width: 1280, height: 720, fps: 25, videoBps: 2_000_000, audioBps: 128_000, hasAudio: true },
   // Real files measure to fractions of a bit per second, which only shows for audio under 96 kbps.
   'chat app clip 720p': { width: 1280, height: 720, fps: 30, videoBps: 1_200_000, audioBps: 64_321.7, hasAudio: true },
-} satisfies Record<string, Omit<SourceInfo, 'durationSec'>>;
+} satisfies Record<string, Omit<SourceInfo, 'durationSec' | 'bytes'>>;
 
 const SIZES = { '10 MB': 10 * MB, '170 MB': 170 * MB, '1 GB': GB, '4 GB': 4 * GB };
 
 /** A source of `bytes` in the given profile: the length is whatever that bitrate fills. */
 function source(profile: keyof typeof PROFILES, bytes: number): SourceInfo {
   const p = PROFILES[profile];
-  return { ...p, durationSec: (bytes * 8) / (p.videoBps + (p.audioBps ?? 0)) };
+  return { ...p, bytes, durationSec: (bytes * 8) / (p.videoBps + (p.audioBps ?? 0)) };
 }
 
 const s = (over: Partial<CompressSettings> = {}): CompressSettings => ({ ...DEFAULT_SETTINGS, ...over });
@@ -38,16 +38,14 @@ const MODES: Record<string, (bytes: number) => CompressSettings> = {
   'smallest file': () => s({ preset: 'small' }),
   balanced: () => s(),
   'best quality': () => s({ preset: 'high' }),
-  'balanced at 1080p': () => s({ resolution: '1080' }),
-  'balanced at 720p': () => s({ resolution: '720' }),
-  'smallest at 360p': () => s({ preset: 'small', resolution: '360' }),
   'H.265 balanced': () => s({ codec: 'h265' }),
   'custom quality 18': () => s({ crf: 18 }),
   'capped at 24 fps': () => s({ fps: 24 }),
   'sound removed': () => s({ muteAudio: true }),
   'target half the size': (bytes) => s({ mode: 'target', targetBytes: Math.floor(bytes / 2) }),
-  'target half, 720p, muted': (bytes) =>
-    s({ mode: 'target', targetBytes: Math.floor(bytes / 2), resolution: '720', muteAudio: true }),
+  'target a tenth, muted': (bytes) => s({ mode: 'target', targetBytes: Math.floor(bytes / 10), muteAudio: true }),
+  // Only the benchmark asks for this now, to compare against.
+  'balanced at the original size': () => s({ resolution: 'original' }),
 };
 
 const scenarios = Object.entries(SIZES).flatMap(([sizeName, bytes]) =>
@@ -70,10 +68,16 @@ describe.each(scenarios)('$name', ({ bytes, src, settings }) => {
     expect(plan.height % 2).toBe(0);
     expect(plan.width).toBeLessThanOrEqual(src.width);
     expect(plan.height).toBeLessThanOrEqual(src.height);
-    if (settings.resolution !== 'original') {
-      expect(Math.min(plan.width, plan.height)).toBeLessThanOrEqual(Number(settings.resolution));
+    if (settings.resolution === 'auto') {
+      expect(Math.min(plan.width, plan.height)).toBeLessThanOrEqual(autoSize(settings, src).shortSide);
     }
   });
+
+  if (settings.resolution === 'auto' && !(settings.mode === 'preset' && settings.preset === 'high')) {
+    it('is 360p or smaller, for speed', () => {
+      expect(Math.min(plan.width, plan.height)).toBeLessThanOrEqual(360);
+    });
+  }
 
   it('asks the encoder for whole numbers of bits per second', () => {
     expect(Number.isInteger(plan.videoBps)).toBe(true);
@@ -92,6 +96,12 @@ describe.each(scenarios)('$name', ({ bytes, src, settings }) => {
     it('lands at or under the size asked for', () => {
       expect(estimate).toBeLessThanOrEqual(settings.targetBytes);
     });
+
+    it('leaves each pixel enough bits to land under the target in one pass, or is as small as it goes', () => {
+      const fps = plan.frameRate ?? src.fps;
+      const bitsPerPixel = plan.videoBps / (plan.width * plan.height * fps);
+      expect(bitsPerPixel >= 0.04 || Math.min(plan.width, plan.height) <= 144).toBe(true);
+    });
   }
 
   it('drops the sound only when asked to, or when there is none', () => {
@@ -107,24 +117,6 @@ describe.each(scenarios)('$name', ({ bytes, src, settings }) => {
     expect(shouldSaveToDisk(settings, src)).toBe(estimate >= SAVE_TO_DISK_BYTES);
   });
 
-  it('has a last resort that is software H.264 at 720p or smaller', () => {
-    const attempts = fallbackAttempts(settings, src);
-    const last = attempts.at(-1)!;
-    const lastPlan = planOutput(last.settings, src);
-    expect(attempts[0]).toEqual({ hardware: 'no-preference', settings, notes: [] });
-    expect(last.hardware).toBe('prefer-software');
-    expect(last.settings.codec).toBe('h264');
-    expect(Math.min(lastPlan.width, lastPlan.height)).toBeLessThanOrEqual(720);
-    attempts.forEach((attempt, index) => expect(attempt.notes).toHaveLength(index));
-  });
-
-  it('never makes a retry bigger or sharper than the attempt before it', () => {
-    const sides = fallbackAttempts(settings, src).map((a) => {
-      const p = planOutput(a.settings, src);
-      return Math.min(p.width, p.height);
-    });
-    sides.slice(1).forEach((side, index) => expect(side).toBeLessThanOrEqual(sides[index]));
-  });
 });
 
 describe('save-to-disk decisions people will actually hit', () => {
@@ -136,13 +128,13 @@ describe('save-to-disk decisions people will actually hit', () => {
     }
   });
 
-  it('saves a 4 GB 4K file at best quality straight to disk', () => {
-    expect(shouldSaveToDisk(s({ preset: 'high' }), source('action cam 4K30', 4 * GB))).toBe(true);
+  it('saves a long 4 GB phone video at best quality straight to disk', () => {
+    expect(shouldSaveToDisk(s({ preset: 'high' }), source('phone 1080p30', 4 * GB))).toBe(true);
     expect(shouldSaveToDisk(s({ preset: 'high' }), source('phone 4K60 portrait', 4 * GB))).toBe(true);
   });
 
-  it('keeps a 4 GB file in memory once it is shrunk to 360p', () => {
-    const settings = s({ preset: 'small', resolution: '360' });
+  it('keeps a 4 GB file in memory at the automatic size', () => {
+    const settings = s();
     expect(shouldSaveToDisk(settings, source('action cam 4K30', 4 * GB))).toBe(false);
     expect(shouldSaveToDisk(settings, source('phone 4K60 portrait', 4 * GB))).toBe(false);
   });

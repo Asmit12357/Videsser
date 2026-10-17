@@ -38,7 +38,7 @@ export const CLIPS: ClipSpec[] = [
   { file: '1080p.mp4', format: 'mp4', width: 1920, height: 1080, fps: 30, seconds: 2, videoBps: 4_000_000, audio: true },
   // Sound already at the tool's 96 kbps, so it is copied rather than re-encoded.
   { file: 'aac-96k.mp4', format: 'mp4', width: 640, height: 360, fps: 30, seconds: 2, videoBps: 1_000_000, audio: true, audioBps: 96_000 },
-  // Sharper than 1080p, so the tool picks 1080p for it.
+  // Sharper than 1080p, so Best quality brings it down to 1080p.
   { file: '1440p.mp4', format: 'mp4', width: 2560, height: 1440, fps: 30, seconds: 1, videoBps: 4_000_000, audio: true },
 ];
 

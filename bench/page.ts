@@ -18,8 +18,6 @@ export interface BenchResult {
   speed: number;
   inBytes: number;
   outBytes: number;
-  /** Extra passes: fallbacks after a failure, and squeezes after missing a size target. */
-  retries: number;
   warnings: string[];
 }
 
@@ -41,11 +39,10 @@ async function bench(name: string, settings: BenchSettings): Promise<BenchResult
   const { targetShare, ...patch } = settings;
   const chosen: CompressSettings = { ...DEFAULT_SETTINGS, ...patch };
   if (targetShare) chosen.targetBytes = Math.round(file.size * targetShare);
-  let retries = 0;
   const started = performance.now();
-  const result = await new Engine().compress(file, chosen, source, () => {}, { onRetry: () => retries++ });
+  const result = await new Engine().compress(file, chosen, source, () => {});
   const ms = performance.now() - started;
-  return { ms, speed: source.durationSec / (ms / 1000), inBytes: file.size, outBytes: result.blob.size, retries, warnings: result.warnings };
+  return { ms, speed: source.durationSec / (ms / 1000), inBytes: file.size, outBytes: result.blob.size, warnings: result.warnings };
 }
 
 /**

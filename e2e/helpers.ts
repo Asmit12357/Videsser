@@ -142,7 +142,6 @@ export async function waitReady(page: Page) {
 export interface Options {
   preset?: 'Smallest file' | 'Balanced' | 'Best quality';
   target?: { value: string; unit?: 'MB' | 'GB' };
-  resolution?: 'original' | '1080' | '720' | '480' | '360';
   fps?: '30' | '24';
   mute?: boolean;
   quality?: number;
@@ -157,7 +156,6 @@ export async function choose(page: Page, options: Options) {
     await page.getByLabel('Aim for about').fill(options.target.value);
     if (options.target.unit) await page.getByLabel('Unit').selectOption(options.target.unit);
   }
-  if (options.resolution) await page.getByLabel('Resolution').selectOption(options.resolution);
   if (options.fps || options.mute || options.quality) {
     await page.getByText('More options').click();
     if (options.fps) await page.getByLabel('Frame rate').selectOption(options.fps);

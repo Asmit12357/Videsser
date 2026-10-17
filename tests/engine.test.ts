@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Engine, EngineError } from '../src/lib/engine';
 import { DEFAULT_SETTINGS, type CompressSettings } from '../src/lib/settings';
-import type { SourceInfo } from '../src/lib/plan';
+import { planOutput, type SourceInfo } from '../src/lib/plan';
 
 /**
  * WebCodecs doesn't exist in Node, so Mediabunny is replaced by a fake whose conversions
@@ -21,7 +21,7 @@ const fake = vi.hoisted(() => ({
   inputsOpened: 0,
   inputsDisposed: 0,
   onExecute: null as null | (() => void),
-  audioTrack: { channels: 2, sampleRate: 48000 } as null | { channels: number; sampleRate: number },
+  audioTrack: { codec: 'opus', channels: 2, sampleRate: 48000 } as null | { codec: string; channels: number; sampleRate: number },
   canMakeAac: (_config: { numberOfChannels: number; sampleRate: number; bitrate: number }): boolean => true,
 }));
 
@@ -39,7 +39,7 @@ vi.mock('mediabunny', () => {
     }
     async getPrimaryAudioTrack() {
       const t = fake.audioTrack;
-      return t && { getNumberOfChannels: async () => t.channels, getSampleRate: async () => t.sampleRate };
+      return t && { getCodec: async () => t.codec, getNumberOfChannels: async () => t.channels, getSampleRate: async () => t.sampleRate };
     }
   }
   // Like the real library, refuse anything but a whole, positive number of bits per second.
@@ -119,6 +119,8 @@ vi.mock('mediabunny', () => {
     Mp4OutputFormat,
     Output,
     Quality,
+    // The GPU resizer is registered when the engine loads. Nothing is resized here.
+    registerVideoSampleTransformer: () => {},
     StreamTarget,
   };
 });
@@ -148,7 +150,7 @@ function fakeSaveLocation(options: { refuse?: Error } = {}) {
 }
 
 const MB = 1024 ** 2;
-const uhd: SourceInfo = { durationSec: 30, width: 3840, height: 2160, fps: 30, videoBps: 45_000_000, audioBps: 192_000, hasAudio: true };
+const uhd: SourceInfo = { bytes: 170 * 1024 ** 2, durationSec: 30, width: 3840, height: 2160, fps: 30, videoBps: 45_000_000, audioBps: 192_000, hasAudio: true };
 const hd: SourceInfo = { ...uhd, width: 1920, height: 1080, videoBps: 16_000_000 };
 const file = new File([new Uint8Array(16)], 'holiday.mov', { type: 'video/quicktime' });
 const s = (over: Partial<CompressSettings> = {}): CompressSettings => ({ ...DEFAULT_SETTINGS, ...over });
@@ -156,13 +158,9 @@ const domError = (name: string) => Object.assign(new Error(name), { name });
 
 function run(settings: CompressSettings, src: SourceInfo, options: Parameters<InstanceType<typeof Engine>['compress']>[4] = {}) {
   const progress: number[] = [];
-  const retries: string[] = [];
   const engine = new Engine();
-  const result = engine.compress(file, settings, src, (f) => progress.push(f), {
-    ...options,
-    onRetry: (message) => retries.push(message),
-  });
-  return { engine, result, progress, retries };
+  const result = engine.compress(file, settings, src, (f) => progress.push(f), options);
+  return { engine, result, progress };
 }
 
 beforeEach(() => {
@@ -171,7 +169,7 @@ beforeEach(() => {
   fake.inputsOpened = 0;
   fake.inputsDisposed = 0;
   fake.onExecute = null;
-  fake.audioTrack = { channels: 2, sampleRate: 48000 };
+  fake.audioTrack = { codec: 'opus', channels: 2, sampleRate: 48000 };
   fake.canMakeAac = () => true;
   vi.spyOn(console, 'error').mockImplementation(() => {});
 });
@@ -201,7 +199,7 @@ describe('keeping the sound as AAC, which plays everywhere', () => {
   });
 
   it('resamples to 48 kHz when the original rate cannot be made into AAC', async () => {
-    fake.audioTrack = { channels: 1, sampleRate: 22_050 };
+    fake.audioTrack = { codec: 'opus', channels: 1, sampleRate: 22_050 };
     fake.canMakeAac = ({ sampleRate, bitrate }) => sampleRate === 48_000 && bitrate >= 96_000;
     await run(s(), { ...hd, audioBps: 48_000 }).result;
     expect(audioOf()).toMatchObject({ codec: 'aac', sampleRate: 48_000 });
@@ -212,6 +210,19 @@ describe('keeping the sound as AAC, which plays everywhere', () => {
     fake.canMakeAac = () => false;
     await run(s(), hd).result;
     expect(audioOf()).not.toHaveProperty('codec');
+    expect(audioOf().quality.options.bitrate).toBe(96_000);
+  });
+
+  it('copies AAC sound that is already at or under the planned bitrate, instead of re-encoding it', async () => {
+    fake.audioTrack = { codec: 'aac', channels: 2, sampleRate: 48000 };
+    await run(s(), { ...hd, audioBps: 96_000 }).result;
+    expect(audioOf()).toEqual({ codec: 'aac' });
+  });
+
+  it('re-encodes AAC sound that is bigger than planned', async () => {
+    fake.audioTrack = { codec: 'aac', channels: 2, sampleRate: 48000 };
+    await run(s(), { ...hd, audioBps: 192_000 }).result;
+    expect(audioOf()).toMatchObject({ codec: 'aac', forceTranscode: true });
     expect(audioOf().quality.options.bitrate).toBe(96_000);
   });
 
@@ -239,7 +250,7 @@ describe('keeping the result in memory', () => {
 
   it.each([
     ['smallest file', s({ preset: 'small' })],
-    ['balanced at 720p', s({ resolution: '720' })],
+    ['balanced', s()],
     ['H.265 best quality', s({ codec: 'h265', preset: 'high' })],
     ['target 25 MB', s({ mode: 'target', targetBytes: 25 * MB })],
     ['sound removed, 24 fps', s({ muteAudio: true, fps: 24 })],
@@ -249,7 +260,8 @@ describe('keeping the result in memory', () => {
     expect(video.codec).toBe(settings.codec === 'h265' ? 'hevc' : 'avc');
     expect(video.hardwareAcceleration).toBe('no-preference');
     expect(video.forceTranscode).toBe(true);
-    if (settings.resolution === '720') expect([video.width, video.height]).toEqual([1280, 720]);
+    const plan = planOutput(settings, uhd);
+    expect([video.width, video.height]).toEqual([plan.width, plan.height]);
     if (settings.fps) expect(video.frameRate).toBe(settings.fps);
     else expect(video).not.toHaveProperty('frameRate');
     if (settings.muteAudio) expect(audio).toEqual({ discard: true });
@@ -257,7 +269,7 @@ describe('keeping the result in memory', () => {
   });
 
   it('fails clearly when the encoder hands back nothing', async () => {
-    fake.outcomes = Array(4).fill({ kind: 'ok', bytes: 0 });
+    fake.outcomes = [{ kind: 'ok', bytes: 0 }];
     await expect(run(s(), uhd).result).rejects.toThrow('The compressed file came back empty.');
   });
 
@@ -289,13 +301,12 @@ describe('saving straight to disk', () => {
     expect(saveTo.aborted).toBe(0);
   });
 
-  it('throws away a half-written file and starts the next attempt fresh', async () => {
+  it('throws away a half-written file when encoding fails', async () => {
     const saveTo = fakeSaveLocation();
-    fake.outcomes = [{ kind: 'throw', error: new Error('encoder crashed') }, { kind: 'ok', bytes: 2048 }];
-    const done = await run(s(), uhd, { saveTo: saveTo as unknown as FileSystemFileHandle }).result;
+    fake.outcomes = [{ kind: 'throw', error: new Error('encoder crashed') }];
+    await expect(run(s(), uhd, { saveTo: saveTo as unknown as FileSystemFileHandle }).result).rejects.toThrow('Compression stopped unexpectedly');
+    expect(saveTo.opened).toBe(1);
     expect(saveTo.aborted).toBe(1);
-    expect(saveTo.opened).toBe(2);
-    expect(done.blob.size).toBe(2048);
   });
 
   it('closes the video and stops when the chosen place cannot be written to', async () => {
@@ -307,37 +318,19 @@ describe('saving straight to disk', () => {
   });
 });
 
-describe('trying another way when encoding fails', () => {
-  it('retries with the software encoder and says so', async () => {
+describe('when encoding fails', () => {
+  it('stops after one pass and says what to try, without retrying', async () => {
     fake.outcomes = [{ kind: 'throw', error: new Error('EncodingError: hardware encoder reset') }];
-    const { result, progress, retries } = run(s(), hd);
-    const done = await result;
-    expect(fake.inits.map((i) => i.video.hardwareAcceleration)).toEqual(['no-preference', 'prefer-software']);
-    expect(retries).toHaveLength(1);
-    expect(progress).toContain(0);
-    expect(done.warnings[0]).toMatch(/software encoder/);
+    const { result, progress } = run(s(), hd);
+    await expect(result).rejects.toThrow('Compression stopped unexpectedly. Try again, or choose Smallest file.');
+    expect(fake.inits.map((i) => i.video.hardwareAcceleration)).toEqual(['no-preference']);
+    expect(progress).not.toContain(0);
   });
 
-  it('walks a 4K H.265 job down the whole ladder before giving up', async () => {
-    fake.outcomes = Array(5).fill({ kind: 'throw', error: new Error('boom') });
-    const { result, retries } = run(s({ codec: 'h265' }), uhd);
-    await expect(result).rejects.toThrow('Compression stopped unexpectedly');
-    expect(fake.inits.map((i) => [i.video.hardwareAcceleration, i.video.codec, Math.min(i.video.width, i.video.height)])).toEqual([
-      ['no-preference', 'hevc', 2160],
-      ['prefer-software', 'hevc', 2160],
-      ['prefer-software', 'avc', 2160],
-      ['prefer-software', 'avc', 1080],
-      ['prefer-software', 'avc', 720],
-    ]);
-    expect(retries).toHaveLength(4);
-  });
-
-  it('falls back to H.264 when the browser has no H.265 encoder', async () => {
-    const noHevc: Outcome = { kind: 'discard', track: 'video', reason: 'no_encodable_target_codec' };
-    fake.outcomes = [noHevc, noHevc];
-    const done = await run(s({ codec: 'h265', resolution: '720' }), uhd).result;
-    expect(fake.inits.at(-1)!.video.codec).toBe('avc');
-    expect(done.warnings).toContain("H.265 didn't work on this device, so the video was saved as H.264.");
+  it('says to choose H.264 when the browser has no H.265 encoder', async () => {
+    fake.outcomes = [{ kind: 'discard', track: 'video', reason: 'no_encodable_target_codec' }];
+    await expect(run(s({ codec: 'h265' }), uhd).result).rejects.toThrow(/can't create H.265 video. Open "More options" and choose H.264/);
+    expect(fake.inits).toHaveLength(1);
   });
 
   it('keeps going without sound when the audio cannot be processed', async () => {
@@ -346,132 +339,62 @@ describe('trying another way when encoding fails', () => {
     expect(done.warnings).toEqual(["The sound couldn't be kept, because your browser can't process this audio format."]);
   });
 
-  it('reports the first problem, not the last', async () => {
-    fake.outcomes = [{ kind: 'throw', error: new RangeError('Array buffer allocation failed') }, ...Array(3).fill({ kind: 'invalid' })];
-    await expect(run(s(), uhd).result).rejects.toThrow('too big for your browser');
-    expect(fake.inits).toHaveLength(4);
+  it('says plainly when the video is too big for the browser', async () => {
+    fake.outcomes = [{ kind: 'throw', error: new RangeError('Array buffer allocation failed') }];
+    await expect(run(s(), uhd).result).rejects.toThrow('too big for your browser to handle. Try Smallest file, or a shorter clip.');
   });
 
-  it('stops at once when the computer stops sharing the file', async () => {
+  it('says what to do when the computer stops sharing the file', async () => {
     fake.outcomes = [{ kind: 'throw', error: domError('NotReadableError') }];
     await expect(run(s(), uhd).result).rejects.toThrow(/OneDrive, iCloud or on a network drive/);
     expect(fake.inits).toHaveLength(1);
   });
 
-  it('closes the video after every attempt, so retries of a big file do not pile up', async () => {
-    fake.outcomes = Array(3).fill({ kind: 'throw', error: new Error('boom') });
-    await run(s(), uhd).result;
-    expect(fake.inputsOpened).toBe(4);
-    expect(fake.inputsDisposed).toBe(4);
+  it('closes the video after a failed pass', async () => {
+    fake.outcomes = [{ kind: 'throw', error: new Error('boom') }];
+    await run(s(), uhd).result.catch(() => {});
+    expect(fake.inputsOpened).toBe(1);
+    expect(fake.inputsDisposed).toBe(1);
   });
 });
 
-describe('landing under a size target', () => {
+describe('size targets', () => {
   const wanted = 5 * MB;
   const target = (over: Partial<CompressSettings> = {}) => s({ mode: 'target', targetBytes: wanted, ...over });
-  const sizes = () => fake.inits.map((i) => i.video.quality.options.bitrate as number);
 
-  it('encodes once when the first result is already under the target', async () => {
+  it('encodes once, and says nothing, when the result is under the target', async () => {
     fake.outcomes = [{ kind: 'ok', bytes: wanted - 1000 }];
-    const { result, retries } = run(target(), hd);
-    const done = await result;
+    const done = await run(target(), hd).result;
     expect(fake.inits).toHaveLength(1);
-    expect(retries).toEqual([]);
     expect(done.warnings).toEqual([]);
   });
 
-  it('squeezes again, with less video, when the first result is over', async () => {
-    fake.outcomes = [{ kind: 'ok', bytes: Math.round(wanted * 1.1) }, { kind: 'ok', bytes: wanted - 1000 }];
-    const { result, retries, progress } = run(target(), hd);
-    const done = await result;
-    expect(fake.inits).toHaveLength(2);
-    expect(sizes()[1]).toBeLessThan(sizes()[0] * 0.95);
-    expect(retries).toEqual(["That came out over your size, so we're trying again."]);
-    expect(progress).toContain(0);
-    expect(done.blob.size).toBe(wanted - 1000);
-    expect(done.warnings).toEqual([]);
-  });
-
-  it('also drops to a smaller size, and says so, when it missed by a lot', async () => {
-    fake.outcomes = [{ kind: 'ok', bytes: wanted * 2 }, { kind: 'ok', bytes: wanted - 1000 }];
+  it('encodes once, and says so honestly, when the result is over the target', async () => {
+    fake.outcomes = [{ kind: 'ok', bytes: Math.round(wanted * 1.1) }];
     const done = await run(target(), hd).result;
-    expect(fake.inits[1].video.height).toBe(720);
-    expect(done.warnings).toEqual(['To get under your size, it was saved at 720p.']);
-  });
-
-  it('keeps the smallest result and explains when nothing gets under the target', async () => {
-    fake.outcomes = [
-      { kind: 'ok', bytes: wanted * 2 },
-      { kind: 'ok', bytes: Math.round(wanted * 1.5) },
-      { kind: 'ok', bytes: Math.round(wanted * 1.3) },
-    ];
-    const done = await run(target(), hd).result;
-    expect(fake.inits).toHaveLength(3);
-    expect(done.blob.size).toBe(Math.round(wanted * 1.3));
-    expect(done.warnings.at(-1)).toMatch(/couldn't get this video under 5\.0 MB/);
-    expect(done.warnings.at(-1)).toMatch(/smallest we could make it was 6\.5 MB/);
-  });
-
-  it('keeps the first result if squeezing again fails', async () => {
-    fake.outcomes = [{ kind: 'ok', bytes: Math.round(wanted * 1.1) }, { kind: 'throw', error: new Error('boom') }];
-    const done = await run(target(), hd).result;
+    expect(fake.inits).toHaveLength(1);
     expect(done.blob.size).toBe(Math.round(wanted * 1.1));
-    expect(done.warnings.at(-1)).toMatch(/couldn't get this video under/);
-    expect(fake.inits).toHaveLength(2);
+    expect(done.warnings).toEqual(["We couldn't get this video under 5.0 MB. It came out at 5.5 MB."]);
   });
 
-  it('keeps the first result if squeezing again makes it bigger', async () => {
-    fake.outcomes = [{ kind: 'ok', bytes: Math.round(wanted * 1.1) }, { kind: 'ok', bytes: Math.round(wanted * 1.2) }];
-    const done = await run(target(), hd).result;
-    expect(done.blob.size).toBe(Math.round(wanted * 1.1));
-    expect(fake.inits).toHaveLength(2);
-  });
-
-  it('never squeezes a quality preset, however big the result', async () => {
+  it('never warns about size for a quality preset, however big the result', async () => {
     fake.outcomes = [{ kind: 'ok', bytes: wanted * 20 }];
-    await run(s(), hd).result;
-    expect(fake.inits).toHaveLength(1);
-  });
-
-  it('does not rewrite a file that is being saved straight to disk', async () => {
-    const saveTo = fakeSaveLocation();
-    fake.outcomes = [{ kind: 'ok', bytes: wanted * 2 }];
-    const done = await run(target(), hd, { saveTo: saveTo as unknown as FileSystemFileHandle }).result;
-    expect(fake.inits).toHaveLength(1);
-    expect(saveTo.opened).toBe(1);
-    expect(done.warnings.at(-1)).toMatch(/couldn't get this video under/);
-  });
-
-  it('keeps going from the software encoder if that is what worked', async () => {
-    fake.outcomes = [{ kind: 'throw', error: new Error('boom') }, { kind: 'ok', bytes: wanted * 2 }, { kind: 'ok', bytes: wanted - 1 }];
-    const done = await run(target(), hd).result;
-    expect(fake.inits.map((i) => i.video.hardwareAcceleration)).toEqual(['no-preference', 'prefer-software', 'prefer-software']);
-    expect(done.warnings[0]).toMatch(/software encoder/);
-  });
-
-  it('stops squeezing when cancelled', async () => {
-    fake.outcomes = [{ kind: 'ok', bytes: wanted * 2 }, { kind: 'cancel' }];
-    const { engine, result } = run(target(), hd);
-    fake.onExecute = () => {
-      if (fake.inits.length === 2) engine.cancel();
-    };
-    await expect(result).rejects.toMatchObject({ kind: 'cancelled' });
+    expect((await run(s(), hd).result).warnings).toEqual([]);
   });
 });
 
 describe('cancelling', () => {
-  it('stops without retrying', async () => {
+  it('stops and says it was cancelled', async () => {
     fake.outcomes = [{ kind: 'cancel' }];
-    const { engine, result, retries } = run(s(), uhd);
+    const { engine, result } = run(s(), uhd);
     fake.onExecute = () => engine.cancel();
     const error = await result.catch((e: unknown) => e);
     expect(error).toBeInstanceOf(EngineError);
     expect((error as InstanceType<typeof EngineError>).kind).toBe('cancelled');
-    expect(retries).toEqual([]);
     expect(fake.inits).toHaveLength(1);
   });
 
-  it('gives up retrying if cancelled after an attempt failed', async () => {
+  it('reports a cancel, not a failure, when the encoder fails as it is cancelled', async () => {
     fake.outcomes = [{ kind: 'throw', error: new Error('boom') }];
     const { engine, result } = run(s(), uhd);
     fake.onExecute = () => engine.cancel();

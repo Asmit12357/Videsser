@@ -198,7 +198,7 @@ test('when the encoder fails, the error is plain and "Try again" recovers', asyn
   await waitReady(page);
   await encoder(page, { fail: true });
   await page.getByRole('button', { name: 'Compress video' }).click();
-  await expectError(page, 'Compression stopped unexpectedly. Try the Balanced preset, or a lower resolution.');
+  await expectError(page, 'Compression stopped unexpectedly. Try again, or choose Smallest file.');
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(tool(page)).toHaveAttribute('data-state', 'ready');
   await encoder(page, { fail: false });

@@ -1,5 +1,6 @@
 export type PresetId = 'small' | 'balanced' | 'high';
-export type ResolutionId = 'original' | '1080' | '720' | '480' | '360';
+/** "auto" lets the tool pick a size that compresses fast (see plan.ts). The others are for the benchmark and tests. */
+export type ResolutionId = 'auto' | 'original' | '1080' | '720' | '480' | '360' | '240' | '144';
 export type Codec = 'h264' | 'h265';
 
 export interface CompressSettings {
@@ -27,18 +28,10 @@ export const PRESETS: Record<PresetId, { label: string; blurb: string; crf: numb
   high: { label: 'Best quality', blurb: 'Looks the same, still smaller', crf: 23 },
 };
 
-export const RESOLUTIONS: { id: ResolutionId; label: string }[] = [
-  { id: 'original', label: 'Keep original' },
-  { id: '1080', label: '1080p' },
-  { id: '720', label: '720p' },
-  { id: '480', label: '480p' },
-  { id: '360', label: '360p' },
-];
-
 export const DEFAULT_SETTINGS: CompressSettings = {
   mode: 'preset',
   preset: 'balanced',
-  resolution: 'original',
+  resolution: 'auto',
   targetBytes: 25 * 1024 * 1024,
   codec: 'h264',
   crf: null,

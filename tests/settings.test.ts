@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS, minTargetBytes, planTargetBitrate, type CompressSettings } from '../src/lib/settings';
 import { bitsPerPixel, fitShortSide, planOutput, type SourceInfo } from '../src/lib/plan';
 
-const base: CompressSettings = { ...DEFAULT_SETTINGS };
+// At the original size, so these tests see the bitrate and frame-rate rules on their own. The
+// automatic size is tested in plan.test.ts.
+const base: CompressSettings = { ...DEFAULT_SETTINGS, resolution: 'original' };
 const hd: SourceInfo = {
+  bytes: 100 * 1024 ** 2,
   durationSec: 100,
   width: 1920,
   height: 1080,

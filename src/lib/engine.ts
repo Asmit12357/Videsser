@@ -14,7 +14,7 @@ import {
   type StreamTargetChunk,
 } from 'mediabunny';
 import { formatBytes, formatDuration } from './format';
-import { fallbackAttempts, planOutput, retryForTarget, type Attempt, type SourceInfo } from './plan';
+import { planOutput, type SourceInfo } from './plan';
 import { resizeOnGpu } from './resize';
 import type { CompressSettings } from './settings';
 
@@ -44,28 +44,10 @@ export interface CompressResult {
 export interface CompressOptions {
   /** When set, the result is written to this file as it is made instead of being held in memory. */
   saveTo?: FileSystemFileHandle;
-  /** Called when an attempt failed and another way of encoding is about to be tried. */
-  onRetry?: (message: string) => void;
 }
-
-interface AttemptResult {
-  blob: Blob;
-  warnings: string[];
-  savedToDisk: boolean;
-}
-
-/** How many extra passes may be spent getting a result under the size the person asked for. */
-const MAX_SQUEEZES = 2;
 
 /** A result this much shorter than the original means the video data ran out early. */
 const MISSING_END_SEC = 0.5;
-
-/** The place the person chose to save to can't be written, so no other way of encoding will help. */
-class SaveLocationError extends EngineError {
-  constructor() {
-    super('failed', "We couldn't save to the place you chose. Try again and pick a different folder.");
-  }
-}
 
 const UNREADABLE =
   "This file couldn't be read. It may be damaged, or in a format we don't support yet. Try an MP4, MOV, MKV or WebM file.";
@@ -132,6 +114,7 @@ export async function inspect(file: File): Promise<SourceInfo> {
       video.getDisplayHeight(),
     ]);
     return {
+      bytes: file.size,
       durationSec,
       width,
       height,
@@ -149,31 +132,21 @@ export async function inspect(file: File): Promise<SourceInfo> {
   }
 }
 
-/** Turns whatever the browser threw into a plain message, and says whether another way of encoding could help. */
-function explain(error: unknown): { failure: EngineError; retry: boolean } {
-  if (error instanceof SaveLocationError) return { failure: error, retry: false };
-  if (error instanceof EngineError) return { failure: error, retry: true };
+/** Turns whatever the browser threw into a plain message. */
+function explain(error: unknown): EngineError {
+  if (error instanceof EngineError) return error;
   const name = error instanceof Error ? error.name : '';
   const message = error instanceof Error ? error.message : String(error);
   if (name === 'NotReadableError' || name === 'NotFoundError' || name === 'SecurityError') {
-    return {
-      failure: new EngineError(
-        'failed',
-        "Your computer stopped sharing this file part-way through. If it's in OneDrive, iCloud or on a network drive, copy it to a local folder first and try again.",
-      ),
-      retry: false,
-    };
+    return new EngineError(
+      'failed',
+      "Your computer stopped sharing this file part-way through. If it's in OneDrive, iCloud or on a network drive, copy it to a local folder first and try again.",
+    );
   }
   if (name === 'QuotaExceededError' || name === 'RangeError' || /memory|allocation/i.test(message)) {
-    return {
-      failure: new EngineError('failed', 'This video is too big for your browser to handle. Try a smaller resolution, or a shorter clip.'),
-      retry: true,
-    };
+    return new EngineError('failed', 'This video is too big for your browser to handle. Try Smallest file, or a shorter clip.');
   }
-  return {
-    failure: new EngineError('failed', 'Compression stopped unexpectedly. Try the Balanced preset, or a lower resolution.'),
-    retry: true,
-  };
+  return new EngineError('failed', 'Compression stopped unexpectedly. Try again, or choose Smallest file.');
 }
 
 export class Engine {
@@ -181,9 +154,8 @@ export class Engine {
   private cancelled = false;
 
   /**
-   * Re-encodes `file` to an MP4 using the browser's hardware-accelerated encoder. If that fails it
-   * tries software encoding, then H.264, then smaller sizes before giving up.
-   * `onProgress` receives a fraction from 0 to 1.
+   * Re-encodes `file` to an MP4 in one pass, with the browser's video encoder (the browser picks the
+   * device's fast hardware encoder when it has one). `onProgress` receives a fraction from 0 to 1.
    */
   async compress(
     file: File,
@@ -194,90 +166,33 @@ export class Engine {
   ): Promise<CompressResult> {
     this.cancelled = false;
     const started = performance.now();
-    let firstFailure: EngineError | null = null;
-
-    for (const [index, attempt] of fallbackAttempts(settings, source).entries()) {
-      if (index > 0) {
-        onProgress(0);
-        options.onRetry?.("That didn't work, so we're trying another way. This can take longer.");
+    try {
+      const { blob, warnings, savedToDisk } = await this.encode(file, settings, source, onProgress, options.saveTo);
+      if (settings.mode === 'target' && blob.size > settings.targetBytes) {
+        warnings.push(`We couldn't get this video under ${formatBytes(settings.targetBytes)}. It came out at ${formatBytes(blob.size)}.`);
       }
-      try {
-        const first = await this.runAttempt(file, attempt, source, onProgress, options.saveTo);
-        const { blob, warnings, savedToDisk } = await this.fitTarget(file, attempt, first, settings.targetBytes, source, onProgress, options);
-        return { blob, elapsedMs: performance.now() - started, warnings: [...attempt.notes, ...warnings], savedToDisk };
-      } catch (error) {
-        if (this.cancelled || error instanceof ConversionCanceledError) {
-          throw new EngineError('cancelled', 'Compression cancelled.');
-        }
-        console.error('[compress] attempt', index + 1, 'failed', error);
-        const { failure, retry } = explain(error);
-        firstFailure ??= failure;
-        if (!retry) throw failure;
+      return { blob, elapsedMs: performance.now() - started, warnings, savedToDisk };
+    } catch (error) {
+      if (this.cancelled || error instanceof ConversionCanceledError) {
+        throw new EngineError('cancelled', 'Compression cancelled.');
       }
+      console.error('[compress] failed', error);
+      throw explain(error);
     }
-    throw firstFailure ?? new EngineError('failed', 'Compression stopped unexpectedly.');
   }
 
-  /**
-   * Very detailed video can come out over a size target. Tries again with less video (and a smaller
-   * picture when it was far over) and keeps the smallest result. A file being saved straight to disk
-   * is left alone, since another attempt would overwrite it.
-   */
-  private async fitTarget(
+  private async encode(
     file: File,
-    attempt: Attempt,
-    first: AttemptResult,
-    wantedBytes: number,
-    source: SourceInfo,
-    onProgress: (fraction: number) => void,
-    options: CompressOptions,
-  ): Promise<AttemptResult> {
-    if (attempt.settings.mode !== 'target') return first;
-
-    let best = first;
-    let current = attempt.settings;
-    const notes: string[] = [];
-    for (let pass = 0; pass < MAX_SQUEEZES && !options.saveTo && best.blob.size > wantedBytes; pass++) {
-      const next = retryForTarget(current, source, best.blob.size, wantedBytes);
-      if (!next) break;
-      onProgress(0);
-      options.onRetry?.("That came out over your size, so we're trying again.");
-      let result: AttemptResult;
-      try {
-        result = await this.runAttempt(file, { ...attempt, settings: next.settings }, source, onProgress, undefined);
-      } catch (error) {
-        if (this.cancelled || error instanceof ConversionCanceledError) {
-          throw new EngineError('cancelled', 'Compression cancelled.');
-        }
-        console.error('[compress] squeeze', pass + 1, 'failed', error);
-        break;
-      }
-      current = next.settings;
-      if (result.blob.size >= best.blob.size) break;
-      best = result;
-      if (next.note) notes.push(next.note);
-    }
-    if (best.blob.size > wantedBytes) {
-      notes.push(
-        `We couldn't get this video under ${formatBytes(wantedBytes)}. The smallest we could make it was ${formatBytes(best.blob.size)}.`,
-      );
-    }
-    return { ...best, warnings: [...best.warnings, ...notes] };
-  }
-
-  private async runAttempt(
-    file: File,
-    attempt: Attempt,
+    settings: CompressSettings,
     source: SourceInfo,
     onProgress: (fraction: number) => void,
     saveTo: FileSystemFileHandle | undefined,
-  ): Promise<AttemptResult> {
-    const { settings } = attempt;
+  ): Promise<Omit<CompressResult, 'elapsedMs'>> {
     const plan = planOutput(settings, source);
     const writable = saveTo
       ? await saveTo.createWritable().catch((error: unknown) => {
           console.error('[compress] could not open the save location', error);
-          throw new SaveLocationError();
+          throw new EngineError('failed', "We couldn't save to the place you chose. Try again and pick a different folder.");
         })
       : null;
     const input = openInput(file);
@@ -301,7 +216,7 @@ export class Engine {
           ...(plan.frameRate ? { frameRate: plan.frameRate } : {}),
           codec: settings.codec === 'h265' ? 'hevc' : 'avc',
           quality: new Quality({ bitrate: plan.videoBps }),
-          hardwareAcceleration: attempt.hardware,
+          hardwareAcceleration: 'no-preference',
           forceTranscode: true,
         },
         audio: plan.audioBps ? await audioOptions(input, plan.audioBps, source) : { discard: true },
