@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     q: 'Can I use this video compressor for Discord?',
-    a: 'Yes. Choose "Hit a file size" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit, or 8 MB to fit older limits. The result lands at or a little under the size you typed, so Discord will accept it. For long videos, also pick 720p or 480p so the picture stays clean.',
+    a: 'Yes. Choose "Hit a file size" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit, or 8 MB to fit older limits. The result lands at or a little under the size you typed, so Discord will accept it.',
   },
   {
     q: 'Does compressing a video reduce quality?',
@@ -66,7 +66,7 @@ const faqs = [
   },
 ];
 
-const guide = [
+const guide: { title: string; body: string[]; link?: { before: string; text: string; href: string; after: string } }[] = [
   {
     title: 'What a video compressor does',
     body: [
@@ -89,6 +89,12 @@ const guide = [
       'To use this as a Discord video compressor, choose “Hit a file size” and type the size you need. About 19 MB keeps you safely under the current free limit. Type 8 MB if you want a file that also fits older limits or a server’s own rules. The compressor works out the bitrate from the length of your video, and the result lands at or a little under the size you asked for.',
       'The same approach works for any site with an upload cap, such as email attachments, forms, chat apps and course portals.',
     ],
+    link: {
+      before: 'Sending to Discord? Our ',
+      text: 'Discord video compressor',
+      href: '/discord-video-compressor/',
+      after: ' has one-click sizes for free and Nitro Basic accounts.',
+    },
   },
   {
     title: 'How to get the best result',
@@ -200,6 +206,15 @@ const schema = [
               {part.body.map((para) => (
                 <p class="mt-3 max-w-prose text-muted">{para}</p>
               ))}
+              {part.link && (
+                <p class="mt-3 max-w-prose text-muted">
+                  {part.link.before}
+                  <a href={part.link.href} class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">
+                    {part.link.text}
+                  </a>
+                  {part.link.after}
+                </p>
+              )}
             </article>
           ))
         }

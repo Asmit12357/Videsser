@@ -79,6 +79,19 @@ test('compresses for Discord and downloads an MP4 near the size asked for', asyn
   expect(log.pageErrors).toEqual([]);
 });
 
+test('the home page links to the Discord page', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('main').getByRole('link', { name: 'Discord video compressor', exact: true });
+  await expect(link).toHaveAttribute('href', PAGE);
+  // The words around the link keep their spaces.
+  await expect(link.locator('xpath=..')).toHaveText('Sending to Discord? Our Discord video compressor has one-click sizes for free and Nitro Basic accounts.');
+  await link.click();
+  await expect(page).toHaveTitle('discord video compressor');
+  // The resolution menu is gone, so the FAQ no longer tells people to pick one.
+  await page.goto('/');
+  await expect(page.getByText(/720p|480p/)).toHaveCount(0);
+});
+
 test('the home page compressor has no Discord quick picks and still opens on a quality', async ({ page }) => {
   await openTool(page);
   await pick(page, fixture('h264-aac-360p.mp4'));
