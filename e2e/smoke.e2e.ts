@@ -96,6 +96,21 @@ test('robots.txt and the sitemap point at the real site', async ({ request }) =>
   expect(listed.sort()).toEqual(PAGES.map((path) => SITE + path).sort());
 });
 
+test('the EZ mark sits beside the site name and is the favicon', async ({ page, request }) => {
+  await page.goto('/how-it-works/');
+  // The mark is decoration: the link is still read out as the site name.
+  const home = page.locator('header').getByRole('link', { name: 'EZ Video Compressor', exact: true });
+  await expect(home.locator('svg[aria-hidden="true"] rect')).toHaveAttribute('fill', '#2338ff');
+  // On the cobalt band it turns white so it doesn't vanish.
+  await page.goto('/');
+  await expect(home.locator('svg rect')).toHaveAttribute('fill', '#ffffff');
+
+  expect(await (await request.get('/favicon.svg')).text()).toContain('fill="#2338ff"');
+  const ico = await request.get('/favicon.ico');
+  expect(ico.status()).toBe(200);
+  expect((await ico.body()).subarray(1, 4).toString()).toBe('PNG');
+});
+
 test('the page is light: the video library waits until the page is idle', async ({ page }, testInfo) => {
   const scripts: { url: string; bytes: number }[] = [];
   page.on('response', async (response) => {

@@ -1,0 +1,22 @@
+---
+// The "EZ" mark from EZ College Finder, in this site's cobalt instead of black. On the cobalt band it
+// turns white with cobalt letters, so it doesn't vanish into the band. The letters are shapes, not font
+// text, so the mark looks the same everywhere. public/favicon.svg and public/favicon.ico use the same
+// paths: keep them in sync.
+interface Props {
+  size?: number;
+  class?: string;
+  /** Set when the mark sits on the cobalt band. */
+  onCobalt?: boolean;
+}
+
+const { size = 32, class: className = '', onCobalt = false } = Astro.props;
+const square = onCobalt ? '#ffffff' : '#2338ff';
+const letters = onCobalt ? '#2338ff' : '#ffffff';
+---
+
+<svg class={className} width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <rect width="32" height="32" rx="5" fill={square} />
+  <path d="M6.75 9H14.75V12H9.95V14.5H13.95V17.5H9.95V20H14.75V23H6.75Z" fill={letters} />
+  <path d="M16.75 9H25.25V12L20.75 20H25.25V23H16.75V20L21.25 12H16.75Z" fill={letters} />
+</svg>

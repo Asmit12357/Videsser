@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { BOOT_SCRIPT } from '../lib/theme';
+import Logo from '../components/Logo.astro';
 
 interface Props {
   title: string;
@@ -78,7 +79,10 @@ const footerNav = [
           hero && '[--focus:var(--color-butter)]',
         ]}
       >
-        <a href="/" class="-my-2.5 py-2.5 font-display text-base font-bold tracking-tight whitespace-nowrap sm:text-xl">EZ Video Compressor</a>
+        <a href="/" class="-my-2.5 flex items-center gap-2.5 py-2.5 font-display text-base font-bold tracking-tight whitespace-nowrap sm:text-xl">
+          <Logo class="size-7 shrink-0 sm:size-8" onCobalt={hero} />
+          EZ Video Compressor
+        </a>
         <div class="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main" class="flex gap-3 text-sm font-medium whitespace-nowrap sm:gap-5 sm:text-[0.95rem]">
             {
