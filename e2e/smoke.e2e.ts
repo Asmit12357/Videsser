@@ -84,11 +84,16 @@ test('the error page for Cloudflare offers a retry and a way home', async ({ pag
 
 test('robots.txt and the sitemap point at the real site', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text();
-  expect(robots).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
+  expect(robots).toContain(`Sitemap: ${SITE}/sitemap.xml`);
   expect(robots).not.toMatch(/Disallow:\s*\/\s*$/m);
-  const index = await (await request.get('/sitemap-index.xml')).text();
-  const sitemap = await (await request.get(new URL(index.match(/<loc>([^<]+)<\/loc>/)![1]).pathname)).text();
-  for (const path of PAGES) expect(sitemap).toContain(`<loc>${SITE}${path}</loc>`);
+
+  // One sitemap that lists every page, and nothing else: no error pages.
+  const response = await request.get('/sitemap.xml');
+  expect(response.status()).toBe(200);
+  const sitemap = await response.text();
+  expect(sitemap).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(listed.sort()).toEqual(PAGES.map((path) => SITE + path).sort());
 });
 
 test('the page is light: the video library waits until the page is idle', async ({ page }, testInfo) => {

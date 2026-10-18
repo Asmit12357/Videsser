@@ -58,6 +58,8 @@ Security and cache headers live in `public/_headers`. No special isolation heade
 
 Pages shows `404.html` for any address that doesn't exist, with a real 404 status. The site has no server code, so Pages never needs `500.html` itself. It's there for Cloudflare's custom error pages: once the domain is on Cloudflare, point the 5xx error page at `https://ezvideocompressor.com/500.html`. Both error pages are marked `noindex` and left out of the sitemap.
 
+`robots.txt` is in `public/`. The sitemap is built at `/sitemap.xml` from `src/pages/sitemap.xml.ts`, which lists every page in `src/pages` except the error pages, so a new page is added to it automatically.
+
 ## Browser support
 
 Compression needs WebCodecs. It has been tested in Chromium (Chrome and Edge). Safari and Firefox also ship WebCodecs but have not been tested yet, so check them before launch with [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Browsers without it see a clear message instead of a broken tool. Input files can be MP4, MOV, MKV or WebM. Output is always MP4 (H.264, with AAC audio: copied as it is when it's already 96 kbps or less, otherwise re-encoded to about 96 kbps). For speed, the tool picks the output size itself and there is no setting for it: 360p for most videos, 240p for Smallest file and for files over 500 MB or longer than 10 minutes, and up to 1080p for Best quality. Except at Best quality, faster video is brought down to 30 fps. Each video is encoded once, with no retries. AVI, WMV and FLV are not supported; the tool says so instead of failing silently. H.265 output is offered only on devices that can encode it.
