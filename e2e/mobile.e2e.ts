@@ -85,7 +85,7 @@ for (const [name, device] of Object.entries(SCREENS)) {
   test.describe(name, () => {
     if (device) test.use(device);
 
-    for (const path of ['/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html']) {
+    for (const path of ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html']) {
       test(`${path} fits the screen`, async ({ page }) => {
         await page.goto(path);
         await expectNoSidewaysScroll(page);

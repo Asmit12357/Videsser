@@ -1,0 +1,198 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Compressor from '../components/Compressor.astro';
+
+// Discord's free limit went from 10 MB to 20 MB in 2026 (Discord patch notes, 8 September 2026).
+// Nitro Basic is 50 MB. Each pick aims under its limit, so a result that lands a little over still fits.
+const limits = [
+  { label: 'Free account', limit: '20 MB', aimMB: 18 },
+  { label: 'Nitro Basic', limit: '50 MB', aimMB: 45 },
+];
+
+const steps = [
+  { title: 'Add your video', body: 'Drop it in, paste it, or choose a file. It opens right here in your browser.' },
+  { title: 'Pick your Discord limit', body: 'Free account or Nitro Basic, or type any size. We aim a little under it.' },
+  { title: 'Download and send', body: 'Check the new size, save the MP4, then drag it into your Discord chat.' },
+];
+
+const limitFacts = [
+  {
+    title: 'Free accounts: 20 MB',
+    body: 'Discord raised the free limit from 10 MB to 20 MB per file in 2026. Older guides that say 8 MB or 10 MB are out of date.',
+  },
+  {
+    title: 'Nitro Basic: 50 MB',
+    body: 'Nitro Basic lets you send files up to 50 MB. Full Nitro allows much bigger files.',
+  },
+  {
+    title: 'Your limit can differ',
+    body: 'Discord tries out other limits on some accounts and can change them at any time. If Discord says a file is too big, it shows your limit.',
+  },
+  {
+    title: 'It goes by the sender',
+    body: 'The limit belongs to the account sending the file, not the server or the person watching it.',
+  },
+];
+
+const expectations = [
+  {
+    title: 'Close to the size, usually a little under',
+    body: 'Most videos land at or just under the size you pick. Very grainy or fast-moving footage can come out a little over. If that happens, the result says so, and you can try a smaller size.',
+  },
+  {
+    title: 'A smaller picture, made quickly',
+    body: 'To keep compressing fast, the video is made smaller, usually 360p, and smaller still for long videos or tight sizes. That looks fine in a Discord chat, but it is not a full-screen copy of your original.',
+  },
+  {
+    title: 'Long videos need more room',
+    body: 'Every second of video needs some space, so a long video may not fit in 20 MB at all. If your size is too small for the video’s length, the tool tells you the smallest size it can make.',
+  },
+  {
+    title: 'An MP4 that Discord plays',
+    body: 'The result is an MP4 with H.264 video, which plays right in the chat. Keep H.264 for Discord: the H.265 option makes smaller files, but they may not play there.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'What size should I compress a video to for Discord?',
+    a: 'A little under your limit. For a free account, aim for about 18 MB to fit the 20 MB limit. With Nitro Basic, aim for about 45 MB to fit 50 MB. The quick picks above the size box do this for you.',
+  },
+  {
+    q: 'Why aim under the limit instead of right at it?',
+    a: 'Apps count megabytes in slightly different ways, and some videos come out a little over the size you pick. Aiming under leaves room for both, so the file still fits.',
+  },
+  {
+    q: 'What if my video is already small enough?',
+    a: 'Then send it as it is. The tool only makes videos smaller, so if it says your size isn’t smaller than the original, the video already fits under that limit.',
+  },
+  {
+    q: 'Will my compressed video definitely upload to Discord?',
+    a: 'We can’t promise it. Discord sets the limit for each account, can try out different limits on some accounts, and can change them. If Discord turns the file down, check the limit it shows and compress again with a smaller size.',
+  },
+  {
+    q: 'How long can a video be and still fit under 20 MB?',
+    a: 'It depends on the video. Short clips fit easily. For long ones, the tool shows the smallest size it can make for that length before you start, so you know straight away if it won’t fit.',
+  },
+  {
+    q: 'Is my video uploaded anywhere?',
+    a: 'No. The compressing happens in your browser, on your own device. Your video is only sent anywhere when you send it on Discord yourself.',
+  },
+  {
+    q: 'Does it work on my phone?',
+    a: 'It runs in modern browsers with WebCodecs, and works best in Chrome and Edge. If your browser can’t compress video, the page tells you up front instead of failing halfway.',
+  },
+  {
+    q: 'Is it free? Is there a watermark?',
+    a: 'It is free, with no account, no trial and no watermark. The file you download is just your video, smaller.',
+  },
+];
+
+const link = 'font-semibold text-cobalt underline underline-offset-4 dark:text-butter';
+---
+
+<Layout
+  hero
+  title="discord video compressor"
+  description="Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB, right in your browser. No upload, no sign-up, no watermark."
+>
+  <section slot="hero" aria-label="Compress a video for Discord" class="mx-auto max-w-6xl px-5 pt-8 pb-0 sm:px-8 sm:pt-14">
+    <h1 class="max-w-5xl font-extrabold">
+      <span class="mb-4 block font-display text-lg font-semibold tracking-normal text-butter sm:text-xl">Discord video compressor</span>{' '}
+      <span class="squeeze-in block text-[clamp(3.25rem,11vw,8.5rem)] leading-[0.92]">Make it fit on Discord.</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-xl text-white/90">
+      Pick your upload limit, compress, and send. It all happens in your browser, so nothing is uploaded, and there is no sign-up or watermark.
+    </p>
+    <div class="relative z-10 mt-10 -mb-28 sm:-mb-24">
+      <Compressor limits={limits} />
+    </div>
+  </section>
+
+  <div class="mx-auto flex max-w-6xl flex-col gap-28 px-5 pt-44 pb-28 sm:px-8 sm:pt-40">
+    <section aria-labelledby="steps-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="steps-title" class="text-4xl font-bold sm:text-5xl">Three steps to a video Discord will take.</h2>
+      <ol class="flex flex-col">
+        {
+          steps.map((step, i) => (
+            <li class="grid grid-cols-[3.5rem_1fr] items-baseline gap-4 border-t border-line py-6 first:border-t-0 first:pt-0">
+              <span class="font-display text-5xl font-bold text-cobalt tabular dark:text-butter">{i + 1}</span>
+              <div>
+                <h3 class="text-2xl font-semibold">{step.title}</h3>
+                <p class="mt-1 max-w-prose text-muted">{step.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="limits-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="limits-title" class="text-4xl font-bold sm:text-5xl">Discord’s upload limits.</h2>
+      <div>
+        <dl class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {
+            limitFacts.map((fact) => (
+              <div class="border-t-2 border-cobalt pt-4 dark:border-butter">
+                <dt class="font-display text-xl font-semibold">{fact.title}</dt>
+                <dd class="mt-2 text-muted">{fact.body}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="mt-8 max-w-prose text-sm text-muted">Checked in October 2026. Discord’s own help pages have the latest limits.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="expect-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="expect-title" class="text-4xl font-bold sm:text-5xl">What to expect.</h2>
+      <div class="flex flex-col gap-10">
+        {
+          expectations.map((part) => (
+            <article>
+              <h3 class="text-2xl font-semibold">{part.title}</h3>
+              <p class="mt-3 max-w-prose text-muted">{part.body}</p>
+            </article>
+          ))
+        }
+        <p class="max-w-prose text-muted">
+          Want to know more? Read <a href="/how-it-works" class={link}>how it works</a>, or see our{' '}
+          <a href="/privacy" class={link}>privacy policy</a>.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="faq-title" class="text-4xl font-bold sm:text-5xl">Discord video compressor FAQ</h2>
+      <div class="flex flex-col">
+        {
+          faqs.map((faq) => (
+            <details class="group border-t border-line py-5 last:border-b">
+              <summary class="-my-2 flex cursor-pointer list-none items-center justify-between gap-4 py-2 font-display text-xl font-semibold">
+                {faq.q}
+                <span
+                  aria-hidden="true"
+                  class="text-2xl text-cobalt transition-transform group-open:rotate-45 dark:text-butter"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 max-w-prose text-muted">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="more-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <h2 id="more-title" class="text-4xl font-bold sm:text-5xl">Not for Discord?</h2>
+      <div>
+        <p class="max-w-prose text-muted">
+          The same tool works for email, forms, chat apps and anywhere else with a size limit. Use the
+          general <a href="/" class={link}>video compressor</a> to pick a quality or aim for any size you like.
+        </p>
+        <a href="/" class="btn-primary mt-8 text-lg">Open the video compressor</a>
+      </div>
+    </section>
+  </div>
+</Layout>

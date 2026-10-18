@@ -1,7 +1,17 @@
 ---
 import { PRESETS } from '../lib/settings';
 
+interface Props {
+  /**
+   * Size limits to offer as quick picks. When given, the tool opens on "Hit a file size" aimed at the
+   * first one. Each aims a little under its limit, so a result that lands slightly over still fits.
+   */
+  limits?: { label: string; limit: string; aimMB: number }[];
+}
+
+const { limits } = Astro.props;
 const presets = Object.entries(PRESETS);
+const startMB = limits?.[0]?.aimMB ?? 25;
 ---
 
 <div
@@ -79,13 +89,13 @@ const presets = Object.entries(PRESETS);
         <label
           class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
-          <input type="radio" name="mode" value="preset" class="sr-only" checked />
+          <input type="radio" name="mode" value="preset" class="sr-only" checked={!limits} />
           Pick a quality
         </label>
         <label
           class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
-          <input type="radio" name="mode" value="target" class="sr-only" />
+          <input type="radio" name="mode" value="target" class="sr-only" checked={!!limits} />
           Hit a file size
         </label>
       </div>
@@ -103,9 +113,30 @@ const presets = Object.entries(PRESETS);
       </div>
 
       <div data-el="targetPanel" hidden class="flex flex-col gap-2">
+        {
+          limits && (
+            <fieldset class="mb-3 flex flex-col gap-2">
+              <legend class="mb-1 font-medium">Where is it going?</legend>
+              <div class="grid gap-3 sm:grid-cols-3">
+                {limits.map((item, i) => (
+                  <label class="tile">
+                    <input type="radio" name="limit" value={item.aimMB} class="sr-only" checked={i === 0} />
+                    <span class="font-display text-lg font-semibold">{item.label}</span>
+                    <span class="text-sm opacity-80">{item.limit} limit, aims for {item.aimMB} MB</span>
+                  </label>
+                ))}
+                <label class="tile">
+                  <input type="radio" name="limit" value="" class="sr-only" />
+                  <span class="font-display text-lg font-semibold">Another size</span>
+                  <span class="text-sm opacity-80">Type the size you need below</span>
+                </label>
+              </div>
+            </fieldset>
+          )
+        }
         <label for="target-size" class="font-medium">Aim for about</label>
         <div class="flex max-w-xs gap-2">
-          <input id="target-size" data-el="targetValue" type="number" inputmode="decimal" min="0" step="any" value="25" class="field" />
+          <input id="target-size" data-el="targetValue" type="number" inputmode="decimal" min="0" step="any" value={startMB} class="field" />
           <select data-el="targetUnit" class="field w-24" aria-label="Unit">
             <option value="MB" selected>MB</option>
             <option value="GB">GB</option>

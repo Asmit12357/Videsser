@@ -239,6 +239,31 @@ export function initTool(root: HTMLElement): void {
     refreshTargetHint();
   }
 
+  // ---------- size-limit quick picks (only on pages that offer them) ----------
+
+  /** A quick pick fills in its size. "Another size" leaves the size alone and moves to the field. */
+  function pickLimit(mb: string) {
+    const value = $<HTMLInputElement>('targetValue');
+    if (mb) {
+      value.value = mb;
+      $<HTMLSelectElement>('targetUnit').value = 'MB';
+    } else {
+      value.focus();
+      value.select();
+    }
+    refreshTargetHint();
+  }
+
+  /** Typing a size selects the quick pick it matches, or "Another size". */
+  function syncLimit() {
+    const picks = [...root.querySelectorAll<HTMLInputElement>('input[name="limit"]')];
+    if (picks.length === 0) return;
+    const inMB = $<HTMLSelectElement>('targetUnit').value === 'MB';
+    const typed = Number($<HTMLInputElement>('targetValue').value);
+    const match = picks.find((pick) => pick.value !== '' && inMB && Number(pick.value) === typed);
+    (match ?? picks.find((pick) => pick.value === ''))!.checked = true;
+  }
+
   function syncCrf() {
     const on = $<HTMLInputElement>('crfOn').checked;
     const slider = $<HTMLInputElement>('crf');
@@ -427,7 +452,11 @@ export function initTool(root: HTMLElement): void {
   root.addEventListener('input', (e) => {
     const target = e.target as HTMLElement;
     if (target.matches('input[name="mode"]')) syncMode();
-    else if (target.matches('[data-el="targetValue"], [data-el="targetUnit"], [data-el="mute"]')) refreshTargetHint();
+    else if (target.matches('input[name="limit"]')) pickLimit((target as HTMLInputElement).value);
+    else if (target.matches('[data-el="targetValue"], [data-el="targetUnit"], [data-el="mute"]')) {
+      if (!target.matches('[data-el="mute"]')) syncLimit();
+      refreshTargetHint();
+    }
     else if (target.matches('[data-el="crfOn"], [data-el="crf"]')) syncCrf();
   });
 

@@ -3,7 +3,7 @@ import { CONTACT_EMAIL } from '../src/lib/site';
 import { watch } from './helpers';
 
 const SITE = 'https://ezvideocompressor.com';
-const PAGES = ['/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/'];
+const PAGES = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/'];
 
 for (const path of PAGES) {
   test(`${path} loads cleanly with its metadata intact`, async ({ page, request }) => {
