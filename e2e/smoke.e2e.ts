@@ -104,6 +104,13 @@ test('the EZ mark sits beside the site name and is the favicon', async ({ page, 
   // On the cobalt band it turns white so it doesn't vanish.
   await page.goto('/');
   await expect(home.locator('svg rect')).toHaveAttribute('fill', '#ffffff');
+  await expect(page.locator('body > div').first()).toHaveCSS('background-color', 'rgb(35, 56, 255)');
+  // In dark mode the band is navy, so the mark goes back to cobalt.
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(page.locator('body > div').first()).toHaveCSS('background-color', 'rgb(11, 16, 48)');
+  await expect(home.locator('svg rect')).toHaveCSS('fill', 'rgb(35, 56, 255)');
+  await expect(home.locator('svg path').first()).toHaveCSS('fill', 'rgb(255, 255, 255)');
+  await page.emulateMedia({ colorScheme: 'light' });
 
   expect(await (await request.get('/favicon.svg')).text()).toContain('fill="#2338ff"');
   const ico = await request.get('/favicon.ico');
