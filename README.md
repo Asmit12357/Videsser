@@ -14,7 +14,7 @@ Built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.c
 | `npm run build:pages` | Type-check, unit tests, then build. Cloudflare Pages runs this, so a failing check stops the deploy |
 | `npm run preview` | Serve the production build |
 | `npm test` | Unit tests (Vitest) |
-| `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4329, compresses real clips in your installed Chrome and checks the downloaded files |
+| `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4391, compresses real clips in your installed Chrome and checks the downloaded files |
 | `npm run test:live` | Smoke-tests the deployed site: page checks, one real compression, and Cloudflare's headers. Set `LIVE_URL` to check a `*.pages.dev` preview instead of ezvideocompressor.com |
 | `npm run check` | Type-check Astro and TypeScript files |
 | `npm run bench` | Times real compressions in your installed Chrome (1080p phone video at 30 and 60 fps, 4K, a screen recording) and shows them next to the last run's numbers. `-- 4k` picks clips by name, `-- --repeat=2` keeps the faster of two runs |

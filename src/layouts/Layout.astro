@@ -20,6 +20,14 @@ const nav = [
   { href: '/how-it-works', label: 'How it works' },
   { href: '/privacy', label: 'Privacy' },
 ];
+// The row pitch (gap-y-6 plus the 20 px line) keeps each link's 44 px tap area from overlapping the next row.
+const footerNav = [
+  { href: '/how-it-works', label: 'How it works' },
+  { href: '/about', label: 'About us' },
+  { href: '/contact', label: 'Contact us' },
+  { href: '/privacy', label: 'Privacy policy' },
+  { href: '/terms', label: 'Terms and conditions' },
+];
 ---
 
 <!doctype html>
@@ -132,9 +140,14 @@ const nav = [
         class="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8"
       >
         <p>Videos are compressed on your device and never uploaded.</p>
-        <nav aria-label="Footer" class="flex gap-5">
-          <a href="/how-it-works" class="-my-3 py-3 underline-offset-4 hover:underline">How it works</a>
-          <a href="/privacy" class="-my-3 py-3 underline-offset-4 hover:underline">Privacy</a>
+        <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-6">
+          {
+            footerNav.map((item) => (
+              <a href={item.href} class="-my-3 py-3 underline-offset-4 hover:underline">
+                {item.label}
+              </a>
+            ))
+          }
         </nav>
       </div>
     </footer>

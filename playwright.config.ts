@@ -1,7 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** Not 4321/4322, which the dev and preview servers use, so a test run can't collide with them. */
-const PORT = 4329;
+/**
+ * Not 4321/4322, which the dev and preview servers use, nor 4329, which another project on this computer
+ * previews on. A test run must never collide with them.
+ */
+const PORT = 4391;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -35,7 +38,9 @@ export default defineConfig({
     // Tests run against the production build, as Cloudflare Pages serves it.
     command: `npm run build && npm run preview -- --port ${PORT}`,
     url: `http://localhost:${PORT}/`,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse a server that is already running: on a busy port it may be a different site, and every
+    // test would then fail for the wrong reason. A busy port stops the run with a clear error instead.
+    reuseExistingServer: false,
     timeout: 240_000,
   },
 });

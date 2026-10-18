@@ -1,16 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { CONTACT_EMAIL, LEGAL_UPDATED } from '../lib/site';
 ---
 
 <Layout
-  title="Privacy | EZ Video Compressor"
-  description="EZ Video Compressor compresses videos on your own device. Your videos are never uploaded, and the site has no accounts."
+  title="Privacy Policy | EZ Video Compressor"
+  description="EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking."
 >
   <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-    <h1 class="text-5xl font-bold sm:text-6xl">Your videos never leave your device.</h1>
+    <h1 class="text-5xl font-bold sm:text-6xl">Privacy policy</h1>
     <p class="mt-6 text-xl text-muted">
-      EZ Video Compressor is built so that we can't see your videos, even if we wanted to.
+      Your videos never leave your device. EZ Video Compressor is built so that we can't see them, even if we wanted to.
     </p>
+    <p class="mt-4 text-sm text-muted">Last updated {LEGAL_UPDATED}</p>
 
     <div class="mt-14 flex flex-col gap-10 [&_h2]:text-3xl [&_h2]:font-bold [&_p]:mt-3 [&_p]:text-muted [&_p]:max-w-prose">
       <section>
@@ -27,7 +29,17 @@ import Layout from '../layouts/Layout.astro';
         <h2>What we collect</h2>
         <p>
           There are no accounts and no sign-up. The site has no database, and we don't ask for your name, email address
-          or payment details. We don't use advertising or tracking cookies.
+          or payment details. We don't use analytics, advertising or tracking cookies, and the page loads nothing from
+          other companies' servers.
+        </p>
+      </section>
+
+      <section>
+        <h2>What's stored in your browser</h2>
+        <p>
+          If you switch between light and dark mode, your browser remembers that choice on your device so the site looks
+          the same next time. Nothing else is stored, and the choice is never sent to us. Clearing your browser's site
+          data removes it.
         </p>
       </section>
 
@@ -41,6 +53,23 @@ import Layout from '../layouts/Layout.astro';
       </section>
 
       <section>
+        <h2>If you email us</h2>
+        <p>
+          When you write to <a href={`mailto:${CONTACT_EMAIL}`} class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">{CONTACT_EMAIL}</a>,
+          we receive your email address and whatever you include in the message. We use them only to reply to you, and we
+          never sell or share them. Ask us at any time to delete your messages.
+        </p>
+      </section>
+
+      <section>
+        <h2>Children</h2>
+        <p>
+          The site doesn't collect personal information from anyone, including children. If a child has emailed us and
+          you'd like that message deleted, contact us and we'll remove it.
+        </p>
+      </section>
+
+      <section>
         <h2>How to check for yourself</h2>
         <p>
           Open your browser's developer tools, switch to the Network tab and compress a video. You'll see the page and
@@ -49,8 +78,19 @@ import Layout from '../layouts/Layout.astro';
       </section>
 
       <section>
-        <h2>Changes to this page</h2>
-        <p>If we ever change how the site handles data, we'll update this page before the change goes live.</p>
+        <h2>Changes to this policy</h2>
+        <p>
+          If we ever change how the site handles data, we'll update this page before the change goes live and change the
+          date at the top.
+        </p>
+      </section>
+
+      <section>
+        <h2>Questions</h2>
+        <p>
+          Email <a href={`mailto:${CONTACT_EMAIL}`} class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">{CONTACT_EMAIL}</a>
+          with any question about privacy.
+        </p>
       </section>
     </div>
   </article>

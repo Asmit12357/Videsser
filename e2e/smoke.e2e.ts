@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
+import { CONTACT_EMAIL } from '../src/lib/site';
 import { watch } from './helpers';
 
 const SITE = 'https://ezvideocompressor.com';
-const PAGES = ['/', '/how-it-works/', '/privacy/'];
+const PAGES = ['/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/'];
 
 for (const path of PAGES) {
   test(`${path} loads cleanly with its metadata intact`, async ({ page, request }) => {
@@ -31,6 +32,13 @@ for (const path of PAGES) {
     const links = await page.locator('a[href^="/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))]);
     for (const href of links.filter((h) => !h.startsWith('/#'))) {
       expect((await request.get(href)).status(), href).toBe(200);
+    }
+
+    // The contact address is the only one the site ever gives, so mail always reaches the same inbox.
+    const emails = (await page.content()).match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) ?? [];
+    for (const email of emails) expect(email).toBe(CONTACT_EMAIL);
+    for (const href of await page.locator('a[href^="mailto:"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+      expect(href).toBe(`mailto:${CONTACT_EMAIL}`);
     }
 
     expect(log.consoleErrors).toEqual([]);
