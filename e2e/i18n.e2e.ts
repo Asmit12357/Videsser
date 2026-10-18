@@ -98,6 +98,37 @@ test('translated pages link to their own language, and to the English-only pages
   await expect(footer.getByRole('link', { name: dict('it').layout.footerPrivacy })).toHaveAttribute('href', '/privacy');
 });
 
+test('every language’s headline is squeezed on load, Japanese and Korean by pulling the letters together', async ({ page }) => {
+  // How much room the headline's first letter takes at a moment of the animation.
+  const firstLetterAt = (ms: number) =>
+    page.locator('.squeeze-in').evaluate((headline, ms) => {
+      const animation = headline.getAnimations()[0];
+      animation.pause();
+      animation.currentTime = ms;
+      const range = document.createRange();
+      range.setStart(headline.firstChild!, 0);
+      range.setEnd(headline.firstChild!, 1);
+      return range.getBoundingClientRect().width;
+    }, ms);
+
+  for (const lang of LANGS) {
+    await page.goto(localePath(lang, '/'));
+    await page.evaluate(() => document.fonts.ready);
+    // From the end of the 0.15 s pause to after the 1.1 s squeeze: about 78% of the starting width.
+    const squeezed = (await firstLetterAt(1300)) / (await firstLetterAt(150));
+    expect(squeezed, lang).toBeGreaterThan(0.7);
+    expect(squeezed, lang).toBeLessThan(0.85);
+  }
+
+  // Without motion, Japanese starts at its final spacing, as English starts at its final width.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/ja/');
+  const headline = page.locator('.squeeze-in');
+  expect(await headline.evaluate((h) => h.getAnimations().length)).toBe(0);
+  const fontSize = parseFloat(await headline.evaluate((h) => getComputedStyle(h).fontSize));
+  await expect(headline).toHaveCSS('letter-spacing', `${+(fontSize * -0.02).toFixed(4)}px`);
+});
+
 test('the compressor works in Japanese, with its messages in Japanese', async ({ page }, testInfo) => {
   const log = await watch(page);
   const t = dict('ja');

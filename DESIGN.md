@@ -17,7 +17,7 @@ People who need a video to be smaller right now (to send, upload or free up spac
 Cobalt and butter never change between light and dark. Warning text is red: `#C92A2A` in light mode and `#FF4D4D` in dark, so it is readable on both. Everything else flips through the semantic tokens in `src/styles/global.css`. Dark follows the device until someone presses the moon/sun button in the header; that choice is remembered on their device (`src/lib/theme.ts`).
 
 ## Type
-- **Display: Bricolage Grotesque** (variable, width 75–100%). Headlines start at full width and are squeezed to 78% on load, the one orchestrated motion on the page.
+- **Display: Bricolage Grotesque** (variable, width 75–100%). Headlines start at full width and are squeezed to 78% on load, the one orchestrated motion on the page. Japanese and Korean letters come from the device's own fonts, which can't be narrowed, so those headlines start spaced out and are pulled together by the same amount.
 - **Body: Figtree** (variable). Friendly, legible, clearly different from the display face.
 - Sentence case everywhere. No all-caps labels, no eyebrow text, no monospace data labels. Numbers use tabular figures.
 

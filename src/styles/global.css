@@ -215,6 +215,25 @@
 
 /* Japanese and Korean letters fill the whole line, so the big headline needs more room between lines. */
 /* Outside the layers on purpose, so it wins over the headline's own leading utility. */
+/* Their letters come from the device's own fonts, which have no narrow version to squeeze into, */
+/* so the headline starts spaced out and is pulled together instead: 1.25em per letter down to 0.98em, the same 78%. */
 :root:is(:lang(ja), :lang(ko)) .squeeze-in {
   line-height: 1.12;
+  letter-spacing: 0.25em;
+  animation-name: squeeze-together;
+}
+
+@keyframes squeeze-together {
+  to {
+    font-stretch: 78%;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:is(:lang(ja), :lang(ko)) .squeeze-in {
+    animation: none;
+    font-stretch: 78%;
+    letter-spacing: -0.02em;
+  }
 }
