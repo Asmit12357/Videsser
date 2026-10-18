@@ -87,20 +87,33 @@ export function initTool(root: HTMLElement): void {
     if (document.visibilityState === 'visible' && root.dataset.state === 'working') void keepAwake(true);
   });
 
-  function setState(next: State, focus = true) {
+  /**
+   * Shows one step. The steps differ in height, so a step opened with a button is scrolled into view,
+   * or the page would be left showing whatever is below the tool. A job ending on its own doesn't
+   * scroll, so someone reading further down isn't pulled back.
+   */
+  function setState(next: State, { focus = true, reveal = focus }: { focus?: boolean; reveal?: boolean } = {}) {
     root.dataset.state = next;
     void keepAwake(next === 'working');
     panels.forEach((panel, name) => {
       panel.hidden = name !== next;
     });
     if (focus) panels.get(next)?.focus({ preventScroll: true });
+    if (reveal) bringIntoView();
     window.onbeforeunload = next === 'working' ? () => 'Your video is still being compressed.' : null;
   }
 
-  function showError(message: string) {
+  function bringIntoView() {
+    const top = root.getBoundingClientRect().top;
+    if (top >= 0) return;
+    const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: window.scrollY + top - 16, behavior: instant ? 'instant' : 'smooth' });
+  }
+
+  function showError(message: string, reveal = true) {
     $('errorMessage').textContent = message;
     announce(message);
-    setState('error');
+    setState('error', { reveal });
   }
 
   /** Stops a video element reading its file, so the file's URL can be released without errors. */
@@ -299,7 +312,7 @@ export function initTool(root: HTMLElement): void {
         setState('ready');
         return;
       }
-      showError(error instanceof Error ? error.message : 'Something went wrong. Try again.');
+      showError(error instanceof Error ? error.message : 'Something went wrong. Try again.', false);
     }
   }
 
@@ -350,7 +363,7 @@ export function initTool(root: HTMLElement): void {
     note.hidden = notes.length === 0;
     note.textContent = notes.join(' ');
 
-    setState('done');
+    setState('done', { reveal: false });
     announce(smaller ? `Done. Saved ${saved} percent.` : 'Done. The result is not smaller than the original.');
 
     requestAnimationFrame(() =>
@@ -430,9 +443,9 @@ export function initTool(root: HTMLElement): void {
   syncCrf();
 
   if (!supportsCompression()) {
-    showError("This browser can't compress video yet. Try the latest Chrome, Edge, Safari or Firefox on a computer.");
+    showError("This browser can't compress video yet. Try the latest Chrome, Edge, Safari or Firefox on a computer.", false);
   } else {
-    setState('idle', false);
+    setState('idle', { focus: false });
     // Fetch the video library once the page is idle, so choosing a file feels instant. If that
     // fails, it is tried again (and explained) when a file is chosen.
     const warm = () => void loadEngine().catch(() => {});

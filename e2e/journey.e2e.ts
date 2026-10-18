@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFile, stat } from 'node:fs/promises';
 import { formatBytes } from '../src/lib/format';
 import { probe } from './media';
@@ -8,9 +8,11 @@ import {
   decodeResult,
   download,
   el,
+  encoder,
   expectHonestResult,
   expectSameFile,
   fixture,
+  hookEncoder,
   openTool,
   pick,
   progress,
@@ -108,6 +110,37 @@ test('accepts a video dropped on the drop zone', async ({ page }) => {
   await expect(el(page, 'fileName')).toHaveText('dropped clip.mp4');
   await waitReady(page);
   expect(log.pageErrors).toEqual([]);
+});
+
+/** Where the top of the tool is, relative to the top of the window. */
+const toolTop = (page: Page) => tool(page).evaluate((node) => Math.round(node.getBoundingClientRect().top));
+
+test('the buttons that change the step bring the tool back into view', async ({ page }) => {
+  await hookEncoder(page);
+  await page.setViewportSize({ width: 1280, height: 500 });
+  await openTool(page);
+  await pick(page, fixture('h264-aac-360p.mp4'));
+  await waitReady(page);
+
+  // Scrolled so the Compress button sits at the bottom of the window and the tool's top is out of sight.
+  const button = page.getByRole('button', { name: 'Compress video' });
+  await button.evaluate((node) => window.scrollBy({ top: node.getBoundingClientRect().bottom - window.innerHeight + 8, behavior: 'instant' }));
+  expect(await toolTop(page)).toBeLessThan(0);
+  await encoder(page, { slowMs: 60 });
+  await button.click();
+  await expect(tool(page)).toHaveAttribute('data-state', 'working');
+  await expect.poll(() => toolTop(page)).toBeGreaterThanOrEqual(0);
+  expect(await toolTop(page)).toBeLessThan(40);
+
+  // Someone reading further down while it works is left where they are when it finishes.
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await encoder(page, { slowMs: 0 });
+  await expect(tool(page)).toHaveAttribute('data-state', 'done', { timeout: 90_000 });
+  expect(await toolTop(page)).toBeLessThan(-500);
+
+  await page.getByRole('button', { name: 'Change settings' }).click();
+  await expect(tool(page)).toHaveAttribute('data-state', 'ready');
+  await expect.poll(() => toolTop(page)).toBeGreaterThanOrEqual(0);
 });
 
 test('aims for a file size and is honest about where it landed', async ({ page }, testInfo) => {
