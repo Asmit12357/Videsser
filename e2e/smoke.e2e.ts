@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { CONTACT_EMAIL } from '../src/lib/site';
 import { watch } from './helpers';
 
@@ -48,11 +48,38 @@ for (const path of PAGES) {
   });
 }
 
+// Error pages stay out of search results and don't claim an address of their own.
+async function expectErrorPage(page: Page) {
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+  await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
+}
+
 test('a missing page answers 404 with the site\'s own page', async ({ page }) => {
+  const log = await watch(page);
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page doesn't exist.");
   await expect(page.getByRole('link', { name: 'Compress a video' })).toHaveAttribute('href', '/');
+  await expectErrorPage(page);
+  expect(log.pageErrors).toEqual([]);
+  expect(log.external).toEqual([]);
+});
+
+test('the error page for Cloudflare offers a retry and a way home', async ({ page }) => {
+  const log = await watch(page);
+  await page.goto('/500.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Something went wrong.');
+  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
+  await expect(page.locator('main').getByRole('link', { name: 'contact us' })).toHaveAttribute('href', '/contact');
+  await expectErrorPage(page);
+
+  // "Try again" reloads the address that failed, wherever the page is shown.
+  await page.goto('/500.html?from=test');
+  await page.getByRole('link', { name: 'Try again' }).click();
+  await expect(page).toHaveURL(/\/500\.html\?from=test$/);
+  expect(log.pageErrors).toEqual([]);
+  expect(log.external).toEqual([]);
 });
 
 test('robots.txt and the sitemap point at the real site', async ({ request }) => {

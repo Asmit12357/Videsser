@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// A static site has no server to fail, so this page is for Cloudflare to show if it can't serve one.
+---
+
+<Layout title="Something went wrong | EZ Video Compressor" description="The site couldn't load this page just now. Try again in a moment." noindex>
+  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <p class="font-semibold text-muted">Error 500</p>
+    <h1 class="mt-2 text-5xl font-bold sm:text-6xl">Something went wrong.</h1>
+    <p class="mt-6 text-xl text-muted">
+      The site couldn't load this page just now. Your videos are safe: they never leave your device. Try again in a moment.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <!-- An empty link reloads the address that failed, with or without JavaScript. -->
+      <a href="" class="btn-primary text-lg">Try again</a>
+      <a href="/" class="-my-3 py-3 font-semibold text-cobalt underline underline-offset-4 dark:text-butter">Go to the home page</a>
+    </div>
+    <p class="mt-10 text-muted">
+      If it keeps happening, <a href="/contact" class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">contact us</a>.
+    </p>
+  </article>
+</Layout>
