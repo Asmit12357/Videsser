@@ -1,0 +1,12 @@
+---
+import HomePage from '../../components/pages/HomePage.astro';
+import { TRANSLATED_LANGS, type Lang } from '../../i18n/languages';
+
+export function getStaticPaths() {
+  return TRANSLATED_LANGS.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<HomePage lang={lang} />

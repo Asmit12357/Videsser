@@ -123,6 +123,23 @@
     text-wrap: balance;
   }
 
+  /* Long words in other languages, such as German compounds, wrap instead of running off a phone screen. */
+  :root:not(:lang(en)) :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  /* Japanese breaks lines between phrases instead of mid-word, where the browser can. */
+  :root:lang(ja) {
+    word-break: auto-phrase;
+  }
+
+  /* Korean keeps each word whole when it wraps, as Korean text expects. */
+  :root:lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
   :focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
@@ -194,4 +211,10 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Japanese and Korean letters fill the whole line, so the big headline needs more room between lines. */
+/* Outside the layers on purpose, so it wins over the headline's own leading utility. */
+:root:is(:lang(ja), :lang(ko)) .squeeze-in {
+  line-height: 1.12;
 }

@@ -1,4 +1,5 @@
 import { formatBytes, formatDuration } from './format';
+import { msg } from './messages';
 import {
   AUDIO_KBPS,
   PRESETS,
@@ -145,10 +146,10 @@ export function estimateOutputBytes(plan: OutputPlan, durationSec: number): numb
 
 /** What's wrong with a size target, in words for the person, or null when it's usable. */
 export function targetProblem(bytes: number | null, fileBytes: number, src: SourceInfo, muteAudio: boolean): string | null {
-  if (!bytes) return 'Enter a size greater than zero.';
-  if (bytes >= fileBytes) return `That's not smaller than the original (${formatBytes(fileBytes)}). Choose a smaller size.`;
+  if (!bytes) return msg('targetEmpty');
+  if (bytes >= fileBytes) return msg('targetNotSmaller', { size: formatBytes(fileBytes) });
   const min = minTargetBytes(src.durationSec, muteAudio || !src.hasAudio);
-  if (bytes < min) return `Too small for a ${formatDuration(src.durationSec)} video. Try at least ${formatBytes(min)}.`;
+  if (bytes < min) return msg('targetTooSmall', { duration: formatDuration(src.durationSec), size: formatBytes(min) });
   return null;
 }
 

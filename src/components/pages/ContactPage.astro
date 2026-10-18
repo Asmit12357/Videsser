@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Sections from './Sections.astro';
+import { dict } from '../../i18n';
+import type { Lang } from '../../i18n/languages';
+import { CONTACT_EMAIL } from '../../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { contact: t } = dict(lang);
+const [beforeEmail, afterEmail] = t.orWrite.split('{email}');
+---
+
+<Layout lang={lang} title={t.title} description={t.description}>
+  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <h1 class="text-5xl font-bold sm:text-6xl">{t.h1}</h1>
+    <p class="mt-6 text-xl text-muted">{t.intro}</p>
+
+    <div class="mt-10 flex flex-col items-start gap-3">
+      <a href={`mailto:${CONTACT_EMAIL}`} class="btn-primary text-lg">{t.emailUs}</a>
+      <p class="text-muted">{beforeEmail}<span class="font-semibold text-fg">{CONTACT_EMAIL}</span>{afterEmail}</p>
+    </div>
+
+    <Sections lang={lang} sections={t.sections} />
+  </article>
+</Layout>

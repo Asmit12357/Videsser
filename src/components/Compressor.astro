@@ -1,5 +1,8 @@
 ---
-import { PRESETS } from '../lib/settings';
+import { dict } from '../i18n';
+import { DEFAULT_LANG, type Lang } from '../i18n/languages';
+import { fill, marked } from '../i18n/rich';
+import { PRESETS, type PresetId } from '../lib/settings';
 
 interface Props {
   /**
@@ -7,11 +10,18 @@ interface Props {
    * first one. Each aims a little under its limit, so a result that lands slightly over still fits.
    */
   limits?: { label: string; limit: string; aimMB: number }[];
+  lang?: Lang;
 }
 
-const { limits } = Astro.props;
-const presets = Object.entries(PRESETS);
+const { limits, lang = DEFAULT_LANG } = Astro.props;
+const { tool: t, messages } = dict(lang);
+const presets = Object.entries(PRESETS).map(([id, preset]) => [id, { ...preset, ...t.presets[id as PresetId] }] as const);
+const [orBefore, orFile, orAfter] = marked(t.orChoose);
+const [tapBefore, tapFiles, tapAfter] = marked(t.tapToPick);
+// English is built into the tool. Other languages hand it their own messages before it starts.
+const ownMessages = lang === DEFAULT_LANG ? null : JSON.stringify(messages).replace(/</g, '\\u003c');
 const startMB = limits?.[0]?.aimMB ?? 25;
+const units = messages.units.split(' ');
 ---
 
 <div
@@ -20,6 +30,7 @@ const startMB = limits?.[0]?.aimMB ?? 25;
   data-state="idle"
   class="rounded-[2rem] bg-card p-4 text-fg shadow-[0_40px_90px_-40px_rgba(5,8,40,0.7)] sm:p-7"
 >
+  {ownMessages && <script type="application/json" data-messages set:html={ownMessages} />}
   <p class="sr-only" role="status" aria-live="polite" data-el="live"></p>
 
   <!-- 1. Pick a file -->
@@ -49,18 +60,17 @@ const startMB = limits?.[0]?.aimMB ?? 25;
         <rect x="36" y="14" width="24" height="36" rx="5" fill="currentColor" stroke="none"></rect>
       </svg>
       <span class="font-display text-3xl font-bold sm:text-4xl">
-        <span class="pointer-coarse:hidden">Drop a video here</span>
-        <span class="hidden pointer-coarse:inline">Choose a video</span>
+        <span class="pointer-coarse:hidden">{t.dropHere}</span>
+        <span class="hidden pointer-coarse:inline">{t.chooseVideo}</span>
       </span>
       <span class="text-muted pointer-coarse:hidden">
-        or <span class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">choose a file</span> from
-        your device
+        {orBefore}<span class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">{orFile}</span>{orAfter}
       </span>
       <span class="hidden text-muted pointer-coarse:inline">
-        Tap here to pick one from your <span class="font-semibold text-cobalt dark:text-butter">photos or files</span>
+        {tapBefore}<span class="font-semibold text-cobalt dark:text-butter">{tapFiles}</span>{tapAfter}
       </span>
       <span class="max-w-md text-sm text-muted">
-        Works with MP4, MOV, MKV and WebM.<span class="pointer-coarse:hidden"> You can also paste a video.</span>
+        {t.formats}<span class="pointer-coarse:hidden"> {t.paste}</span>
       </span>
     </label>
   </div>
@@ -80,23 +90,23 @@ const startMB = limits?.[0]?.aimMB ?? 25;
         <p class="text-muted tabular" data-el="fileMeta"></p>
         <p class="mt-1 text-sm font-medium text-danger" data-el="fileWarning" hidden></p>
       </div>
-      <button type="button" class="btn-quiet self-start sm:self-center" data-action="change-file">Change video</button>
+      <button type="button" class="btn-quiet self-start sm:self-center" data-action="change-file">{t.changeVideo}</button>
     </div>
 
     <fieldset class="flex flex-col gap-3">
-      <legend class="mb-1 font-display text-lg font-semibold">How should we shrink it?</legend>
+      <legend class="mb-1 font-display text-lg font-semibold">{t.howShrink}</legend>
       <div class="inline-flex w-full rounded-full bg-card-soft p-1 sm:w-auto sm:self-start" role="radiogroup">
         <label
           class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
           <input type="radio" name="mode" value="preset" class="sr-only" checked={!limits} />
-          Pick a quality
+          {t.pickQuality}
         </label>
         <label
           class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
           <input type="radio" name="mode" value="target" class="sr-only" checked={!!limits} />
-          Hit a file size
+          {t.hitSize}
         </label>
       </div>
 
@@ -116,30 +126,30 @@ const startMB = limits?.[0]?.aimMB ?? 25;
         {
           limits && (
             <fieldset class="mb-3 flex flex-col gap-2">
-              <legend class="mb-1 font-medium">Where is it going?</legend>
+              <legend class="mb-1 font-medium">{t.whereGoing}</legend>
               <div class="grid gap-3 sm:grid-cols-3">
                 {limits.map((item, i) => (
                   <label class="tile">
                     <input type="radio" name="limit" value={item.aimMB} class="sr-only" checked={i === 0} />
                     <span class="font-display text-lg font-semibold">{item.label}</span>
-                    <span class="text-sm opacity-80">{item.limit} limit, aims for {item.aimMB} MB</span>
+                    <span class="text-sm opacity-80">{fill(t.limitLine, { limit: item.limit, aim: item.aimMB })}</span>
                   </label>
                 ))}
                 <label class="tile">
                   <input type="radio" name="limit" value="" class="sr-only" />
-                  <span class="font-display text-lg font-semibold">Another size</span>
-                  <span class="text-sm opacity-80">Type the size you need below</span>
+                  <span class="font-display text-lg font-semibold">{t.anotherSize}</span>
+                  <span class="text-sm opacity-80">{t.anotherSizeHint}</span>
                 </label>
               </div>
             </fieldset>
           )
         }
-        <label for="target-size" class="font-medium">Aim for about</label>
+        <label for="target-size" class="font-medium">{t.aimFor}</label>
         <div class="flex max-w-xs gap-2">
           <input id="target-size" data-el="targetValue" type="number" inputmode="decimal" min="0" step="any" value={startMB} class="field" />
-          <select data-el="targetUnit" class="field w-24" aria-label="Unit">
-            <option value="MB" selected>MB</option>
-            <option value="GB">GB</option>
+          <select data-el="targetUnit" class="field w-24" aria-label={t.unit}>
+            <option value="MB" selected>{units[2]}</option>
+            <option value="GB">{units[3]}</option>
           </select>
         </div>
         <p class="text-sm text-muted tabular" data-el="targetHint"></p>
@@ -149,46 +159,46 @@ const startMB = limits?.[0]?.aimMB ?? 25;
     <div class="grid gap-5 sm:grid-cols-2">
       <details class="group rounded-2xl border border-line px-4 py-3 sm:self-start">
         <summary class="-my-2.5 cursor-pointer list-none py-2.5 font-medium after:ml-2 after:inline-block after:transition-transform group-open:after:rotate-90 after:content-['›']">
-          More options
+          {t.moreOptions}
         </summary>
         <div class="mt-4 flex flex-col gap-4">
           <fieldset class="flex flex-col gap-2">
-            <legend class="mb-1 text-sm font-medium">Video format</legend>
+            <legend class="mb-1 text-sm font-medium">{t.videoFormat}</legend>
             <label class="-my-2.5 flex items-start gap-2 py-2.5">
               <input type="radio" name="codec" value="h264" checked class="mt-1.5 accent-cobalt" />
-              <span>H.264 <span class="text-sm text-muted">plays everywhere</span></span>
+              <span>H.264 <span class="text-sm text-muted">{t.h264Note}</span></span>
             </label>
             <label class="-my-2.5 flex items-start gap-2 py-2.5" data-el="hevcOption" hidden>
               <input type="radio" name="codec" value="h265" class="mt-1.5 accent-cobalt" />
-              <span>H.265 <span class="text-sm text-muted">smaller files, but some players can't open it</span></span>
+              <span>H.265 <span class="text-sm text-muted">{t.h265Note}</span></span>
             </label>
           </fieldset>
           <div class="flex flex-col gap-2" data-el="crfRow">
             <label class="-my-3 flex items-center gap-2 py-3 text-sm font-medium">
               <input type="checkbox" data-el="crfOn" class="accent-cobalt" />
-              Set the quality myself
+              {t.setQuality}
             </label>
-            <input data-el="crf" type="range" min="18" max="40" value="28" disabled class="-my-3 py-3 accent-cobalt disabled:opacity-40" aria-label="Quality level" />
-            <p class="text-sm text-muted tabular" data-el="crfHint">Lower numbers look better and make bigger files.</p>
+            <input data-el="crf" type="range" min="18" max="40" value="28" disabled class="-my-3 py-3 accent-cobalt disabled:opacity-40" aria-label={t.qualityLevel} />
+            <p class="text-sm text-muted tabular" data-el="crfHint">{messages.crfHint}</p>
           </div>
           <div class="flex flex-col gap-2">
-            <label for="fps" class="text-sm font-medium">Frame rate</label>
+            <label for="fps" class="text-sm font-medium">{t.frameRate}</label>
             <select id="fps" data-el="fps" class="field">
-              <option value="">Automatic</option>
-              <option value="30">Up to 30 fps</option>
-              <option value="24">Up to 24 fps</option>
+              <option value="">{t.automatic}</option>
+              <option value="30">{t.upTo30}</option>
+              <option value="24">{t.upTo24}</option>
             </select>
           </div>
           <label class="-my-2.5 flex items-center gap-2 py-2.5">
             <input type="checkbox" data-el="mute" class="accent-cobalt" />
-            Remove the sound
+            {t.removeSound}
           </label>
         </div>
       </details>
     </div>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <button type="button" class="btn-primary text-lg" data-action="compress" data-el="compressButton">Compress video</button>
+      <button type="button" class="btn-primary text-lg" data-action="compress" data-el="compressButton">{t.compress}</button>
       <p class="text-sm text-muted tabular" data-el="engineStatus"></p>
     </div>
   </div>
@@ -202,7 +212,7 @@ const startMB = limits?.[0]?.aimMB ?? 25;
     <div
       class="h-5 overflow-hidden rounded-full bg-card-soft"
       role="progressbar"
-      aria-label="Compression progress"
+      aria-label={t.progress}
       aria-valuemin="0"
       aria-valuemax="100"
       aria-valuenow="0"
@@ -210,11 +220,11 @@ const startMB = limits?.[0]?.aimMB ?? 25;
     >
       <div class="h-full w-0 rounded-full bg-cobalt transition-[width] duration-300 ease-out" data-el="barFill"></div>
     </div>
-    <p class="font-medium" data-el="phase">Compressing your video</p>
+    <p class="font-medium" data-el="phase">{t.working}</p>
     <p class="text-sm text-muted" data-el="phaseNote">
-      Keep this tab open. Your video stays on your device the whole time.
+      {t.keepOpen}
     </p>
-    <button type="button" class="btn-quiet self-start" data-action="cancel">Cancel</button>
+    <button type="button" class="btn-quiet self-start" data-action="cancel">{t.cancel}</button>
   </div>
 
   <!-- 4. Result -->
@@ -229,7 +239,7 @@ const startMB = limits?.[0]?.aimMB ?? 25;
         class="relative flex h-16 overflow-hidden rounded-2xl bg-card-soft"
         role="img"
         data-el="sizeBar"
-        aria-label="Original and compressed size compared"
+        aria-label={t.sizeCompared}
       >
         <div
           class="h-full w-full bg-cobalt transition-[width] duration-1000 ease-squeeze"
@@ -238,11 +248,11 @@ const startMB = limits?.[0]?.aimMB ?? 25;
       </div>
       <dl class="grid grid-cols-2 gap-4">
         <div>
-          <dt class="text-sm text-muted">Original</dt>
+          <dt class="text-sm text-muted">{t.original}</dt>
           <dd class="font-display text-2xl font-semibold tabular" data-el="sizeBefore"></dd>
         </div>
         <div>
-          <dt class="text-sm text-muted">Compressed</dt>
+          <dt class="text-sm text-muted">{t.compressed}</dt>
           <dd class="font-display text-2xl font-semibold tabular" data-el="sizeAfter"></dd>
         </div>
       </dl>
@@ -252,26 +262,31 @@ const startMB = limits?.[0]?.aimMB ?? 25;
     <p class="text-sm text-muted" data-el="doneNote" hidden></p>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-      <a data-el="download" class="btn-primary text-lg" href="#" download>Download compressed video</a>
-      <button type="button" class="btn-quiet" data-action="adjust">Change settings</button>
-      <button type="button" class="btn-quiet" data-action="another">Compress another</button>
+      <a data-el="download" class="btn-primary text-lg" href="#" download>{messages.download}</a>
+      <button type="button" class="btn-quiet" data-action="adjust">{t.changeSettings}</button>
+      <button type="button" class="btn-quiet" data-action="another">{t.compressAnother}</button>
     </div>
   </div>
 
   <!-- Something went wrong -->
   <div data-panel="error" hidden class="flex flex-col items-start gap-5 py-6">
-    <p class="font-display text-3xl font-bold">That didn't work</p>
+    <p class="font-display text-3xl font-bold">{t.failed}</p>
     <p class="max-w-xl text-lg" data-el="errorMessage"></p>
     <div class="flex flex-wrap gap-3">
-      <button type="button" class="btn-primary" data-action="adjust">Try again</button>
-      <button type="button" class="btn-quiet" data-action="another">Choose another video</button>
+      <button type="button" class="btn-primary" data-action="adjust">{t.tryAgain}</button>
+      <button type="button" class="btn-quiet" data-action="another">{t.chooseAnother}</button>
     </div>
   </div>
 </div>
 
 <script>
+  import { setMessages, type Messages } from '../lib/messages';
   import { initTool } from '../lib/tool';
 
   const root = document.querySelector<HTMLElement>('[data-tool]');
-  if (root) initTool(root);
+  if (root) {
+    const own = root.querySelector('script[data-messages]')?.textContent;
+    if (own) setMessages(JSON.parse(own) as Messages);
+    initTool(root);
+  }
 </script>

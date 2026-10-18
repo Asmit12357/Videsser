@@ -1,12 +1,5 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import NotFoundPage from '../components/pages/NotFoundPage.astro';
 ---
 
-<Layout title="Page not found | EZ Video Compressor" description="This page doesn't exist. Compress a video from the home page instead." noindex>
-  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-    <p class="font-semibold text-muted">Error 404</p>
-    <h1 class="mt-2 text-5xl font-bold sm:text-6xl">This page doesn't exist.</h1>
-    <p class="mt-6 text-xl text-muted">The link may be old or mistyped. The compressor is on the home page.</p>
-    <a href="/" class="btn-primary mt-10 text-lg">Compress a video</a>
-  </article>
-</Layout>
+<NotFoundPage lang="en" />

@@ -1,5 +1,6 @@
 import type { Engine } from './engine';
 import { etaText, formatBytes, formatDuration, parseSizeToBytes, savedPercent } from './format';
+import { msg } from './messages';
 import { shouldSaveToDisk, targetProblem, type SourceInfo } from './plan';
 import { supportsCompression, supportsHevcEncode } from './support';
 import {
@@ -28,7 +29,7 @@ type SavePicker = (options: {
 const loadEngine = () =>
   import('./engine').catch((error: unknown) => {
     console.error('[tool] could not load the video library', error);
-    throw new Error("The compressor couldn't load. Check your internet connection, then reload the page.");
+    throw new Error(msg('cantLoad'));
   });
 
 function isVideo(file: File): boolean {
@@ -37,7 +38,8 @@ function isVideo(file: File): boolean {
 
 function tookText(ms: number): string {
   const s = Math.max(1, Math.round(ms / 1000));
-  return s < 60 ? `${s} second${s === 1 ? '' : 's'}` : formatDuration(s);
+  if (s >= 60) return formatDuration(s);
+  return s === 1 ? msg('oneSecond') : msg('seconds', { count: s });
 }
 
 export function initTool(root: HTMLElement): void {
@@ -100,7 +102,7 @@ export function initTool(root: HTMLElement): void {
     });
     if (focus) panels.get(next)?.focus({ preventScroll: true });
     if (reveal) bringIntoView();
-    window.onbeforeunload = next === 'working' ? () => 'Your video is still being compressed.' : null;
+    window.onbeforeunload = next === 'working' ? () => msg('stillWorking') : null;
   }
 
   function bringIntoView() {
@@ -142,7 +144,7 @@ export function initTool(root: HTMLElement): void {
 
   async function selectFile(picked: File) {
     if (!isVideo(picked)) {
-      showError("That doesn't look like a video. Choose an MP4, MOV, MKV or WebM file.");
+      showError(msg('notAVideo'));
       return;
     }
     releaseFile();
@@ -153,13 +155,13 @@ export function initTool(root: HTMLElement): void {
     $('fileName').textContent = picked.name;
     const warning = $('fileWarning');
     warning.hidden = picked.size < LARGE_FILE_BYTES;
-    warning.textContent = 'This is a large file, so it can take a while. Keep this tab open until it finishes.';
+    warning.textContent = msg('largeFile');
     $('fileMeta').textContent = formatBytes(picked.size);
-    $('engineStatus').textContent = 'Reading your video';
+    $('engineStatus').textContent = msg('reading');
     $<HTMLButtonElement>('compressButton').disabled = true;
     refreshTargetHint();
     setState('ready');
-    announce(`${picked.name} selected.`);
+    announce(msg('selected', { name: picked.name }));
 
     try {
       const { inspect } = await loadEngine();
@@ -173,7 +175,7 @@ export function initTool(root: HTMLElement): void {
     } catch (error) {
       if (file !== picked) return;
       releaseFile();
-      showError(error instanceof Error ? error.message : "This file couldn't be read.");
+      showError(error instanceof Error ? error.message : msg('unreadable'));
     }
   }
 
@@ -224,7 +226,7 @@ export function initTool(root: HTMLElement): void {
 
     if (problem) hint.textContent = problem;
     else if (bytes) {
-      hint.textContent = `${formatBytes(file.size)} to about ${formatBytes(bytes)}, ${savedPercent(file.size, bytes)}% smaller. The result can land a little under the target.`;
+      hint.textContent = msg('targetHint', { from: formatBytes(file.size), to: formatBytes(bytes), percent: savedPercent(file.size, bytes) });
     }
     hint.classList.toggle('text-danger', problem !== null);
     hint.classList.toggle('text-muted', problem === null);
@@ -269,8 +271,8 @@ export function initTool(root: HTMLElement): void {
     const slider = $<HTMLInputElement>('crf');
     slider.disabled = !on;
     $('crfHint').textContent = on
-      ? `Quality level ${slider.value}. Lower numbers look better and make bigger files.`
-      : 'Lower numbers look better and make bigger files.';
+      ? msg('crfHintLevel', { level: slider.value })
+      : msg('crfHint');
   }
 
   // ---------- compressing ----------
@@ -304,7 +306,7 @@ export function initTool(root: HTMLElement): void {
       try {
         saveTo = await picker.call(window, {
           suggestedName: `${file.name.replace(/\.[^.]+$/, '') || 'video'}-compressed.mp4`,
-          types: [{ description: 'MP4 video', accept: { 'video/mp4': ['.mp4'] } }],
+          types: [{ description: msg('saveType'), accept: { 'video/mp4': ['.mp4'] } }],
         });
       } catch (error) {
         if (error instanceof DOMException && error.name === 'AbortError') return;
@@ -316,13 +318,13 @@ export function initTool(root: HTMLElement): void {
     $('eta').textContent = '';
     setProgress(0);
     setState('working');
-    announce('Compressing. This can take a few minutes.');
+    announce(msg('compressing'));
 
     const source = file;
     try {
       const { Engine: EngineClass } = await loadEngine();
       if (cancelRequested) {
-        announce('Cancelled.');
+        announce(msg('cancelled'));
         setState('ready');
         return;
       }
@@ -333,11 +335,11 @@ export function initTool(root: HTMLElement): void {
     } catch (error) {
       if (file !== source) return;
       if (error instanceof Error && error.name === 'EngineError' && (error as { kind?: string }).kind === 'cancelled') {
-        announce('Cancelled.');
+        announce(msg('cancelled'));
         setState('ready');
         return;
       }
-      showError(error instanceof Error ? error.message : 'Something went wrong. Try again.', false);
+      showError(error instanceof Error ? error.message : msg('somethingWrong'), false);
     }
   }
 
@@ -351,17 +353,15 @@ export function initTool(root: HTMLElement): void {
     const smaller = after < before;
     const baseName = source.name.replace(/\.[^.]+$/, '') || 'video';
 
-    $('savedBig').textContent = smaller ? `−${saved}%` : 'No savings';
+    $('savedBig').textContent = smaller ? `−${saved}%` : msg('noSavings');
     $('savedLine').textContent = smaller
-      ? `Your video went from ${formatBytes(before)} to ${formatBytes(after)} in ${tookText(elapsedMs)}.`
-      : `This video was already well compressed, so the result is ${Math.abs(saved)}% bigger. Try the smallest file setting.`;
+      ? msg('savedLine', { from: formatBytes(before), to: formatBytes(after), took: tookText(elapsedMs) })
+      : msg('notSmallerLine', { percent: Math.abs(saved) });
     $('sizeBefore').textContent = formatBytes(before);
     $('sizeAfter').textContent = formatBytes(after);
     $('sizeBar').setAttribute(
       'aria-label',
-      smaller
-        ? `The compressed video is ${100 - saved}% of the original size`
-        : 'The compressed video is not smaller than the original',
+      smaller ? msg('sizeBarSmaller', { percent: 100 - saved }) : msg('sizeBarNotSmaller'),
     );
 
     // Draw the bar full, then squeeze it down on the next frame so the shrink is visible.
@@ -373,23 +373,19 @@ export function initTool(root: HTMLElement): void {
     const download = $<HTMLAnchorElement>('download');
     download.href = resultUrl;
     download.download = `${baseName}-compressed.mp4`;
-    download.textContent = smaller ? 'Download compressed video' : 'Download anyway';
+    download.textContent = smaller ? msg('download') : msg('downloadAnyway');
     download.hidden = savedAs !== null;
 
     $<HTMLVideoElement>('preview').src = `${resultUrl}#t=0.1`;
     const notes = [...warnings];
-    if (savedAs) notes.unshift(`Saved to your computer as ${savedAs}, in the place you chose.`);
-    if (settings.codec === 'h265') {
-      notes.push(
-        "H.265 files are smaller, but some players and browsers can't open them. If the preview stays blank, compress again with H.264.",
-      );
-    }
+    if (savedAs) notes.unshift(msg('savedTo', { name: savedAs }));
+    if (settings.codec === 'h265') notes.push(msg('h265Note'));
     const note = $('doneNote');
     note.hidden = notes.length === 0;
     note.textContent = notes.join(' ');
 
     setState('done', { reveal: false });
-    announce(smaller ? `Done. Saved ${saved} percent.` : 'Done. The result is not smaller than the original.');
+    announce(smaller ? msg('done', { percent: saved }) : msg('doneNotSmaller'));
 
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
@@ -472,7 +468,7 @@ export function initTool(root: HTMLElement): void {
   syncCrf();
 
   if (!supportsCompression()) {
-    showError("This browser can't compress video yet. Try the latest Chrome, Edge, Safari or Firefox on a computer.", false);
+    showError(msg('noSupport'), false);
   } else {
     setState('idle', { focus: false });
     // Fetch the video library once the page is idle, so choosing a file feels instant. If that

@@ -32,11 +32,26 @@ bench/                The speed benchmark (npm run bench)
 src/lib/support.ts    Feature detection (WebCodecs, H.265 encode)
 src/lib/tool.ts       The tool's UI controller: states, events, progress, results
 src/lib/format.ts     Byte, duration and percent formatting
+src/lib/messages.ts   Every sentence the tool writes while it runs, in English (swapped on translated pages)
 src/lib/theme.ts      Light/dark choice: follows the device until the header button is used
 src/components/Compressor.astro   Markup for every state of the tool
 ```
 
 The tool is a small vanilla TypeScript island: `Compressor.astro` renders all five states (pick, settings, working, result, error) and `tool.ts` shows one at a time. The video library (~550 kB) is a separate chunk that loads when the browser is idle, not with the page.
+
+## Languages
+
+The site is in English, Spanish, Japanese, French, German, Portuguese (Brazil), Korean and Italian, following Astro's [i18n recipe](https://docs.astro.build/en/recipes/i18n/). English keeps its addresses (`/`, `/about/`); every other language has its own folder (`/es/`, `/es/about/`).
+
+```
+src/i18n/languages.ts   The language list, addresses, hreflang and og:locale codes, which pages are translated
+src/i18n/en.ts          Every word on the translated pages; es.ts, ja.ts, ... copy its shape exactly
+src/components/pages/   One component per translated page, used by src/pages/x.astro (English) and src/pages/[lang]/x.astro
+```
+
+Home, How it works, About, Contact, the 404 page and the compressor itself are translated. Privacy, Terms and the Discord page are English only; their links say so in other languages. Every translated page lists all its copies with `hreflang` links (plus `x-default` for English), and the sitemap does the same. The header's globe button switches language. Each language's 404 page is built as `/<lang>/404.html`, so Pages shows it for missing addresses in that folder.
+
+The translations were written for this site, not by a professional translator. A native speaker's read before launch is worth it. `npm test` checks that every language keeps the same sections, links and `{values}` as English.
 
 ## Deploying to Cloudflare Pages
 
@@ -58,7 +73,7 @@ Security and cache headers live in `public/_headers`. No special isolation heade
 
 Pages shows `404.html` for any address that doesn't exist, with a real 404 status. The site has no server code, so Pages never needs `500.html` itself. It's there for Cloudflare's custom error pages: once the domain is on Cloudflare, point the 5xx error page at `https://ezvideocompressor.com/500.html`. Both error pages are marked `noindex` and left out of the sitemap.
 
-`robots.txt` is in `public/`. The sitemap is built at `/sitemap.xml` from `src/pages/sitemap.xml.ts`, which lists every page in `src/pages` except the error pages, so a new page is added to it automatically.
+`robots.txt` is in `public/`. The sitemap is built at `/sitemap.xml` from `src/pages/sitemap.xml.ts`, which lists every page in `src/pages` except the error pages, plus every language's copy of the translated pages, so a new page is added to it automatically.
 
 ## Browser support
 

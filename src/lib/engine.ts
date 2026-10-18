@@ -14,6 +14,7 @@ import {
   type StreamTargetChunk,
 } from 'mediabunny';
 import { formatBytes, formatDuration } from './format';
+import { msg } from './messages';
 import { planOutput, type SourceInfo } from './plan';
 import { resizeOnGpu } from './resize';
 import type { CompressSettings } from './settings';
@@ -48,9 +49,6 @@ export interface CompressOptions {
 
 /** A result this much shorter than the original means the video data ran out early. */
 const MISSING_END_SEC = 0.5;
-
-const UNREADABLE =
-  "This file couldn't be read. It may be damaged, or in a format we don't support yet. Try an MP4, MOV, MKV or WebM file.";
 
 function openInput(file: File): Input {
   return new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
@@ -98,11 +96,11 @@ export async function inspect(file: File): Promise<SourceInfo> {
   const input = openInput(file);
   try {
     const video = await input.getPrimaryVideoTrack();
-    if (!video) throw new EngineError('unsupported', 'No video was found in this file.');
+    if (!video) throw new EngineError('unsupported', msg('noVideoTrack'));
     if (!(await video.canDecode())) {
       throw new EngineError(
         'unsupported',
-        `Your browser can't open this video's format (${(await video.getCodec()) ?? 'unknown'}). Try Chrome or Edge, or convert it to MP4 first.`,
+        msg('cantDecode', { codec: (await video.getCodec()) ?? msg('cantDecodeUnknown') }),
       );
     }
     const audio = await input.getPrimaryAudioTrack();
@@ -126,7 +124,7 @@ export async function inspect(file: File): Promise<SourceInfo> {
   } catch (error) {
     if (error instanceof EngineError) throw error;
     console.error('[inspect] could not read file', error);
-    throw new EngineError('unsupported', UNREADABLE);
+    throw new EngineError('unsupported', msg('unreadable'));
   } finally {
     input.dispose();
   }
@@ -138,15 +136,12 @@ function explain(error: unknown): EngineError {
   const name = error instanceof Error ? error.name : '';
   const message = error instanceof Error ? error.message : String(error);
   if (name === 'NotReadableError' || name === 'NotFoundError' || name === 'SecurityError') {
-    return new EngineError(
-      'failed',
-      "Your computer stopped sharing this file part-way through. If it's in OneDrive, iCloud or on a network drive, copy it to a local folder first and try again.",
-    );
+    return new EngineError('failed', msg('fileGone'));
   }
   if (name === 'QuotaExceededError' || name === 'RangeError' || /memory|allocation/i.test(message)) {
-    return new EngineError('failed', 'This video is too big for your browser to handle. Try Smallest file, or a shorter clip.');
+    return new EngineError('failed', msg('tooBig'));
   }
-  return new EngineError('failed', 'Compression stopped unexpectedly. Try again, or choose Smallest file.');
+  return new EngineError('failed', msg('stopped'));
 }
 
 export class Engine {
@@ -169,12 +164,12 @@ export class Engine {
     try {
       const { blob, warnings, savedToDisk } = await this.encode(file, settings, source, onProgress, options.saveTo);
       if (settings.mode === 'target' && blob.size > settings.targetBytes) {
-        warnings.push(`We couldn't get this video under ${formatBytes(settings.targetBytes)}. It came out at ${formatBytes(blob.size)}.`);
+        warnings.push(msg('overTarget', { target: formatBytes(settings.targetBytes), size: formatBytes(blob.size) }));
       }
       return { blob, elapsedMs: performance.now() - started, warnings, savedToDisk };
     } catch (error) {
       if (this.cancelled || error instanceof ConversionCanceledError) {
-        throw new EngineError('cancelled', 'Compression cancelled.');
+        throw new EngineError('cancelled', msg('cancelledError'));
       }
       console.error('[compress] failed', error);
       throw explain(error);
@@ -192,7 +187,7 @@ export class Engine {
     const writable = saveTo
       ? await saveTo.createWritable().catch((error: unknown) => {
           console.error('[compress] could not open the save location', error);
-          throw new EngineError('failed', "We couldn't save to the place you chose. Try again and pick a different folder.");
+          throw new EngineError('failed', msg('cantSave'));
         })
       : null;
     const input = openInput(file);
@@ -231,13 +226,13 @@ export class Engine {
           throw new EngineError(
             'unsupported',
             reason === 'no_encodable_target_codec'
-              ? `Your browser can't create ${settings.codec === 'h265' ? 'H.265' : 'H.264'} video. Open "More options" and choose H.264, or try Chrome, Edge or Safari.`
-              : "Your browser can't open this video's format. Try Chrome or Edge, or convert it to MP4 first.",
+              ? msg('cantEncode', { codec: settings.codec === 'h265' ? 'H.265' : 'H.264' })
+              : msg('cantDecodeFormat'),
           );
         }
-        if (track.isAudioTrack()) warnings.push("The sound couldn't be kept, because your browser can't process this audio format.");
+        if (track.isAudioTrack()) warnings.push(msg('soundDropped'));
       }
-      if (!conversion.isValid) throw new EngineError('unsupported', UNREADABLE);
+      if (!conversion.isValid) throw new EngineError('unsupported', msg('unreadable'));
 
       let readSec: number | null = null;
       conversion.onProgress = (fraction, processedSec) => {
@@ -250,17 +245,17 @@ export class Engine {
       // simply runs out. Say so, rather than hand back a shorter video as if nothing happened.
       if (readSec !== null && source.durationSec - readSec > MISSING_END_SEC) {
         warnings.push(
-          `Only the first ${formatDuration(readSec)} of this video could be read, so the compressed copy is shorter. The original file may be damaged.`,
+          msg('cutShort', { duration: formatDuration(readSec) }),
         );
       }
 
       if (saveTo) {
         const saved = await saveTo.getFile();
-        if (saved.size === 0) throw new EngineError('failed', 'The compressed file came back empty.');
+        if (saved.size === 0) throw new EngineError('failed', msg('empty'));
         return { blob: saved, warnings, savedToDisk: true };
       }
       const buffer = (output.target as BufferTarget).buffer;
-      if (!buffer || buffer.byteLength === 0) throw new EngineError('failed', 'The compressed file came back empty.');
+      if (!buffer || buffer.byteLength === 0) throw new EngineError('failed', msg('empty'));
       return { blob: new Blob([buffer], { type: 'video/mp4' }), warnings, savedToDisk: false };
     } finally {
       this.conversion = null;

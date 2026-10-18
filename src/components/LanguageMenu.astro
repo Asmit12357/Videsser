@@ -1,0 +1,75 @@
+---
+import { dict } from '../i18n';
+import { HREFLANG, HTML_LANG, LANGS, LANGUAGE_NAMES, isTranslated, localePath, type Lang } from '../i18n/languages';
+
+interface Props {
+  lang: Lang;
+  /** The page being shown, without its language folder: "/about/". */
+  page: string;
+}
+
+const { lang, page } = Astro.props;
+const t = dict(lang).layout;
+// Each language's copy of this page. A page that is only in English offers each language's home page.
+const links = LANGS.map((code) => ({
+  code,
+  href: isTranslated(page) ? localePath(code, page) : code === lang ? page : localePath(code, '/'),
+}));
+---
+
+<details class="relative" data-lang-menu>
+  <summary
+    aria-label={`${t.language}: ${LANGUAGE_NAMES[lang]}`}
+    title={t.language}
+    class="-my-2.5 grid size-11 cursor-pointer list-none place-items-center rounded-full transition-colors hover:bg-current/10 [&::-webkit-details-marker]:hidden"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      class="size-5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+  </summary>
+  <!-- The menu is a white or navy card, so its focus ring follows the card, not the band. -->
+  <ul
+    class="absolute top-full right-0 z-50 mt-2 w-48 rounded-2xl border border-line bg-card p-2 text-fg shadow-[0_20px_50px_-20px_rgba(5,8,40,0.5)] [--focus:var(--color-cobalt)] dark:[--focus:var(--color-butter)]"
+  >
+    {
+      links.map(({ code, href }) => (
+        <li>
+          <a
+            href={href}
+            lang={HTML_LANG[code]}
+            hreflang={HREFLANG[code]}
+            aria-current={code === lang ? 'true' : undefined}
+            class="flex min-h-11 items-center rounded-xl px-3 font-medium hover:bg-card-soft aria-[current=true]:font-bold aria-[current=true]:text-cobalt dark:aria-[current=true]:text-butter"
+          >
+            {LANGUAGE_NAMES[code]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  // Close the menu when the person clicks elsewhere or presses Escape.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-lang-menu]');
+  if (menu) {
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
+</script>

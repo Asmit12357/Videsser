@@ -1,5 +1,6 @@
 import { devices, expect, test, type Locator, type Page, type TestInfo } from '@playwright/test';
 import { probe } from './media';
+import { TRANSLATED_LANGS, TRANSLATED_PAGES, localePath } from '../src/i18n/languages';
 import { compress, download, el, fixture, openTool, pick, waitReady, watch } from './helpers';
 
 // Phones and tablets, emulated in the installed Chrome: the screen size, touch and the browser's name.
@@ -45,7 +46,8 @@ async function compressOnThisScreen(page: Page, testInfo: TestInfo) {
   // A phone can't drop files, so a touch screen is told to tap instead.
   await expect(page.getByText('Choose a video', { exact: true })).toBeVisible();
   await expect(page.getByText('Drop a video here', { exact: true })).toBeHidden();
-  for (const control of await page.locator('header a, header button, footer a').all()) {
+  // The language menu's own links are hidden until it opens, so only what is on screen counts.
+  for (const control of await page.locator('header a:visible, header button, header summary, footer a').all()) {
     await expectTappable(control, `"${(await control.textContent())?.trim() || (await control.getAttribute('aria-label'))}"`);
   }
   await expectTappable(page.locator('main summary').first(), 'the first question');
@@ -85,7 +87,8 @@ for (const [name, device] of Object.entries(SCREENS)) {
   test.describe(name, () => {
     if (device) test.use(device);
 
-    for (const path of ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html']) {
+    const translated = TRANSLATED_LANGS.flatMap((lang) => [...TRANSLATED_PAGES.map((page) => localePath(lang, page)), `/${lang}/404.html`]);
+    for (const path of ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html', ...translated]) {
       test(`${path} fits the screen`, async ({ page }) => {
         await page.goto(path);
         await expectNoSidewaysScroll(page);

@@ -1,0 +1,37 @@
+---
+import type { Block } from '../../i18n/en';
+import type { Lang } from '../../i18n/languages';
+import { rich } from '../../i18n/rich';
+
+interface Props {
+  lang: Lang;
+  sections: { title: string; blocks: Block[] }[];
+  /** A closing paragraph after the sections. */
+  outro?: string;
+  class?: string;
+}
+
+const { lang, sections, outro, class: className = 'mt-14' } = Astro.props;
+---
+
+<div class:list={[className, 'flex flex-col gap-10 [&_h2]:text-3xl [&_h2]:font-bold [&_p]:mt-3 [&_p]:text-muted [&_p]:max-w-prose [&_ul]:mt-3 [&_ul]:max-w-prose [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:text-muted [&_li]:mt-2']}>
+  {
+    sections.map((section) => (
+      <section>
+        <h2>{section.title}</h2>
+        {section.blocks.map((block) =>
+          typeof block === 'string' ? (
+            <p set:html={rich(block, lang)} />
+          ) : (
+            <ul>
+              {block.map((item) => (
+                <li set:html={rich(item, lang)} />
+              ))}
+            </ul>
+          ),
+        )}
+      </section>
+    ))
+  }
+  {outro && <p set:html={rich(outro, lang)} />}
+</div>

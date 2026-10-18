@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { dict } from '../../i18n';
+import { localePath, type Lang } from '../../i18n/languages';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { notFound: t } = dict(lang);
+---
+
+<Layout lang={lang} title={t.title} description={t.description} noindex>
+  <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <p class="font-semibold text-muted">{t.label}</p>
+    <h1 class="mt-2 text-5xl font-bold sm:text-6xl">{t.h1}</h1>
+    <p class="mt-6 text-xl text-muted">{t.body}</p>
+    <a href={localePath(lang, '/')} class="btn-primary mt-10 text-lg">{t.cta}</a>
+  </article>
+</Layout>

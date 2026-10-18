@@ -1,9 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { TRANSLATED_LANGS, TRANSLATED_PAGES, localePath } from '../src/i18n/languages';
 import { CONTACT_EMAIL } from '../src/lib/site';
 import { watch } from './helpers';
 
 const SITE = 'https://ezvideocompressor.com';
-const PAGES = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/'];
+const ENGLISH = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/'];
+// Plus every translated page in every other language.
+const PAGES = [...ENGLISH, ...TRANSLATED_LANGS.flatMap((lang) => TRANSLATED_PAGES.map((page) => localePath(lang, page)))];
 
 for (const path of PAGES) {
   test(`${path} loads cleanly with its metadata intact`, async ({ page, request }) => {
@@ -91,7 +94,7 @@ test('robots.txt and the sitemap point at the real site', async ({ request }) =>
   const response = await request.get('/sitemap.xml');
   expect(response.status()).toBe(200);
   const sitemap = await response.text();
-  expect(sitemap).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+  expect(sitemap).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9" xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml">/);
   const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(listed.sort()).toEqual(PAGES.map((path) => SITE + path).sort());
 });
