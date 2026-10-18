@@ -38,12 +38,20 @@ const presets = Object.entries(PRESETS);
         <path d="M18 24l10 8-10 8M78 24l-10 8 10 8"></path>
         <rect x="36" y="14" width="24" height="36" rx="5" fill="currentColor" stroke="none"></rect>
       </svg>
-      <span class="font-display text-3xl font-bold sm:text-4xl">Drop a video here</span>
-      <span class="text-muted">
+      <span class="font-display text-3xl font-bold sm:text-4xl">
+        <span class="pointer-coarse:hidden">Drop a video here</span>
+        <span class="hidden pointer-coarse:inline">Choose a video</span>
+      </span>
+      <span class="text-muted pointer-coarse:hidden">
         or <span class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter">choose a file</span> from
         your device
       </span>
-      <span class="max-w-md text-sm text-muted">Works with MP4, MOV, MKV and WebM. You can also paste a video.</span>
+      <span class="hidden text-muted pointer-coarse:inline">
+        Tap here to pick one from your <span class="font-semibold text-cobalt dark:text-butter">photos or files</span>
+      </span>
+      <span class="max-w-md text-sm text-muted">
+        Works with MP4, MOV, MKV and WebM.<span class="pointer-coarse:hidden"> You can also paste a video.</span>
+      </span>
     </label>
   </div>
 
@@ -109,27 +117,27 @@ const presets = Object.entries(PRESETS);
 
     <div class="grid gap-5 sm:grid-cols-2">
       <details class="group rounded-2xl border border-line px-4 py-3 sm:self-start">
-        <summary class="cursor-pointer list-none font-medium after:ml-2 after:inline-block after:transition-transform group-open:after:rotate-90 after:content-['›']">
+        <summary class="-my-2.5 cursor-pointer list-none py-2.5 font-medium after:ml-2 after:inline-block after:transition-transform group-open:after:rotate-90 after:content-['›']">
           More options
         </summary>
         <div class="mt-4 flex flex-col gap-4">
           <fieldset class="flex flex-col gap-2">
             <legend class="mb-1 text-sm font-medium">Video format</legend>
-            <label class="flex items-start gap-2">
+            <label class="-my-2.5 flex items-start gap-2 py-2.5">
               <input type="radio" name="codec" value="h264" checked class="mt-1.5 accent-cobalt" />
               <span>H.264 <span class="text-sm text-muted">plays everywhere</span></span>
             </label>
-            <label class="flex items-start gap-2" data-el="hevcOption" hidden>
+            <label class="-my-2.5 flex items-start gap-2 py-2.5" data-el="hevcOption" hidden>
               <input type="radio" name="codec" value="h265" class="mt-1.5 accent-cobalt" />
               <span>H.265 <span class="text-sm text-muted">smaller files, but some players can't open it</span></span>
             </label>
           </fieldset>
           <div class="flex flex-col gap-2" data-el="crfRow">
-            <label class="flex items-center gap-2 text-sm font-medium">
+            <label class="-my-3 flex items-center gap-2 py-3 text-sm font-medium">
               <input type="checkbox" data-el="crfOn" class="accent-cobalt" />
               Set the quality myself
             </label>
-            <input data-el="crf" type="range" min="18" max="40" value="28" disabled class="accent-cobalt disabled:opacity-40" aria-label="Quality level" />
+            <input data-el="crf" type="range" min="18" max="40" value="28" disabled class="-my-3 py-3 accent-cobalt disabled:opacity-40" aria-label="Quality level" />
             <p class="text-sm text-muted tabular" data-el="crfHint">Lower numbers look better and make bigger files.</p>
           </div>
           <div class="flex flex-col gap-2">
@@ -140,7 +148,7 @@ const presets = Object.entries(PRESETS);
               <option value="24">Up to 24 fps</option>
             </select>
           </div>
-          <label class="flex items-center gap-2">
+          <label class="-my-2.5 flex items-center gap-2 py-2.5">
             <input type="checkbox" data-el="mute" class="accent-cobalt" />
             Remove the sound
           </label>
@@ -209,7 +217,7 @@ const presets = Object.entries(PRESETS);
       </dl>
     </div>
 
-    <video data-el="preview" class="aspect-video w-full rounded-2xl bg-ink" controls playsinline preload="metadata"></video>
+    <video data-el="preview" class="aspect-video max-h-[70dvh] w-full rounded-2xl bg-ink" controls playsinline preload="metadata"></video>
     <p class="text-sm text-muted" data-el="doneNote" hidden></p>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">

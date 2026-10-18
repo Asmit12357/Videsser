@@ -68,7 +68,7 @@ const nav = [
           hero && '[--focus:var(--color-butter)]',
         ]}
       >
-        <a href="/" class="font-display text-base font-bold tracking-tight whitespace-nowrap sm:text-xl">EZ Video Compressor</a>
+        <a href="/" class="-my-2.5 py-2.5 font-display text-base font-bold tracking-tight whitespace-nowrap sm:text-xl">EZ Video Compressor</a>
         <div class="flex items-center gap-1 sm:gap-2">
           <nav aria-label="Main" class="flex gap-3 text-sm font-medium whitespace-nowrap sm:gap-5 sm:text-[0.95rem]">
             {
@@ -76,7 +76,7 @@ const nav = [
                 <a
                   href={item.href}
                   aria-current={path === item.href ? 'page' : undefined}
-                  class="underline-offset-4 hover:underline aria-[current=page]:underline"
+                  class="-my-3 py-3 underline-offset-4 hover:underline aria-[current=page]:underline"
                 >
                   {item.label}
                 </a>
@@ -90,7 +90,7 @@ const nav = [
             aria-pressed="false"
             aria-label="Dark mode"
             title="Dark mode"
-            class="-my-2 -mr-2.5 grid size-10 place-items-center rounded-full transition-colors hover:bg-current/10"
+            class="-my-2.5 -mr-3 grid size-11 place-items-center rounded-full transition-colors hover:bg-current/10"
           >
             <svg
               viewBox="0 0 24 24"
@@ -133,8 +133,8 @@ const nav = [
       >
         <p>Videos are compressed on your device and never uploaded.</p>
         <nav aria-label="Footer" class="flex gap-5">
-          <a href="/how-it-works" class="underline-offset-4 hover:underline">How it works</a>
-          <a href="/privacy" class="underline-offset-4 hover:underline">Privacy</a>
+          <a href="/how-it-works" class="-my-3 py-3 underline-offset-4 hover:underline">How it works</a>
+          <a href="/privacy" class="-my-3 py-3 underline-offset-4 hover:underline">Privacy</a>
         </nav>
       </div>
     </footer>

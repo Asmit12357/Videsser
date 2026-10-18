@@ -128,10 +128,10 @@ export async function openTool(page: Page) {
   await expect(tool(page)).toHaveAttribute('data-state', 'idle');
 }
 
-/** Picks files the way a person does: through the browser's file chooser. */
+/** Picks files the way a person does: by clicking or tapping the box, which opens the browser's file chooser. */
 export async function pick(page: Page, files: Parameters<FileChooser['setFiles']>[0]) {
   const chooser = page.waitForEvent('filechooser');
-  await page.getByText('choose a file', { exact: true }).click();
+  await el(page, 'drop').click();
   await (await chooser).setFiles(files);
 }
 
