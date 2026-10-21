@@ -1,6 +1,7 @@
 import { ALL_FORMATS, EncodedPacketSink, FilePathSource, Input } from 'mediabunny';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
+import type { SourceInfo } from '../src/lib/plan';
 
 /** What a video file really contains, read from the file itself (there is no ffprobe here). */
 export interface Probe {
@@ -69,4 +70,36 @@ export async function probe(path: string): Promise<Probe> {
 
 export async function sha256(path: string): Promise<string> {
   return createHash('sha256').update(await readFile(path)).digest('hex');
+}
+
+/**
+ * What the page learns about a file before it plans the job (inspect() in src/lib/engine.ts), read
+ * here on its own, so a test can work out which settings the encoder should be given.
+ */
+export async function sourceInfo(path: string): Promise<SourceInfo> {
+  const input = new Input({ source: new FilePathSource(path), formats: ALL_FORMATS });
+  try {
+    const video = await input.getPrimaryVideoTrack();
+    if (!video) throw new Error(`${path} has no video`);
+    const audio = await input.getPrimaryAudioTrack();
+    const [durationSec, videoStats, audioStats, width, height] = await Promise.all([
+      input.computeDuration(),
+      video.computePacketStats(200),
+      audio ? audio.computePacketStats(200) : Promise.resolve(null),
+      video.getDisplayWidth(),
+      video.getDisplayHeight(),
+    ]);
+    return {
+      bytes: (await stat(path)).size,
+      durationSec,
+      width,
+      height,
+      fps: videoStats.averagePacketRate,
+      videoBps: videoStats.averageBitrate || null,
+      audioBps: audioStats?.averageBitrate || null,
+      hasAudio: audio !== null,
+    };
+  } finally {
+    input.dispose();
+  }
 }

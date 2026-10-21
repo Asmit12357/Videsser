@@ -1,0 +1,105 @@
+import { expect, test } from '@playwright/test';
+import { probe } from './media';
+import { compress, download, el, fixture, pick, tool, waitReady, watch } from './helpers';
+
+// Runs in Playwright's own Firefox and WebKit (`npm run test:cross`). They are the real engines,
+// emulated on this computer, not the browsers people install: Playwright's WebKit for Windows has no
+// WebCodecs, while Safari on a Mac or an iPhone does. So WebKit here checks the pages and the plain
+// "can't compress" message, and Firefox also compresses a clip. BROWSER-CHECKLIST.md covers real devices.
+
+const NOT_VIDEO = "That doesn't look like a video. Choose an MP4, MOV, MKV or WebM file.";
+const NO_SUPPORT = "This browser can't compress video yet. Try the latest Chrome, Edge, Safari or Firefox on a computer.";
+const PAGES = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/es/', '/ja/', '/no-such-page'];
+
+for (const path of PAGES) {
+  test(`${path} loads cleanly and fits a phone and a desktop`, async ({ page }) => {
+    const log = await watch(page);
+    const broken: string[] = [];
+    page.on('response', (r) => {
+      if (r.status() >= 400 && r.request().resourceType() !== 'document') broken.push(`${r.status()} ${r.url()}`);
+    });
+    const finished: string[] = [];
+    page.on('requestfinished', (r) => finished.push(r.url()));
+    const missing = path === '/no-such-page';
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(missing ? 404 : 200);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    for (const width of [320, 375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(scroll, `${width} px`).toBeLessThanOrEqual(width);
+    }
+    // After the page itself, only the video library loads: once the page is idle, and only where the
+    // browser can compress. Waiting for it is surer than "network idle", which Firefox sometimes never reports.
+    if ((await page.locator('[data-tool]').count()) && (await page.evaluate(() => typeof VideoEncoder !== 'undefined'))) {
+      await expect.poll(() => finished.some((url) => /\/_astro\/engine\./.test(url))).toBe(true);
+    }
+    expect(broken).toEqual([]);
+    expect(log.pageErrors).toEqual([]);
+    // WebKit reports the missing page's own 404 in the console. Every file the page loads is checked above.
+    const pageOwn404 = 'Failed to load resource: the server responded with a status of 404 (Not Found)';
+    expect(log.consoleErrors.filter((text) => !(missing && text === pageOwn404))).toEqual([]);
+    expect(log.failedRequests).toEqual([]);
+    expect(log.external).toEqual([]);
+  });
+}
+
+test('the theme button and the language menu work', async ({ page }) => {
+  const log = await watch(page);
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/how-it-works/');
+  const button = page.getByRole('button', { name: 'Dark mode' });
+  await button.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await button.click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', /./);
+
+  await page.locator('[data-lang-menu] summary').click();
+  await page.getByRole('link', { name: 'Deutsch' }).click();
+  await expect(page).toHaveURL(/\/de\/how-it-works\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  expect(log.pageErrors).toEqual([]);
+});
+
+test('the tool compresses, or says plainly that this browser cannot', async ({ page, browserName }, testInfo) => {
+  const log = await watch(page);
+  await page.goto('/');
+  const webCodecs = await page.evaluate(() => typeof VideoEncoder !== 'undefined' && typeof VideoDecoder !== 'undefined');
+  testInfo.annotations.push({ type: 'WebCodecs', description: String(webCodecs) });
+  // Recorded on purpose, so a change in either engine shows up here rather than going unnoticed.
+  expect(webCodecs).toBe(browserName !== 'webkit');
+
+  if (!webCodecs) {
+    await expect(tool(page)).toHaveAttribute('data-state', 'error');
+    await expect(el(page, 'errorMessage')).toHaveText(NO_SUPPORT);
+    // Its buttons can't lead anywhere that blames the video instead.
+    await page.getByRole('button', { name: 'Choose another video' }).click();
+    await pick(page, fixture('no-audio.mp4'));
+    await expect(el(page, 'errorMessage')).toHaveText(NO_SUPPORT);
+    expect(log.pageErrors).toEqual([]);
+    return;
+  }
+
+  await expect(tool(page)).toHaveAttribute('data-state', 'idle');
+  await pick(page, { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('words') });
+  await expect(el(page, 'errorMessage')).toHaveText(NOT_VIDEO);
+  await page.getByRole('button', { name: 'Choose another video' }).click();
+
+  await pick(page, fixture('h264-aac-360p.mp4'));
+  await waitReady(page);
+  await expect(el(page, 'fileMeta')).toContainText('0:03, 640×360');
+  await compress(page);
+  const out = await download(page, testInfo);
+  expect(out.name).toBe('h264-aac-360p-compressed.mp4');
+  const info = await probe(out.path);
+  expect(info.container).toBe('MP4');
+  expect(info.video).toMatchObject({ codec: 'avc', displayWidth: 640, displayHeight: 360 });
+  expect(info.audio).not.toBeNull();
+  testInfo.annotations.push({ type: 'output', description: `video ${info.video!.codec}, sound ${info.audio!.codec}, ${out.bytes} bytes; note: "${await el(page, 'doneNote').textContent()}"` });
+  expect(log.pageErrors).toEqual([]);
+  expect(log.sent).toEqual([]);
+  expect(log.external).toEqual([]);
+});

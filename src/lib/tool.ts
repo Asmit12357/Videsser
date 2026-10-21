@@ -79,7 +79,11 @@ export function initTool(root: HTMLElement): void {
         await wakeLock?.release();
         wakeLock = null;
       } else if (!wakeLock || wakeLock.released) {
-        wakeLock = (await navigator.wakeLock?.request('screen')) ?? null;
+        const lock = (await navigator.wakeLock?.request('screen')) ?? null;
+        // The job can end, or another request win, while this lock is on its way. Then let it go,
+        // or the screen would stay on after the job.
+        if (root.dataset.state !== 'working' || (wakeLock && !wakeLock.released)) await lock?.release();
+        else wakeLock = lock;
       }
     } catch {
       wakeLock = null; // not supported, or the battery is low: compression still works
@@ -143,8 +147,13 @@ export function initTool(root: HTMLElement): void {
   // ---------- picking a file ----------
 
   async function selectFile(picked: File) {
-    if (!isVideo(picked)) {
-      showError(msg('notAVideo'));
+    // Without WebCodecs no video can be read, so say that rather than blame a good file.
+    const refused = !supportsCompression() ? msg('noSupport') : isVideo(picked) ? null : msg('notAVideo');
+    if (refused) {
+      // A browser only reports a choice that differs from the last one, so empty the picker, or
+      // choosing the same file again would do nothing at all.
+      $<HTMLInputElement>('input').value = '';
+      showError(refused);
       return;
     }
     releaseFile();

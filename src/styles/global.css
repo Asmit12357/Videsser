@@ -106,6 +106,9 @@
     color: var(--fg);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    /* A word too long for its line (an email address on a small phone, a German compound at a large
+       text size) breaks instead of pushing the page sideways. Words that fit are never affected. */
+    overflow-wrap: break-word;
   }
 
   body {

@@ -1,6 +1,6 @@
 # Safari and Firefox checklist
 
-The automated tests only run in Chrome, because Playwright's own browsers have no H.264. Safari and Firefox both ship WebCodecs, but the tool has never been tried in them. Work through this list on the deployed site (a `*.pages.dev` preview is fine) before saying the tool works there. Allow about 30 minutes per browser.
+The automated tests compress video in the installed Chrome, and in Playwright's own build of Firefox (`npm run test:cross`), on this Windows computer. Playwright's WebKit for Windows has no WebCodecs, so it only checks the pages and the "can't compress" message. Real Safari, on a Mac or an iPhone, and real Firefox installs have never been tried. Work through this list on the deployed site (a `*.pages.dev` preview is fine) before saying the tool works there. Allow about 30 minutes per browser.
 
 ## Where to test
 
@@ -15,7 +15,7 @@ Write down the browser version (Safari: Settings > Apps > Safari on iPhone, Safa
 
 ## Test videos
 
-Use the clips in `e2e/fixtures/`. They are tiny, so each check takes seconds. The project folder syncs through OneDrive, so on a phone you can open them in the OneDrive app and save them to Files.
+Use the clips in `e2e/fixtures/`. They are tiny, so each check takes seconds. To use them on a phone, send them to it (by email or a cloud drive) and save them to Files.
 
 | File | What it is |
 | --- | --- |

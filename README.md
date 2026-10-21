@@ -14,12 +14,15 @@ Built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.c
 | `npm run build:pages` | Type-check, unit tests, then build. Cloudflare Pages runs this, so a failing check stops the deploy |
 | `npm run preview` | Serve the production build |
 | `npm test` | Unit tests (Vitest) |
-| `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4391, compresses real clips in your installed Chrome and checks the downloaded files |
+| `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4391, compresses real clips in your installed Chrome and checks the downloaded files. Also checks accessibility, layout, the SEO baseline, and Playwright's Firefox and WebKit |
+| `npm run test:cross` | Only the Firefox and WebKit tests |
+| `npm run test:all` | Type check, unit tests, then every browser test |
+| `npm run test:seo:update` | Re-records the SEO baseline after a change to titles, descriptions, headings or links that you meant to make |
 | `npm run test:live` | Smoke-tests the deployed site: page checks, one real compression, and Cloudflare's headers. Set `LIVE_URL` to check a `*.pages.dev` preview instead of ezvideocompressor.com |
 | `npm run check` | Type-check Astro and TypeScript files |
 | `npm run bench` | Times real compressions in your installed Chrome (1080p phone video at 30 and 60 fps, 4K, a screen recording) and shows them next to the last run's numbers. `-- 4k` picks clips by name, `-- --repeat=2` keeps the faster of two runs |
 
-Needs Node 22.12 or newer. The browser tests use the installed Google Chrome, because Playwright's own Chromium has no H.264. Their test clips are in `e2e/fixtures/`; `node e2e/fixtures/generate.ts` remakes them.
+Needs Node 22.12 or newer. The browser tests use the installed Google Chrome, because Playwright's own Chromium has no H.264. Their test clips are in `e2e/fixtures/`; `node e2e/fixtures/generate.ts` remakes them. [TESTING.md](TESTING.md) explains the one-time setup and what each test file covers.
 
 ## How it fits together
 
@@ -77,7 +80,7 @@ Pages shows `404.html` for any address that doesn't exist, with a real 404 statu
 
 ## Browser support
 
-Compression needs WebCodecs. It has been tested in Chromium (Chrome and Edge). Safari and Firefox also ship WebCodecs but have not been tested yet, so check them before launch with [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Browsers without it see a clear message instead of a broken tool. Input files can be MP4, MOV, MKV or WebM. Output is always MP4 (H.264, with AAC audio: copied as it is when it's already 96 kbps or less, otherwise re-encoded to about 96 kbps). For speed, the tool picks the output size itself and there is no setting for it: 360p for most videos, 240p for Smallest file and for files over 500 MB or longer than 10 minutes, and up to 1080p for Best quality. Except at Best quality, faster video is brought down to 30 fps. Each video is encoded once, with no retries. AVI, WMV and FLV are not supported; the tool says so instead of failing silently. H.265 output is offered only on devices that can encode it.
+Compression needs WebCodecs. It has been tested in Chromium (Chrome and Edge). The automated tests also compress in Playwright's own build of Firefox, which can't make AAC, so there the sound comes out as Opus, which some players (QuickTime, the iPhone's Photos) can't play. Real Safari and Firefox installs have not been tested yet, so check them before launch with [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Browsers without it see a clear message instead of a broken tool. Input files can be MP4, MOV, MKV or WebM. Output is always MP4 (H.264, with AAC audio: copied as it is when it's already 96 kbps or less, otherwise re-encoded to about 96 kbps). For speed, the tool picks the output size itself and there is no setting for it: 360p for most videos, 240p for Smallest file and for files over 500 MB or longer than 10 minutes, and up to 1080p for Best quality. Except at Best quality, faster video is brought down to 30 fps. Each video is encoded once, with no retries. AVI, WMV and FLV are not supported; the tool says so instead of failing silently. H.265 output is offered only on devices that can encode it.
 
 ## Notes for future work
 

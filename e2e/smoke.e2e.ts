@@ -37,6 +37,24 @@ for (const path of PAGES) {
       expect((await request.get(href)).status(), href).toBe(200);
     }
 
+    // Words next to a link keep their space: Astro drops a line break between a word and a tag, so
+    // "our\n<a>privacy policy</a>" would read "ourprivacy policy". Japanese and Korean don't space words.
+    if (!/^\/(ja|ko)\//.test(path)) {
+      const glued = await page.locator('body').evaluate((body) =>
+        [...body.querySelectorAll('a, strong, em, b, i, code')].flatMap((node) => {
+          const word = /[\p{L}\p{N}]$/u;
+          const before = node.previousSibling?.nodeType === Node.TEXT_NODE ? node.previousSibling.textContent! : '';
+          const after = node.nextSibling?.nodeType === Node.TEXT_NODE ? node.nextSibling.textContent! : '';
+          const text = node.textContent!.trim();
+          return [
+            ...(word.test(before) ? [`${before.slice(-15)}|${text}`] : []),
+            ...(/^[\p{L}\p{N}]/u.test(after) ? [`${text}|${after.slice(0, 15)}`] : []),
+          ];
+        }),
+      );
+      expect(glued, 'words glued to a link').toEqual([]);
+    }
+
     // The contact address is the only one the site ever gives, so mail always reaches the same inbox.
     const emails = (await page.content()).match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) ?? [];
     for (const email of emails) expect(email).toBe(CONTACT_EMAIL);

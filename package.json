@@ -14,6 +14,9 @@
     "check": "astro check",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:cross": "playwright test --project=firefox --project=webkit",
+    "test:all": "astro check && vitest run && playwright test",
+    "test:seo:update": "playwright test e2e/seo.e2e.ts --project=desktop --update-snapshots",
     "test:live": "playwright test --config playwright.live.config.ts",
     "bench": "node bench/run.ts"
   },
@@ -30,6 +33,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.64.1",
     "@types/node": "^24.19.2",
     "@vitest/coverage-v8": "^5.0.3",

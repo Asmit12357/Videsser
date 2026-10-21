@@ -1,0 +1,3737 @@
+{
+  "/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Video Compressor: Free Online, No Upload, No Watermark",
+    "description": "Free online video compressor that runs in your browser. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord. No upload, no sign-up, no watermark.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Video Compressor: Free Online, No Upload, No Watermark",
+      "og:description": "Free online video compressor that runs in your browser. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord. No upload, no sign-up, no watermark.",
+      "og:url": "https://ezvideocompressor.com/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Video Compressor: Free Online, No Upload, No Watermark",
+      "twitter:description": "Free online video compressor that runs in your browser. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord. No upload, no sign-up, no watermark.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Free online video compressor Make big videos small.",
+      "H2 Three steps. No account.",
+      "H3 Add your video",
+      "H3 Choose how small",
+      "H3 Download it",
+      "H2 Made for people who just want a smaller file.",
+      "H2 A free video compressor that works in your browser.",
+      "H3 What a video compressor does",
+      "H3 A free online video compressor with no upload",
+      "H3 A video compressor for Discord",
+      "H3 How to get the best result",
+      "H3 Formats and devices",
+      "H3 Why use EZ Video Compressor",
+      "H2 Video compressor FAQ"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/about",
+      "/contact",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/",
+        "description": "Free online video compressor that runs in your browser. Shrink videos to any size, such as 8 MB for Discord. Nothing is uploaded, and there is no sign-up or watermark.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a video compressor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A video compressor is a tool that makes video files smaller. It re-encodes the video more efficiently, so the file takes less space while looking much the same. EZ Video Compressor is a free one that runs in your web browser, with nothing to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a video compressor do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It lowers the amount of data used for each second of video, and can also lower the resolution or frame rate. That turns a large file into a smaller one that is quicker to upload, send by email or chat, and store on your phone or computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best free video compressor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The best one is the one that gets your file small enough without spoiling it, and without catches. EZ Video Compressor is free, adds no watermark, needs no account, sets no size limit and never uploads your video, because it compresses on your own device. You can aim for an exact file size, which most free tools can’t do."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use this video compressor, step by step?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. Drop your video onto the box at the top of this page, paste it, or click \"choose a file\". 2. Pick a quality (Smallest file, Balanced or Best quality), or choose \"Hit a file size\" and type the size you need. 3. Click \"Compress video\" and wait for the progress bar to finish. 4. Check the preview and the new size, then download your smaller MP4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I compress a video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open a video compressor such as this one, add your video, choose how small you want it, and save the result. Here you can pick a quality level or type a target size in MB. A short clip takes seconds and a long 4K video can take a few minutes, depending on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this video compressor really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. EZ Video Compressor is completely free, with no paid plan, no trial and no limit on how many videos you compress. Your own device does the work, so there is no server cost per video for us to pass on to you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a free video compressor with no watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, this one. EZ Video Compressor never adds a watermark or logo to your video, and you don’t need to sign up. The file you download is just your video, smaller."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this video compressor for Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Choose \"Hit a file size\" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit, or 8 MB to fit older limits. The result lands at or a little under the size you typed, so Discord will accept it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does compressing a video reduce quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A little, but often not so you would notice. The Best quality setting is meant to look the same to most people while still saving space. Balanced suits sharing, and Smallest file saves the most but looks softer. The smaller you make a long video, the more detail it loses, so lowering the resolution often looks better than squeezing a large picture into a tiny file."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/about/": {
+    "status": 200,
+    "lang": "en",
+    "title": "About Us | EZ Video Compressor",
+    "description": "Why EZ Video Compressor exists: a free, private video compressor that works in your browser, with no upload, no sign-up and no watermark.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:locale:alternate": "it_IT",
+      "og:title": "About Us | EZ Video Compressor",
+      "og:description": "Why EZ Video Compressor exists: a free, private video compressor that works in your browser, with no upload, no sign-up and no watermark.",
+      "og:url": "https://ezvideocompressor.com/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "About Us | EZ Video Compressor",
+      "twitter:description": "Why EZ Video Compressor exists: a free, private video compressor that works in your browser, with no upload, no sign-up and no watermark.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 About us",
+      "H2 Why we built it",
+      "H2 What makes it different",
+      "H2 How it works",
+      "H2 Get in touch"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about",
+      "/about/",
+      "/contact",
+      "/de/about/",
+      "/es/about/",
+      "/fr/about/",
+      "/how-it-works",
+      "/it/about/",
+      "/ja/about/",
+      "/ko/about/",
+      "/privacy",
+      "/pt/about/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/contact/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Contact Us | EZ Video Compressor",
+    "description": "Contact EZ Video Compressor by email with questions, bug reports or ideas for the free online video compressor.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Contact Us | EZ Video Compressor",
+      "og:description": "Contact EZ Video Compressor by email with questions, bug reports or ideas for the free online video compressor.",
+      "og:url": "https://ezvideocompressor.com/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Contact Us | EZ Video Compressor",
+      "twitter:description": "Contact EZ Video Compressor by email with questions, bug reports or ideas for the free online video compressor.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Contact us",
+      "H2 Reporting a problem",
+      "H2 Before you write"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about",
+      "/contact",
+      "/contact/",
+      "/de/contact/",
+      "/es/contact/",
+      "/fr/contact/",
+      "/how-it-works",
+      "/it/contact/",
+      "/ja/contact/",
+      "/ko/contact/",
+      "/privacy",
+      "/pt/contact/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/de/": {
+    "status": 200,
+    "lang": "de",
+    "title": "Video komprimieren: kostenlos online, ohne Upload und Wasserzeichen",
+    "description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft. Verkleinere MP4, MOV, MKV und WebM auf jede Größe, etwa 8 MB für Discord. Kein Upload, keine Anmeldung, kein Wasserzeichen.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/de/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "de_DE",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Video komprimieren: kostenlos online, ohne Upload und Wasserzeichen",
+      "og:description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft. Verkleinere MP4, MOV, MKV und WebM auf jede Größe, etwa 8 MB für Discord. Kein Upload, keine Anmeldung, kein Wasserzeichen.",
+      "og:url": "https://ezvideocompressor.com/de/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Video komprimieren: kostenlos online, ohne Upload und Wasserzeichen",
+      "twitter:description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft. Verkleinere MP4, MOV, MKV und WebM auf jede Größe, etwa 8 MB für Discord. Kein Upload, keine Anmeldung, kein Wasserzeichen.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Kostenloser Online-Videokompressor Große Videos, klein gemacht.",
+      "H2 Drei Schritte. Kein Konto.",
+      "H3 Video hinzufügen",
+      "H3 Größe wählen",
+      "H3 Herunterladen",
+      "H2 Für alle, die einfach eine kleinere Datei wollen.",
+      "H2 Ein kostenloser Videokompressor, der im Browser läuft.",
+      "H3 Was ein Videokompressor macht",
+      "H3 Video online komprimieren, kostenlos und ohne Upload",
+      "H3 Video für Discord komprimieren",
+      "H3 So bekommst du das beste Ergebnis",
+      "H3 Formate und Geräte",
+      "H3 Warum EZ Video Compressor",
+      "H2 Häufige Fragen zum Komprimieren von Videos"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/de/",
+      "/de/about/",
+      "/de/contact/",
+      "/de/how-it-works/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/de/",
+        "description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft. Verkleinere Videos auf jede Größe, etwa 8 MB für Discord. Nichts wird hochgeladen, ohne Anmeldung und ohne Wasserzeichen.",
+        "inLanguage": "de",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Was ist ein Videokompressor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ein Videokompressor ist ein Tool, das Videodateien kleiner macht. Es kodiert das Video effizienter neu, sodass die Datei weniger Platz braucht und fast genauso aussieht. EZ Video Compressor ist ein kostenloser Videokompressor, der in deinem Browser läuft, ganz ohne Installation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was macht ein Videokompressor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Er verringert die Datenmenge pro Sekunde Video und kann auch die Auflösung oder Bildrate senken. So wird aus einer großen Datei eine kleinere, die sich schneller hochladen, per E-Mail oder Chat verschicken und auf Handy oder Computer speichern lässt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was ist der beste kostenlose Videokompressor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Der beste ist der, der deine Datei klein genug bekommt, ohne sie zu ruinieren, und ohne Haken. EZ Video Compressor ist kostenlos, setzt kein Wasserzeichen, braucht kein Konto, hat kein Größenlimit und lädt dein Video nie hoch, weil es auf deinem eigenen Gerät komprimiert. Du kannst sogar eine genaue Dateigröße vorgeben, was die meisten kostenlosen Tools nicht können."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie benutze ich diesen Videokompressor, Schritt für Schritt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. Zieh dein Video in das Feld oben auf dieser Seite, füge es ein oder klick auf „eine Datei auswählen“. 2. Wähle eine Qualität (Kleinste Datei, Ausgewogen oder Beste Qualität) oder wähle „Dateigröße vorgeben“ und gib die gewünschte Größe ein. 3. Klick auf „Video komprimieren“ und warte, bis der Fortschrittsbalken voll ist. 4. Prüfe die Vorschau und die neue Größe und lade dann dein kleineres MP4 herunter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie kann ich ein Video verkleinern?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Öffne einen Videokompressor wie diesen, füge dein Video hinzu, wähle, wie klein es werden soll, und speichere das Ergebnis. Hier kannst du eine Qualitätsstufe wählen oder eine Zielgröße in MB eingeben. Ein kurzer Clip dauert Sekunden, ein langes 4K-Video je nach Gerät ein paar Minuten."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ist dieser Videokompressor wirklich kostenlos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. EZ Video Compressor ist komplett kostenlos, ohne Bezahltarif, ohne Testphase und ohne Begrenzung, wie viele Videos du komprimierst. Dein eigenes Gerät erledigt die Arbeit, also haben wir keine Serverkosten pro Video, die wir an dich weitergeben müssten."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Gibt es einen kostenlosen Videokompressor ohne Wasserzeichen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja, diesen hier. EZ Video Compressor setzt nie ein Wasserzeichen oder Logo auf dein Video, und du musst dich nicht anmelden. Die heruntergeladene Datei ist einfach dein Video, nur kleiner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kann ich diesen Videokompressor für Discord nutzen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. Wähle „Dateigröße vorgeben“ und gib eine Größe knapp unter deinem Discord-Upload-Limit ein, etwa 19 MB für das kostenlose Limit von 20 MB oder 8 MB für ältere Limits. Das Ergebnis landet bei der eingegebenen Größe oder knapp darunter, also nimmt Discord es an."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Verschlechtert das Komprimieren die Qualität?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ein wenig, aber oft so, dass man es nicht merkt. Die Einstellung Beste Qualität soll für die meisten Menschen gleich aussehen und trotzdem Platz sparen. Ausgewogen passt zum Teilen, und Kleinste Datei spart am meisten, sieht aber weicher aus. Je kleiner du ein langes Video machst, desto mehr Details gehen verloren. Eine niedrigere Auflösung sieht deshalb oft besser aus, als ein großes Bild in eine winzige Datei zu pressen."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/de/about/": {
+    "status": 200,
+    "lang": "de",
+    "title": "Über uns | EZ Video Compressor",
+    "description": "Warum es EZ Video Compressor gibt: ein kostenloser, privater Videokompressor, der in deinem Browser läuft, ohne Upload, ohne Anmeldung und ohne Wasserzeichen.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/de/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "de_DE",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Über uns | EZ Video Compressor",
+      "og:description": "Warum es EZ Video Compressor gibt: ein kostenloser, privater Videokompressor, der in deinem Browser läuft, ohne Upload, ohne Anmeldung und ohne Wasserzeichen.",
+      "og:url": "https://ezvideocompressor.com/de/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Über uns | EZ Video Compressor",
+      "twitter:description": "Warum es EZ Video Compressor gibt: ein kostenloser, privater Videokompressor, der in deinem Browser läuft, ohne Upload, ohne Anmeldung und ohne Wasserzeichen.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Über uns",
+      "H2 Warum wir es gebaut haben",
+      "H2 Was es anders macht",
+      "H2 So funktioniert’s",
+      "H2 Schreib uns"
+    ],
+    "links": [
+      "#main",
+      "/about/",
+      "/de/",
+      "/de/about/",
+      "/de/contact/",
+      "/de/how-it-works/",
+      "/es/about/",
+      "/fr/about/",
+      "/it/about/",
+      "/ja/about/",
+      "/ko/about/",
+      "/privacy",
+      "/pt/about/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/de/contact/": {
+    "status": 200,
+    "lang": "de",
+    "title": "Kontakt | EZ Video Compressor",
+    "description": "Kontaktiere EZ Video Compressor per E-Mail mit Fragen, Fehlerberichten oder Ideen zum kostenlosen Online-Videokompressor.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/de/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "de_DE",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Kontakt | EZ Video Compressor",
+      "og:description": "Kontaktiere EZ Video Compressor per E-Mail mit Fragen, Fehlerberichten oder Ideen zum kostenlosen Online-Videokompressor.",
+      "og:url": "https://ezvideocompressor.com/de/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Kontakt | EZ Video Compressor",
+      "twitter:description": "Kontaktiere EZ Video Compressor per E-Mail mit Fragen, Fehlerberichten oder Ideen zum kostenlosen Online-Videokompressor.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Kontakt",
+      "H2 Ein Problem melden",
+      "H2 Bevor du schreibst"
+    ],
+    "links": [
+      "#main",
+      "/contact/",
+      "/de/",
+      "/de/about/",
+      "/de/contact/",
+      "/de/how-it-works/",
+      "/es/contact/",
+      "/fr/contact/",
+      "/it/contact/",
+      "/ja/contact/",
+      "/ko/contact/",
+      "/privacy",
+      "/pt/contact/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/de/how-it-works/": {
+    "status": 200,
+    "lang": "de",
+    "title": "So funktioniert’s | EZ Video Compressor",
+    "description": "Erfahre, wie EZ Video Compressor Videos in deinem Browser verkleinert, was jede Einstellung bewirkt und wie du die kleinste Datei bekommst.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/de/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "de_DE",
+      "og:locale:alternate": "it_IT",
+      "og:title": "So funktioniert’s | EZ Video Compressor",
+      "og:description": "Erfahre, wie EZ Video Compressor Videos in deinem Browser verkleinert, was jede Einstellung bewirkt und wie du die kleinste Datei bekommst.",
+      "og:url": "https://ezvideocompressor.com/de/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "So funktioniert’s | EZ Video Compressor",
+      "twitter:description": "Erfahre, wie EZ Video Compressor Videos in deinem Browser verkleinert, was jede Einstellung bewirkt und wie du die kleinste Datei bekommst.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 So funktioniert’s",
+      "H2 Auf deinem Gerät",
+      "H2 Was die Einstellungen bewirken",
+      "H2 So wird die Datei am kleinsten",
+      "H2 Grenzen, die du kennen solltest"
+    ],
+    "links": [
+      "#main",
+      "/de/",
+      "/de/about/",
+      "/de/contact/",
+      "/de/how-it-works/",
+      "/es/how-it-works/",
+      "/fr/how-it-works/",
+      "/how-it-works/",
+      "/it/how-it-works/",
+      "/ja/how-it-works/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/discord-video-compressor/": {
+    "status": 200,
+    "lang": "en",
+    "title": "discord video compressor",
+    "description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB, right in your browser. No upload, no sign-up, no watermark.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/discord-video-compressor/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "discord video compressor",
+      "og:description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB, right in your browser. No upload, no sign-up, no watermark.",
+      "og:url": "https://ezvideocompressor.com/discord-video-compressor/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "discord video compressor",
+      "twitter:description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB, right in your browser. No upload, no sign-up, no watermark.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Discord video compressor Make it fit on Discord.",
+      "H2 Three steps to a video Discord will take.",
+      "H3 Add your video",
+      "H3 Pick your Discord limit",
+      "H3 Download and send",
+      "H2 Discord’s upload limits.",
+      "H2 What to expect.",
+      "H3 Close to the size, usually a little under",
+      "H3 A smaller picture, made quickly",
+      "H3 Long videos need more room",
+      "H3 An MP4 that Discord plays",
+      "H2 Discord video compressor FAQ",
+      "H2 Not for Discord?"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/about",
+      "/contact",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/es/": {
+    "status": 200,
+    "lang": "es",
+    "title": "Compresor de video gratis online, sin subir archivos ni marca de agua",
+    "description": "Compresor de video online y gratis que funciona en tu navegador. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord. Sin subir nada, sin registro y sin marca de agua.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/es/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "es_ES",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Compresor de video gratis online, sin subir archivos ni marca de agua",
+      "og:description": "Compresor de video online y gratis que funciona en tu navegador. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord. Sin subir nada, sin registro y sin marca de agua.",
+      "og:url": "https://ezvideocompressor.com/es/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compresor de video gratis online, sin subir archivos ni marca de agua",
+      "twitter:description": "Compresor de video online y gratis que funciona en tu navegador. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord. Sin subir nada, sin registro y sin marca de agua.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Compresor de video online gratis Videos grandes, archivos pequeños.",
+      "H2 Tres pasos. Sin cuenta.",
+      "H3 Añade tu video",
+      "H3 Elige cuánto reducirlo",
+      "H3 Descárgalo",
+      "H2 Para quien solo quiere un archivo más pequeño.",
+      "H2 Un compresor de video gratis que funciona en tu navegador.",
+      "H3 Qué hace un compresor de video",
+      "H3 Un compresor de video online gratis y sin subidas",
+      "H3 Un compresor de video para Discord",
+      "H3 Cómo conseguir el mejor resultado",
+      "H3 Formatos y dispositivos",
+      "H3 Por qué usar EZ Video Compressor",
+      "H2 Preguntas frecuentes sobre el compresor de video"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/es/about/",
+      "/es/contact/",
+      "/es/how-it-works/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/es/",
+        "description": "Compresor de video online y gratis que funciona en tu navegador. Reduce videos al tamaño que quieras, como 8 MB para Discord. No se sube nada, sin registro ni marca de agua.",
+        "inLanguage": "es",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es un compresor de video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un compresor de video es una herramienta que reduce el tamaño de los archivos de video. Vuelve a codificar el video de forma más eficiente, así que el archivo ocupa menos espacio y se ve prácticamente igual. EZ Video Compressor es uno gratuito que funciona en tu navegador, sin instalar nada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué hace un compresor de video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reduce la cantidad de datos que se usan por cada segundo de video, y también puede bajar la resolución o los fotogramas por segundo. Así un archivo grande se convierte en uno más pequeño, más rápido de subir, de enviar por correo o chat y de guardar en tu teléfono o computadora."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es el mejor compresor de video gratis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El mejor es el que deja tu archivo lo bastante pequeño sin estropearlo y sin trampas. EZ Video Compressor es gratis, no añade marca de agua, no pide cuenta, no limita el tamaño y nunca sube tu video, porque comprime en tu propio dispositivo. Además puedes apuntar a un tamaño de archivo exacto, algo que la mayoría de las herramientas gratuitas no permite."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo uso este compresor de video, paso a paso?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. Suelta tu video en el recuadro de arriba, pégalo o haz clic en «elige un archivo». 2. Elige una calidad (Archivo mínimo, Equilibrado o Máxima calidad), o elige «Fijar un tamaño» y escribe el tamaño que necesitas. 3. Haz clic en «Comprimir video» y espera a que se llene la barra de progreso. 4. Revisa la vista previa y el nuevo tamaño, y descarga tu MP4 más ligero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo comprimo un video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Abre un compresor de video como este, añade tu video, elige cuánto quieres reducirlo y guarda el resultado. Aquí puedes elegir un nivel de calidad o escribir un tamaño objetivo en MB. Un clip corto tarda segundos y un video largo en 4K puede tardar unos minutos, según tu dispositivo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Este compresor de video es gratis de verdad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. EZ Video Compressor es totalmente gratis, sin plan de pago, sin periodo de prueba y sin límite de videos. Tu propio dispositivo hace el trabajo, así que no tenemos un coste de servidor por video que trasladarte."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hay algún compresor de video gratis sin marca de agua?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, este. EZ Video Compressor nunca añade una marca de agua ni un logo a tu video, y no necesitas registrarte. El archivo que descargas es tu video, solo que más pequeño."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo usar este compresor de video para Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Elige «Fijar un tamaño» y escribe un tamaño un poco por debajo de tu límite de subida de Discord, como 19 MB para el límite gratuito de 20 MB, u 8 MB para límites antiguos. El resultado queda en el tamaño que escribiste o un poco por debajo, así que Discord lo aceptará."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Comprimir un video reduce la calidad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un poco, aunque muchas veces no se nota. El ajuste Máxima calidad está pensado para que la mayoría de la gente lo vea igual mientras ahorra espacio. Equilibrado va bien para compartir, y Archivo mínimo es el que más ahorra, con una imagen más suave. Cuanto más reduces un video largo, más detalle pierde, así que bajar la resolución suele verse mejor que meter una imagen grande en un archivo diminuto."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/es/about/": {
+    "status": 200,
+    "lang": "es",
+    "title": "Quiénes somos | EZ Video Compressor",
+    "description": "Por qué existe EZ Video Compressor: un compresor de video gratis y privado que funciona en tu navegador, sin subidas, sin registro y sin marca de agua.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/es/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "es_ES",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Quiénes somos | EZ Video Compressor",
+      "og:description": "Por qué existe EZ Video Compressor: un compresor de video gratis y privado que funciona en tu navegador, sin subidas, sin registro y sin marca de agua.",
+      "og:url": "https://ezvideocompressor.com/es/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Quiénes somos | EZ Video Compressor",
+      "twitter:description": "Por qué existe EZ Video Compressor: un compresor de video gratis y privado que funciona en tu navegador, sin subidas, sin registro y sin marca de agua.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Quiénes somos",
+      "H2 Por qué lo creamos",
+      "H2 Qué lo hace diferente",
+      "H2 Cómo funciona",
+      "H2 Escríbenos"
+    ],
+    "links": [
+      "#main",
+      "/about/",
+      "/de/about/",
+      "/es/",
+      "/es/about/",
+      "/es/contact/",
+      "/es/how-it-works/",
+      "/fr/about/",
+      "/it/about/",
+      "/ja/about/",
+      "/ko/about/",
+      "/privacy",
+      "/pt/about/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/es/contact/": {
+    "status": 200,
+    "lang": "es",
+    "title": "Contacto | EZ Video Compressor",
+    "description": "Escribe a EZ Video Compressor por correo con tus preguntas, errores o ideas sobre el compresor de video online gratis.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/es/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "es_ES",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Contacto | EZ Video Compressor",
+      "og:description": "Escribe a EZ Video Compressor por correo con tus preguntas, errores o ideas sobre el compresor de video online gratis.",
+      "og:url": "https://ezvideocompressor.com/es/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Contacto | EZ Video Compressor",
+      "twitter:description": "Escribe a EZ Video Compressor por correo con tus preguntas, errores o ideas sobre el compresor de video online gratis.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Contacto",
+      "H2 Cómo informar de un problema",
+      "H2 Antes de escribir"
+    ],
+    "links": [
+      "#main",
+      "/contact/",
+      "/de/contact/",
+      "/es/",
+      "/es/about/",
+      "/es/contact/",
+      "/es/how-it-works/",
+      "/fr/contact/",
+      "/it/contact/",
+      "/ja/contact/",
+      "/ko/contact/",
+      "/privacy",
+      "/pt/contact/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/es/how-it-works/": {
+    "status": 200,
+    "lang": "es",
+    "title": "Cómo funciona | EZ Video Compressor",
+    "description": "Descubre cómo EZ Video Compressor reduce videos dentro de tu navegador, qué hace cada ajuste y cómo conseguir el archivo más pequeño.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/es/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "es_ES",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Cómo funciona | EZ Video Compressor",
+      "og:description": "Descubre cómo EZ Video Compressor reduce videos dentro de tu navegador, qué hace cada ajuste y cómo conseguir el archivo más pequeño.",
+      "og:url": "https://ezvideocompressor.com/es/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Cómo funciona | EZ Video Compressor",
+      "twitter:description": "Descubre cómo EZ Video Compressor reduce videos dentro de tu navegador, qué hace cada ajuste y cómo conseguir el archivo más pequeño.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Cómo funciona",
+      "H2 En tu dispositivo",
+      "H2 Qué hacen los ajustes",
+      "H2 Cómo conseguir el archivo más pequeño",
+      "H2 Límites que conviene conocer"
+    ],
+    "links": [
+      "#main",
+      "/de/how-it-works/",
+      "/es/",
+      "/es/about/",
+      "/es/contact/",
+      "/es/how-it-works/",
+      "/fr/how-it-works/",
+      "/how-it-works/",
+      "/it/how-it-works/",
+      "/ja/how-it-works/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/fr/": {
+    "status": 200,
+    "lang": "fr",
+    "title": "Compresseur vidéo gratuit en ligne, sans envoi ni filigrane",
+    "description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord. Sans envoi, sans inscription, sans filigrane.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/fr/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "fr_FR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Compresseur vidéo gratuit en ligne, sans envoi ni filigrane",
+      "og:description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord. Sans envoi, sans inscription, sans filigrane.",
+      "og:url": "https://ezvideocompressor.com/fr/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compresseur vidéo gratuit en ligne, sans envoi ni filigrane",
+      "twitter:description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord. Sans envoi, sans inscription, sans filigrane.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Compresseur vidéo gratuit en ligne Grosses vidéos, petits fichiers.",
+      "H2 Trois étapes. Sans compte.",
+      "H3 Ajoutez votre vidéo",
+      "H3 Choisissez la taille",
+      "H3 Téléchargez-la",
+      "H2 Pour ceux qui veulent juste un fichier plus léger.",
+      "H2 Un compresseur vidéo gratuit qui fonctionne dans votre navigateur.",
+      "H3 À quoi sert un compresseur vidéo",
+      "H3 Un compresseur vidéo gratuit en ligne, sans envoi",
+      "H3 Un compresseur vidéo pour Discord",
+      "H3 Comment obtenir le meilleur résultat",
+      "H3 Formats et appareils",
+      "H3 Pourquoi utiliser EZ Video Compressor",
+      "H2 Questions fréquentes sur le compresseur vidéo"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/fr/about/",
+      "/fr/contact/",
+      "/fr/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/fr/",
+        "description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos vidéos à la taille voulue, par exemple 8 Mo pour Discord. Rien n’est envoyé en ligne, sans inscription ni filigrane.",
+        "inLanguage": "fr",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Qu’est-ce qu’un compresseur vidéo ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un compresseur vidéo est un outil qui réduit la taille des fichiers vidéo. Il réencode la vidéo plus efficacement : le fichier prend moins de place tout en gardant à peu près le même rendu. EZ Video Compressor est un compresseur gratuit qui fonctionne dans votre navigateur, sans rien installer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que fait un compresseur vidéo ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Il réduit la quantité de données utilisée pour chaque seconde de vidéo, et peut aussi baisser la résolution ou le nombre d’images par seconde. Un gros fichier devient ainsi plus léger, plus rapide à mettre en ligne, à envoyer par e-mail ou par message, et à stocker sur votre téléphone ou votre ordinateur."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quel est le meilleur compresseur vidéo gratuit ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le meilleur est celui qui rend votre fichier assez léger sans l’abîmer, et sans piège. EZ Video Compressor est gratuit, n’ajoute pas de filigrane, ne demande pas de compte, ne limite pas la taille et n’envoie jamais votre vidéo, puisqu’il compresse sur votre propre appareil. Vous pouvez viser une taille de fichier précise, ce que la plupart des outils gratuits ne permettent pas."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment utiliser ce compresseur vidéo, étape par étape ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. Déposez votre vidéo dans le cadre en haut de cette page, collez-la ou cliquez sur « choisissez un fichier ». 2. Choisissez une qualité (Fichier le plus léger, Équilibré ou Meilleure qualité), ou choisissez « Viser une taille » et indiquez la taille voulue. 3. Cliquez sur « Compresser la vidéo » et attendez la fin de la barre de progression. 4. Vérifiez l’aperçu et la nouvelle taille, puis téléchargez votre MP4 allégé."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment compresser une vidéo ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ouvrez un compresseur vidéo comme celui-ci, ajoutez votre vidéo, choisissez jusqu’où la réduire et enregistrez le résultat. Ici, vous pouvez choisir un niveau de qualité ou indiquer une taille cible en Mo. Un court extrait prend quelques secondes, et une longue vidéo en 4K quelques minutes, selon votre appareil."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ce compresseur vidéo est-il vraiment gratuit ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. EZ Video Compressor est entièrement gratuit, sans offre payante, sans période d’essai et sans limite sur le nombre de vidéos. C’est votre appareil qui fait le travail, donc nous n’avons aucun coût de serveur par vidéo à vous répercuter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Existe-t-il un compresseur vidéo gratuit sans filigrane ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, celui-ci. EZ Video Compressor n’ajoute jamais de filigrane ni de logo à votre vidéo, et vous n’avez pas besoin de vous inscrire. Le fichier téléchargé, c’est simplement votre vidéo, en plus léger."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je utiliser ce compresseur vidéo pour Discord ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Choisissez « Viser une taille » et indiquez une taille juste sous votre limite d’envoi Discord, par exemple 19 Mo pour la limite gratuite de 20 Mo, ou 8 Mo pour les anciennes limites. Le résultat arrive à la taille indiquée ou un peu en dessous, donc Discord l’acceptera."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Compresser une vidéo réduit-il la qualité ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un peu, mais souvent sans que cela se voie. Le réglage Meilleure qualité est conçu pour paraître identique à la plupart des gens tout en gagnant de la place. Équilibré convient au partage, et Fichier le plus léger gagne le plus, avec une image plus douce. Plus vous réduisez une longue vidéo, plus elle perd de détails : baisser la résolution donne souvent un meilleur rendu que de faire entrer une grande image dans un tout petit fichier."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/fr/about/": {
+    "status": 200,
+    "lang": "fr",
+    "title": "À propos | EZ Video Compressor",
+    "description": "Pourquoi EZ Video Compressor existe : un compresseur vidéo gratuit et privé qui fonctionne dans votre navigateur, sans envoi, sans inscription et sans filigrane.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/fr/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "fr_FR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "À propos | EZ Video Compressor",
+      "og:description": "Pourquoi EZ Video Compressor existe : un compresseur vidéo gratuit et privé qui fonctionne dans votre navigateur, sans envoi, sans inscription et sans filigrane.",
+      "og:url": "https://ezvideocompressor.com/fr/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "À propos | EZ Video Compressor",
+      "twitter:description": "Pourquoi EZ Video Compressor existe : un compresseur vidéo gratuit et privé qui fonctionne dans votre navigateur, sans envoi, sans inscription et sans filigrane.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 À propos",
+      "H2 Pourquoi nous l’avons créé",
+      "H2 Ce qui le rend différent",
+      "H2 Comment ça marche",
+      "H2 Nous écrire"
+    ],
+    "links": [
+      "#main",
+      "/about/",
+      "/de/about/",
+      "/es/about/",
+      "/fr/",
+      "/fr/about/",
+      "/fr/contact/",
+      "/fr/how-it-works/",
+      "/it/about/",
+      "/ja/about/",
+      "/ko/about/",
+      "/privacy",
+      "/pt/about/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/fr/contact/": {
+    "status": 200,
+    "lang": "fr",
+    "title": "Contact | EZ Video Compressor",
+    "description": "Contactez EZ Video Compressor par e-mail pour vos questions, signalements de bugs ou idées sur le compresseur vidéo gratuit en ligne.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/fr/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "fr_FR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Contact | EZ Video Compressor",
+      "og:description": "Contactez EZ Video Compressor par e-mail pour vos questions, signalements de bugs ou idées sur le compresseur vidéo gratuit en ligne.",
+      "og:url": "https://ezvideocompressor.com/fr/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Contact | EZ Video Compressor",
+      "twitter:description": "Contactez EZ Video Compressor par e-mail pour vos questions, signalements de bugs ou idées sur le compresseur vidéo gratuit en ligne.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Contact",
+      "H2 Signaler un problème",
+      "H2 Avant d’écrire"
+    ],
+    "links": [
+      "#main",
+      "/contact/",
+      "/de/contact/",
+      "/es/contact/",
+      "/fr/",
+      "/fr/about/",
+      "/fr/contact/",
+      "/fr/how-it-works/",
+      "/it/contact/",
+      "/ja/contact/",
+      "/ko/contact/",
+      "/privacy",
+      "/pt/contact/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/fr/how-it-works/": {
+    "status": 200,
+    "lang": "fr",
+    "title": "Comment ça marche | EZ Video Compressor",
+    "description": "Découvrez comment EZ Video Compressor réduit vos vidéos dans le navigateur, à quoi sert chaque réglage et comment obtenir le fichier le plus léger.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/fr/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "fr_FR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Comment ça marche | EZ Video Compressor",
+      "og:description": "Découvrez comment EZ Video Compressor réduit vos vidéos dans le navigateur, à quoi sert chaque réglage et comment obtenir le fichier le plus léger.",
+      "og:url": "https://ezvideocompressor.com/fr/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Comment ça marche | EZ Video Compressor",
+      "twitter:description": "Découvrez comment EZ Video Compressor réduit vos vidéos dans le navigateur, à quoi sert chaque réglage et comment obtenir le fichier le plus léger.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Comment ça marche",
+      "H2 Sur votre appareil",
+      "H2 À quoi servent les réglages",
+      "H2 Obtenir le fichier le plus léger",
+      "H2 Limites à connaître"
+    ],
+    "links": [
+      "#main",
+      "/de/how-it-works/",
+      "/es/how-it-works/",
+      "/fr/",
+      "/fr/about/",
+      "/fr/contact/",
+      "/fr/how-it-works/",
+      "/how-it-works/",
+      "/it/how-it-works/",
+      "/ja/how-it-works/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/how-it-works/": {
+    "status": 200,
+    "lang": "en",
+    "title": "How It Works | EZ Video Compressor",
+    "description": "Learn how EZ Video Compressor shrinks videos inside your browser, what each setting does, and how to get the smallest file.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:locale:alternate": "it_IT",
+      "og:title": "How It Works | EZ Video Compressor",
+      "og:description": "Learn how EZ Video Compressor shrinks videos inside your browser, what each setting does, and how to get the smallest file.",
+      "og:url": "https://ezvideocompressor.com/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "How It Works | EZ Video Compressor",
+      "twitter:description": "Learn how EZ Video Compressor shrinks videos inside your browser, what each setting does, and how to get the smallest file.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 How it works",
+      "H2 On your device",
+      "H2 What the settings do",
+      "H2 Getting the smallest file",
+      "H2 Limits worth knowing"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about",
+      "/contact",
+      "/de/how-it-works/",
+      "/es/how-it-works/",
+      "/fr/how-it-works/",
+      "/how-it-works",
+      "/how-it-works/",
+      "/it/how-it-works/",
+      "/ja/how-it-works/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/it/": {
+    "status": 200,
+    "lang": "it",
+    "title": "Compressore video gratis online, senza upload né filigrana",
+    "description": "Compressore video online e gratuito che funziona nel tuo browser. Riduci MP4, MOV, MKV e WebM alla dimensione che vuoi, come 8 MB per Discord. Senza upload, senza registrazione, senza filigrana.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/it/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "it_IT",
+      "og:locale:alternate": "ko_KR",
+      "og:title": "Compressore video gratis online, senza upload né filigrana",
+      "og:description": "Compressore video online e gratuito che funziona nel tuo browser. Riduci MP4, MOV, MKV e WebM alla dimensione che vuoi, come 8 MB per Discord. Senza upload, senza registrazione, senza filigrana.",
+      "og:url": "https://ezvideocompressor.com/it/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compressore video gratis online, senza upload né filigrana",
+      "twitter:description": "Compressore video online e gratuito che funziona nel tuo browser. Riduci MP4, MOV, MKV e WebM alla dimensione che vuoi, come 8 MB per Discord. Senza upload, senza registrazione, senza filigrana.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR"
+    ],
+    "headings": [
+      "H1 Compressore video online gratis Video grandi, file piccoli.",
+      "H2 Tre passaggi. Nessun account.",
+      "H3 Aggiungi il video",
+      "H3 Scegli quanto ridurlo",
+      "H3 Scaricalo",
+      "H2 Per chi vuole solo un file più piccolo.",
+      "H2 Un compressore video gratuito che funziona nel browser.",
+      "H3 Cosa fa un compressore video",
+      "H3 Comprimere video online gratis, senza upload",
+      "H3 Un compressore video per Discord",
+      "H3 Come ottenere il risultato migliore",
+      "H3 Formati e dispositivi",
+      "H3 Perché usare EZ Video Compressor",
+      "H2 Domande frequenti sul compressore video"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/it/about/",
+      "/it/contact/",
+      "/it/how-it-works/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/it/",
+        "description": "Compressore video online e gratuito che funziona nel tuo browser. Riduci i video alla dimensione che vuoi, come 8 MB per Discord. Non si carica nulla, senza registrazione né filigrana.",
+        "inLanguage": "it",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Cos’è un compressore video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un compressore video è uno strumento che riduce le dimensioni dei file video. Ricodifica il video in modo più efficiente, così il file occupa meno spazio e appare quasi uguale. EZ Video Compressor è un compressore gratuito che funziona nel browser, senza installare nulla."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cosa fa un compressore video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Riduce la quantità di dati usata per ogni secondo di video, e può anche abbassare la risoluzione o i fotogrammi al secondo. Così un file grande diventa più piccolo, più veloce da caricare, inviare via email o chat e salvare sul telefono o sul computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual è il miglior compressore video gratuito?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Il migliore è quello che rende il tuo file abbastanza piccolo senza rovinarlo, e senza trucchi. EZ Video Compressor è gratuito, non aggiunge filigrane, non chiede un account, non limita la dimensione e non carica mai il tuo video, perché comprime sul tuo dispositivo. Puoi anche puntare a una dimensione esatta del file, cosa che la maggior parte degli strumenti gratuiti non permette."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Come si usa questo compressore video, passo per passo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. Trascina il video nel riquadro in cima a questa pagina, incollalo o fai clic su «scegli un file». 2. Scegli una qualità (File più piccolo, Bilanciato o Qualità migliore), oppure scegli «Imposta una dimensione» e scrivi quella che ti serve. 3. Fai clic su «Comprimi video» e aspetta che la barra di avanzamento finisca. 4. Controlla l’anteprima e la nuova dimensione, poi scarica il tuo MP4 più leggero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Come si comprime un video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apri un compressore video come questo, aggiungi il video, scegli quanto ridurlo e salva il risultato. Qui puoi scegliere un livello di qualità o scrivere una dimensione obiettivo in MB. Una clip breve richiede pochi secondi, un lungo video in 4K qualche minuto, a seconda del dispositivo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Questo compressore video è davvero gratis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sì. EZ Video Compressor è completamente gratuito, senza piani a pagamento, senza periodo di prova e senza limiti sul numero di video. Il lavoro lo fa il tuo dispositivo, quindi non abbiamo costi di server per ogni video da far ricadere su di te."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Esiste un compressore video gratis senza filigrana?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sì, questo. EZ Video Compressor non aggiunge mai filigrane o loghi al tuo video, e non devi registrarti. Il file che scarichi è semplicemente il tuo video, più piccolo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso usare questo compressore video per Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sì. Scegli «Imposta una dimensione» e scrivi una dimensione appena sotto il tuo limite di caricamento su Discord, come 19 MB per il limite gratuito di 20 MB, o 8 MB per i vecchi limiti. Il risultato arriva alla dimensione che hai scritto o poco sotto, quindi Discord lo accetterà."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comprimere un video ne riduce la qualità?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un po’, ma spesso non si nota. L’impostazione Qualità migliore è pensata per sembrare identica alla maggior parte delle persone, pur risparmiando spazio. Bilanciato va bene per condividere, e File più piccolo è quello che risparmia di più, con un’immagine più morbida. Più riduci un video lungo, più dettagli perde: abbassare la risoluzione spesso rende meglio che stipare un’immagine grande in un file minuscolo."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/it/about/": {
+    "status": 200,
+    "lang": "it",
+    "title": "Chi siamo | EZ Video Compressor",
+    "description": "Perché esiste EZ Video Compressor: un compressore video gratuito e privato che funziona nel tuo browser, senza upload, senza registrazione e senza filigrana.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/it/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "it_IT",
+      "og:locale:alternate": "ko_KR",
+      "og:title": "Chi siamo | EZ Video Compressor",
+      "og:description": "Perché esiste EZ Video Compressor: un compressore video gratuito e privato che funziona nel tuo browser, senza upload, senza registrazione e senza filigrana.",
+      "og:url": "https://ezvideocompressor.com/it/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Chi siamo | EZ Video Compressor",
+      "twitter:description": "Perché esiste EZ Video Compressor: un compressore video gratuito e privato che funziona nel tuo browser, senza upload, senza registrazione e senza filigrana.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR"
+    ],
+    "headings": [
+      "H1 Chi siamo",
+      "H2 Perché l’abbiamo creato",
+      "H2 Cosa lo rende diverso",
+      "H2 Come funziona",
+      "H2 Scrivici"
+    ],
+    "links": [
+      "#main",
+      "/about/",
+      "/de/about/",
+      "/es/about/",
+      "/fr/about/",
+      "/it/",
+      "/it/about/",
+      "/it/contact/",
+      "/it/how-it-works/",
+      "/ja/about/",
+      "/ko/about/",
+      "/privacy",
+      "/pt/about/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/it/contact/": {
+    "status": 200,
+    "lang": "it",
+    "title": "Contatti | EZ Video Compressor",
+    "description": "Contatta EZ Video Compressor via email per domande, segnalazioni di bug o idee sul compressore video online gratuito.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/it/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "it_IT",
+      "og:locale:alternate": "ko_KR",
+      "og:title": "Contatti | EZ Video Compressor",
+      "og:description": "Contatta EZ Video Compressor via email per domande, segnalazioni di bug o idee sul compressore video online gratuito.",
+      "og:url": "https://ezvideocompressor.com/it/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Contatti | EZ Video Compressor",
+      "twitter:description": "Contatta EZ Video Compressor via email per domande, segnalazioni di bug o idee sul compressore video online gratuito.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR"
+    ],
+    "headings": [
+      "H1 Contatti",
+      "H2 Segnalare un problema",
+      "H2 Prima di scrivere"
+    ],
+    "links": [
+      "#main",
+      "/contact/",
+      "/de/contact/",
+      "/es/contact/",
+      "/fr/contact/",
+      "/it/",
+      "/it/about/",
+      "/it/contact/",
+      "/it/how-it-works/",
+      "/ja/contact/",
+      "/ko/contact/",
+      "/privacy",
+      "/pt/contact/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/it/how-it-works/": {
+    "status": 200,
+    "lang": "it",
+    "title": "Come funziona | EZ Video Compressor",
+    "description": "Scopri come EZ Video Compressor riduce i video nel tuo browser, cosa fa ogni impostazione e come ottenere il file più piccolo.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/it/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "it_IT",
+      "og:locale:alternate": "ko_KR",
+      "og:title": "Come funziona | EZ Video Compressor",
+      "og:description": "Scopri come EZ Video Compressor riduce i video nel tuo browser, cosa fa ogni impostazione e come ottenere il file più piccolo.",
+      "og:url": "https://ezvideocompressor.com/it/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Come funziona | EZ Video Compressor",
+      "twitter:description": "Scopri come EZ Video Compressor riduce i video nel tuo browser, cosa fa ogni impostazione e come ottenere il file più piccolo.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR"
+    ],
+    "headings": [
+      "H1 Come funziona",
+      "H2 Sul tuo dispositivo",
+      "H2 Cosa fanno le impostazioni",
+      "H2 Come ottenere il file più piccolo",
+      "H2 Limiti da conoscere"
+    ],
+    "links": [
+      "#main",
+      "/de/how-it-works/",
+      "/es/how-it-works/",
+      "/fr/how-it-works/",
+      "/how-it-works/",
+      "/it/",
+      "/it/about/",
+      "/it/contact/",
+      "/it/how-it-works/",
+      "/ja/how-it-works/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/ja/": {
+    "status": 200,
+    "lang": "ja",
+    "title": "動画圧縮ツール｜無料・オンライン・アップロード不要・透かしなし",
+    "description": "ブラウザで使える無料のオンライン動画圧縮ツール。MP4、MOV、MKV、WebMを好きなサイズに。Discord向けの8MBにも。アップロード不要、登録不要、透かしなし。",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ja/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ja_JP",
+      "og:locale:alternate": "it_IT",
+      "og:title": "動画圧縮ツール｜無料・オンライン・アップロード不要・透かしなし",
+      "og:description": "ブラウザで使える無料のオンライン動画圧縮ツール。MP4、MOV、MKV、WebMを好きなサイズに。Discord向けの8MBにも。アップロード不要、登録不要、透かしなし。",
+      "og:url": "https://ezvideocompressor.com/ja/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "動画圧縮ツール｜無料・オンライン・アップロード不要・透かしなし",
+      "twitter:description": "ブラウザで使える無料のオンライン動画圧縮ツール。MP4、MOV、MKV、WebMを好きなサイズに。Discord向けの8MBにも。アップロード不要、登録不要、透かしなし。",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 無料のオンライン動画圧縮ツール 大きな動画を、小さく。",
+      "H2 3ステップ。アカウント不要。",
+      "H3 動画を追加",
+      "H3 小ささを選ぶ",
+      "H3 ダウンロード",
+      "H2 ファイルを小さくしたいだけの人のために。",
+      "H2 ブラウザで動く無料の動画圧縮ツール。",
+      "H3 動画圧縮ツールとは",
+      "H3 アップロード不要の無料オンライン動画圧縮",
+      "H3 Discord向けの動画圧縮",
+      "H3 きれいに仕上げるコツ",
+      "H3 対応形式と端末",
+      "H3 EZ Video Compressorを選ぶ理由",
+      "H2 動画圧縮のよくある質問"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ja/about/",
+      "/ja/contact/",
+      "/ja/how-it-works/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/ja/",
+        "description": "ブラウザで使える無料のオンライン動画圧縮ツール。Discord向けの8MBなど、動画を好きなサイズに圧縮できます。アップロードも登録も不要で、透かしも入りません。",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "動画圧縮ツールとは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "動画ファイルを小さくするツールです。動画をより効率よくエンコードし直すので、見た目はほとんど変わらずに容量が減ります。EZ Video Compressorはブラウザで動く無料のツールで、インストールは不要です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "動画圧縮ツールは何をするのですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "動画1秒あたりのデータ量を減らし、必要に応じて解像度やフレームレートも下げます。それによって大きなファイルが小さくなり、アップロードやメール・チャットでの送信、スマホやパソコンへの保存が速く楽になります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "おすすめの無料動画圧縮ツールは？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "画質を損なわずに十分小さくでき、落とし穴のないものが一番です。EZ Video Compressorは無料で、透かしなし、アカウント不要、サイズ上限なし。しかも端末上で圧縮するので、動画をアップロードすることもありません。多くの無料ツールにはない、正確なファイルサイズの指定もできます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "この動画圧縮ツールの使い方は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. ページ上部の枠に動画をドロップするか、貼り付けるか、「ファイルを選択」をクリックします。2. 画質（最小サイズ、バランス、高画質）を選ぶか、「ファイルサイズを指定」を選んで必要なサイズを入力します。3.「動画を圧縮」をクリックし、進行バーが終わるまで待ちます。4. プレビューと新しいサイズを確認して、小さくなったMP4をダウンロードします。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "動画を圧縮するにはどうすればいいですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "このような動画圧縮ツールを開き、動画を追加して、どこまで小さくするかを選び、結果を保存します。ここでは画質レベルを選ぶことも、MB単位で目標サイズを入力することもできます。短いクリップなら数秒、長い4K動画でも端末によっては数分で終わります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "本当に無料ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。EZ Video Compressorは完全無料で、有料プランも試用期間も、圧縮できる本数の制限もありません。処理するのはお使いの端末なので、動画ごとのサーバー費用がかからず、利用者に負担を求める必要がないのです。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "透かしが入らない無料の動画圧縮ツールはありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい、このツールです。EZ Video Compressorは動画に透かしやロゴを入れることはなく、登録も必要ありません。ダウンロードされるのは、小さくなったあなたの動画そのものです。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Discord用に使えますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。「ファイルサイズを指定」を選び、Discordのアップロード上限より少し小さいサイズを入力してください。無料の上限20MBなら19MB、古い上限に合わせるなら8MBが目安です。結果は入力したサイズちょうどか少し下になるので、Discordで受け付けられます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "動画を圧縮すると画質は落ちますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "少しは落ちますが、気づかないことも多いです。「高画質」はほとんどの人には同じに見えるように設計されていて、それでも容量は減ります。共有なら「バランス」、最も小さくしたいなら「最小サイズ」ですが、画質はやわらかくなります。長い動画を小さくするほど細部は失われるため、大きな映像を小さなファイルに詰め込むより、解像度を下げたほうがきれいに見えることがよくあります。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/ja/about/": {
+    "status": 200,
+    "lang": "ja",
+    "title": "私たちについて | EZ Video Compressor",
+    "description": "EZ Video Compressorについて：ブラウザで動く、無料でプライベートな動画圧縮ツール。アップロード不要、登録不要、透かしなし。",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ja/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ja_JP",
+      "og:locale:alternate": "it_IT",
+      "og:title": "私たちについて | EZ Video Compressor",
+      "og:description": "EZ Video Compressorについて：ブラウザで動く、無料でプライベートな動画圧縮ツール。アップロード不要、登録不要、透かしなし。",
+      "og:url": "https://ezvideocompressor.com/ja/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "私たちについて | EZ Video Compressor",
+      "twitter:description": "EZ Video Compressorについて：ブラウザで動く、無料でプライベートな動画圧縮ツール。アップロード不要、登録不要、透かしなし。",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 私たちについて",
+      "H2 作った理由",
+      "H2 ほかとの違い",
+      "H2 仕組み",
+      "H2 ご連絡はこちら"
+    ],
+    "links": [
+      "#main",
+      "/about/",
+      "/de/about/",
+      "/es/about/",
+      "/fr/about/",
+      "/it/about/",
+      "/ja/",
+      "/ja/about/",
+      "/ja/contact/",
+      "/ja/how-it-works/",
+      "/ko/about/",
+      "/privacy",
+      "/pt/about/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/ja/contact/": {
+    "status": 200,
+    "lang": "ja",
+    "title": "お問い合わせ | EZ Video Compressor",
+    "description": "無料のオンライン動画圧縮ツールEZ Video Compressorへのご質問、不具合の報告、アイデアはメールでお寄せください。",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ja/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ja_JP",
+      "og:locale:alternate": "it_IT",
+      "og:title": "お問い合わせ | EZ Video Compressor",
+      "og:description": "無料のオンライン動画圧縮ツールEZ Video Compressorへのご質問、不具合の報告、アイデアはメールでお寄せください。",
+      "og:url": "https://ezvideocompressor.com/ja/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "お問い合わせ | EZ Video Compressor",
+      "twitter:description": "無料のオンライン動画圧縮ツールEZ Video Compressorへのご質問、不具合の報告、アイデアはメールでお寄せください。",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 お問い合わせ",
+      "H2 不具合の報告",
+      "H2 お問い合わせの前に"
+    ],
+    "links": [
+      "#main",
+      "/contact/",
+      "/de/contact/",
+      "/es/contact/",
+      "/fr/contact/",
+      "/it/contact/",
+      "/ja/",
+      "/ja/about/",
+      "/ja/contact/",
+      "/ja/how-it-works/",
+      "/ko/contact/",
+      "/privacy",
+      "/pt/contact/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/ja/how-it-works/": {
+    "status": 200,
+    "lang": "ja",
+    "title": "仕組み | EZ Video Compressor",
+    "description": "EZ Video Compressorがブラウザの中で動画を小さくする仕組み、各設定の働き、最も小さいファイルにする方法を説明します。",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ja/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ja_JP",
+      "og:locale:alternate": "it_IT",
+      "og:title": "仕組み | EZ Video Compressor",
+      "og:description": "EZ Video Compressorがブラウザの中で動画を小さくする仕組み、各設定の働き、最も小さいファイルにする方法を説明します。",
+      "og:url": "https://ezvideocompressor.com/ja/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "仕組み | EZ Video Compressor",
+      "twitter:description": "EZ Video Compressorがブラウザの中で動画を小さくする仕組み、各設定の働き、最も小さいファイルにする方法を説明します。",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 仕組み",
+      "H2 端末の中で完結",
+      "H2 設定の働き",
+      "H2 最も小さいファイルにするには",
+      "H2 知っておきたい制限"
+    ],
+    "links": [
+      "#main",
+      "/de/how-it-works/",
+      "/es/how-it-works/",
+      "/fr/how-it-works/",
+      "/how-it-works/",
+      "/it/how-it-works/",
+      "/ja/",
+      "/ja/about/",
+      "/ja/contact/",
+      "/ja/how-it-works/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/ko/": {
+    "status": 200,
+    "lang": "ko",
+    "title": "동영상 압축: 무료 온라인, 업로드 없이, 워터마크 없이",
+    "description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. MP4, MOV, MKV, WebM 동영상 용량을 원하는 크기로 줄이세요. 디스코드용 8MB도 가능해요. 업로드, 가입, 워터마크 모두 없어요.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ko/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ko_KR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "동영상 압축: 무료 온라인, 업로드 없이, 워터마크 없이",
+      "og:description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. MP4, MOV, MKV, WebM 동영상 용량을 원하는 크기로 줄이세요. 디스코드용 8MB도 가능해요. 업로드, 가입, 워터마크 모두 없어요.",
+      "og:url": "https://ezvideocompressor.com/ko/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "동영상 압축: 무료 온라인, 업로드 없이, 워터마크 없이",
+      "twitter:description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. MP4, MOV, MKV, WebM 동영상 용량을 원하는 크기로 줄이세요. 디스코드용 8MB도 가능해요. 업로드, 가입, 워터마크 모두 없어요.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 무료 온라인 동영상 압축기 큰 동영상을 작게.",
+      "H2 세 단계면 끝. 계정은 필요 없어요.",
+      "H3 동영상 추가",
+      "H3 얼마나 줄일지 선택",
+      "H3 다운로드",
+      "H2 그저 파일을 작게 만들고 싶은 분들을 위해.",
+      "H2 브라우저에서 바로 쓰는 무료 동영상 압축기.",
+      "H3 동영상 압축기란",
+      "H3 업로드 없는 무료 온라인 동영상 압축",
+      "H3 디스코드용 동영상 압축",
+      "H3 가장 좋은 결과를 얻는 방법",
+      "H3 지원 형식과 기기",
+      "H3 EZ Video Compressor를 써야 하는 이유",
+      "H2 동영상 압축 자주 묻는 질문"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/ko/about/",
+      "/ko/contact/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/ko/",
+        "description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. 디스코드용 8MB처럼 원하는 크기로 동영상 용량을 줄여요. 아무것도 업로드되지 않고, 가입이나 워터마크도 없어요.",
+        "inLanguage": "ko",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "동영상 압축기란 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "동영상 파일의 용량을 줄여 주는 도구예요. 동영상을 더 효율적으로 다시 인코딩해서, 거의 같은 모습을 유지하면서 공간을 덜 차지하게 만들어요. EZ Video Compressor는 웹 브라우저에서 바로 쓰는 무료 압축기로, 설치할 필요가 없어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "동영상 압축기는 무엇을 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "동영상 1초에 쓰이는 데이터 양을 줄이고, 해상도나 프레임 레이트를 낮추기도 해요. 그러면 큰 파일이 작아져서 더 빠르게 업로드하고, 이메일이나 채팅으로 보내고, 휴대폰이나 컴퓨터에 저장할 수 있어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "가장 좋은 무료 동영상 압축기는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "화질을 망치지 않고, 함정 없이 파일을 충분히 작게 만들어 주는 것이 가장 좋아요. EZ Video Compressor는 무료이고, 워터마크를 넣지 않으며, 계정이 필요 없고, 용량 제한도 없어요. 내 기기에서 압축하기 때문에 동영상을 업로드하지도 않아요. 대부분의 무료 도구가 못 하는 정확한 파일 크기 지정도 할 수 있어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "이 동영상 압축기는 어떻게 쓰나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. 이 페이지 위쪽 상자에 동영상을 끌어다 놓거나, 붙여넣거나, \"파일 선택\"을 클릭하세요. 2. 화질(가장 작은 파일, 균형, 최고 화질)을 고르거나, \"파일 크기 지정\"을 고르고 필요한 크기를 입력하세요. 3. \"동영상 압축하기\"를 클릭하고 진행 표시줄이 끝날 때까지 기다리세요. 4. 미리보기와 새 크기를 확인한 뒤 작아진 MP4를 다운로드하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "동영상 용량은 어떻게 줄이나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "이런 동영상 압축기를 열고, 동영상을 추가하고, 얼마나 줄일지 고른 다음 결과를 저장하세요. 여기서는 화질 단계를 고르거나 목표 크기를 MB로 입력할 수 있어요. 짧은 클립은 몇 초, 긴 4K 동영상은 기기에 따라 몇 분 걸릴 수 있어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "정말 무료인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. EZ Video Compressor는 완전히 무료이고, 유료 요금제도 체험 기간도 압축할 수 있는 동영상 수 제한도 없어요. 작업은 내 기기가 하니까, 동영상마다 드는 서버 비용을 사용자에게 넘길 일이 없어요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "워터마크 없는 무료 동영상 압축기가 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네, 바로 이거예요. EZ Video Compressor는 동영상에 워터마크나 로고를 절대 넣지 않고, 가입도 필요 없어요. 다운로드한 파일은 그저 작아진 내 동영상이에요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "디스코드용으로 쓸 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. \"파일 크기 지정\"을 고르고 디스코드 업로드 제한보다 조금 작은 크기를 입력하세요. 무료 제한 20MB라면 19MB, 예전 제한에 맞추려면 8MB가 좋아요. 결과는 입력한 크기이거나 조금 더 작게 나오니 디스코드에서 받아 줄 거예요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "동영상을 압축하면 화질이 떨어지나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "조금 떨어지지만, 눈치채지 못하는 경우가 많아요. 최고 화질 설정은 대부분의 사람에게 똑같아 보이면서도 용량을 줄이도록 만들어졌어요. 공유용으로는 균형이 알맞고, 가장 작은 파일은 가장 많이 줄이지만 화질이 부드러워져요. 긴 동영상을 작게 만들수록 세부 묘사가 줄어들기 때문에, 큰 화면을 아주 작은 파일에 밀어 넣는 것보다 해상도를 낮추는 편이 더 보기 좋은 경우가 많아요."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/ko/about/": {
+    "status": 200,
+    "lang": "ko",
+    "title": "소개 | EZ Video Compressor",
+    "description": "EZ Video Compressor를 만든 이유: 업로드, 가입, 워터마크 없이 브라우저에서 바로 쓰는 무료 비공개 동영상 압축기.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ko/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ko_KR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "소개 | EZ Video Compressor",
+      "og:description": "EZ Video Compressor를 만든 이유: 업로드, 가입, 워터마크 없이 브라우저에서 바로 쓰는 무료 비공개 동영상 압축기.",
+      "og:url": "https://ezvideocompressor.com/ko/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "소개 | EZ Video Compressor",
+      "twitter:description": "EZ Video Compressor를 만든 이유: 업로드, 가입, 워터마크 없이 브라우저에서 바로 쓰는 무료 비공개 동영상 압축기.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 소개",
+      "H2 만든 이유",
+      "H2 무엇이 다른가요",
+      "H2 작동 방식",
+      "H2 연락하기"
+    ],
+    "links": [
+      "#main",
+      "/about/",
+      "/de/about/",
+      "/es/about/",
+      "/fr/about/",
+      "/it/about/",
+      "/ja/about/",
+      "/ko/",
+      "/ko/about/",
+      "/ko/contact/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/about/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/ko/contact/": {
+    "status": 200,
+    "lang": "ko",
+    "title": "문의하기 | EZ Video Compressor",
+    "description": "무료 온라인 동영상 압축기 EZ Video Compressor에 대한 질문, 버그 신고, 아이디어를 이메일로 보내 주세요.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ko/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ko_KR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "문의하기 | EZ Video Compressor",
+      "og:description": "무료 온라인 동영상 압축기 EZ Video Compressor에 대한 질문, 버그 신고, 아이디어를 이메일로 보내 주세요.",
+      "og:url": "https://ezvideocompressor.com/ko/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "문의하기 | EZ Video Compressor",
+      "twitter:description": "무료 온라인 동영상 압축기 EZ Video Compressor에 대한 질문, 버그 신고, 아이디어를 이메일로 보내 주세요.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 문의하기",
+      "H2 문제 신고하기",
+      "H2 문의하기 전에"
+    ],
+    "links": [
+      "#main",
+      "/contact/",
+      "/de/contact/",
+      "/es/contact/",
+      "/fr/contact/",
+      "/it/contact/",
+      "/ja/contact/",
+      "/ko/",
+      "/ko/about/",
+      "/ko/contact/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/contact/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/ko/how-it-works/": {
+    "status": 200,
+    "lang": "ko",
+    "title": "작동 방식 | EZ Video Compressor",
+    "description": "EZ Video Compressor가 브라우저 안에서 동영상을 줄이는 방법, 각 설정의 역할, 가장 작은 파일을 만드는 방법을 알아보세요.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/ko/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ko_KR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "작동 방식 | EZ Video Compressor",
+      "og:description": "EZ Video Compressor가 브라우저 안에서 동영상을 줄이는 방법, 각 설정의 역할, 가장 작은 파일을 만드는 방법을 알아보세요.",
+      "og:url": "https://ezvideocompressor.com/ko/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "작동 방식 | EZ Video Compressor",
+      "twitter:description": "EZ Video Compressor가 브라우저 안에서 동영상을 줄이는 방법, 각 설정의 역할, 가장 작은 파일을 만드는 방법을 알아보세요.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "pt_BR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 작동 방식",
+      "H2 내 기기에서",
+      "H2 설정의 역할",
+      "H2 가장 작은 파일을 만드는 방법",
+      "H2 알아 두면 좋은 한계"
+    ],
+    "links": [
+      "#main",
+      "/de/how-it-works/",
+      "/es/how-it-works/",
+      "/fr/how-it-works/",
+      "/how-it-works/",
+      "/it/how-it-works/",
+      "/ja/how-it-works/",
+      "/ko/",
+      "/ko/about/",
+      "/ko/contact/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/privacy/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Privacy Policy | EZ Video Compressor",
+    "description": "EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/privacy/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Privacy Policy | EZ Video Compressor",
+      "og:description": "EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking.",
+      "og:url": "https://ezvideocompressor.com/privacy/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Privacy Policy | EZ Video Compressor",
+      "twitter:description": "EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Privacy policy",
+      "H2 What happens to your video",
+      "H2 What we collect",
+      "H2 What's stored in your browser",
+      "H2 What our host can see",
+      "H2 If you email us",
+      "H2 Children",
+      "H2 How to check for yourself",
+      "H2 Changes to this policy",
+      "H2 Questions"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about",
+      "/contact",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/how-it-works",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/privacy/",
+      "/pt/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/pt/": {
+    "status": 200,
+    "lang": "pt-BR",
+    "title": "Compressor de vídeo grátis online, sem upload e sem marca d’água",
+    "description": "Compressor de vídeo online e grátis que funciona no seu navegador. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord. Sem upload, sem cadastro e sem marca d’água.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/pt/",
+    "alternates": [
+      "en https://ezvideocompressor.com/",
+      "es https://ezvideocompressor.com/es/",
+      "ja https://ezvideocompressor.com/ja/",
+      "fr https://ezvideocompressor.com/fr/",
+      "de https://ezvideocompressor.com/de/",
+      "pt https://ezvideocompressor.com/pt/",
+      "ko https://ezvideocompressor.com/ko/",
+      "it https://ezvideocompressor.com/it/",
+      "x-default https://ezvideocompressor.com/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "pt_BR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Compressor de vídeo grátis online, sem upload e sem marca d’água",
+      "og:description": "Compressor de vídeo online e grátis que funciona no seu navegador. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord. Sem upload, sem cadastro e sem marca d’água.",
+      "og:url": "https://ezvideocompressor.com/pt/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compressor de vídeo grátis online, sem upload e sem marca d’água",
+      "twitter:description": "Compressor de vídeo online e grátis que funciona no seu navegador. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord. Sem upload, sem cadastro e sem marca d’água.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Compressor de vídeo online grátis Vídeos grandes, arquivos pequenos.",
+      "H2 Três passos. Sem conta.",
+      "H3 Adicione seu vídeo",
+      "H3 Escolha o tamanho",
+      "H3 Baixe",
+      "H2 Feito para quem só quer um arquivo menor.",
+      "H2 Um compressor de vídeo grátis que funciona no navegador.",
+      "H3 O que um compressor de vídeo faz",
+      "H3 Compressor de vídeo online grátis e sem upload",
+      "H3 Compressor de vídeo para o Discord",
+      "H3 Como ter o melhor resultado",
+      "H3 Formatos e dispositivos",
+      "H3 Por que usar o EZ Video Compressor",
+      "H2 Perguntas frequentes sobre o compressor de vídeo"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/pt/about/",
+      "/pt/contact/",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/pt/",
+        "description": "Compressor de vídeo online e grátis que funciona no seu navegador. Reduza vídeos para qualquer tamanho, como 8 MB para o Discord. Nada é enviado, sem cadastro e sem marca d’água.",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O que é um compressor de vídeo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Um compressor de vídeo é uma ferramenta que deixa arquivos de vídeo menores. Ele recodifica o vídeo de forma mais eficiente, então o arquivo ocupa menos espaço e continua com quase a mesma aparência. O EZ Video Compressor é um compressor grátis que funciona no navegador, sem instalar nada."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O que um compressor de vídeo faz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ele reduz a quantidade de dados usada em cada segundo de vídeo e também pode diminuir a resolução ou a taxa de quadros. Assim, um arquivo grande vira um menor, mais rápido de subir, de mandar por e-mail ou mensagem e de guardar no celular ou no computador."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Qual é o melhor compressor de vídeo grátis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O melhor é o que deixa seu arquivo pequeno o bastante sem estragá-lo, e sem pegadinhas. O EZ Video Compressor é grátis, não coloca marca d’água, não pede conta, não limita o tamanho e nunca envia seu vídeo, porque comprime no seu próprio dispositivo. Você ainda pode mirar em um tamanho de arquivo exato, algo que a maioria das ferramentas grátis não faz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como usar este compressor de vídeo, passo a passo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1. Solte seu vídeo na caixa no topo desta página, cole ou clique em \"escolha um arquivo\". 2. Escolha uma qualidade (Menor arquivo, Equilibrado ou Melhor qualidade) ou escolha \"Definir um tamanho\" e digite o tamanho que você precisa. 3. Clique em \"Comprimir vídeo\" e espere a barra de progresso terminar. 4. Confira a prévia e o novo tamanho e baixe seu MP4 menor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como comprimir um vídeo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Abra um compressor de vídeo como este, adicione seu vídeo, escolha o quanto quer reduzir e salve o resultado. Aqui você pode escolher um nível de qualidade ou digitar um tamanho em MB. Um clipe curto leva segundos e um vídeo longo em 4K pode levar alguns minutos, dependendo do seu dispositivo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Este compressor de vídeo é grátis mesmo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. O EZ Video Compressor é totalmente grátis, sem plano pago, sem período de teste e sem limite de quantos vídeos você comprime. Seu próprio dispositivo faz o trabalho, então não temos custo de servidor por vídeo para repassar a você."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Existe compressor de vídeo grátis sem marca d’água?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim, este. O EZ Video Compressor nunca coloca marca d’água ou logo no seu vídeo, e você não precisa se cadastrar. O arquivo que você baixa é só o seu vídeo, menor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso usar este compressor de vídeo para o Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. Escolha \"Definir um tamanho\" e digite um tamanho um pouco abaixo do seu limite de upload do Discord, como 19 MB para o limite gratuito de 20 MB, ou 8 MB para limites antigos. O resultado fica no tamanho que você digitou ou um pouco abaixo, então o Discord vai aceitar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comprimir um vídeo reduz a qualidade?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Um pouco, mas muitas vezes nem dá para notar. A opção Melhor qualidade foi pensada para parecer igual para a maioria das pessoas, mesmo economizando espaço. Equilibrado serve bem para compartilhar, e Menor arquivo economiza mais, com uma imagem mais suave. Quanto mais você reduz um vídeo longo, mais detalhes ele perde, então diminuir a resolução costuma ficar melhor do que espremer uma imagem grande num arquivo minúsculo."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/pt/about/": {
+    "status": 200,
+    "lang": "pt-BR",
+    "title": "Sobre nós | EZ Video Compressor",
+    "description": "Por que o EZ Video Compressor existe: um compressor de vídeo grátis e privado que funciona no seu navegador, sem upload, sem cadastro e sem marca d’água.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/pt/about/",
+    "alternates": [
+      "en https://ezvideocompressor.com/about/",
+      "es https://ezvideocompressor.com/es/about/",
+      "ja https://ezvideocompressor.com/ja/about/",
+      "fr https://ezvideocompressor.com/fr/about/",
+      "de https://ezvideocompressor.com/de/about/",
+      "pt https://ezvideocompressor.com/pt/about/",
+      "ko https://ezvideocompressor.com/ko/about/",
+      "it https://ezvideocompressor.com/it/about/",
+      "x-default https://ezvideocompressor.com/about/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "pt_BR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Sobre nós | EZ Video Compressor",
+      "og:description": "Por que o EZ Video Compressor existe: um compressor de vídeo grátis e privado que funciona no seu navegador, sem upload, sem cadastro e sem marca d’água.",
+      "og:url": "https://ezvideocompressor.com/pt/about/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Sobre nós | EZ Video Compressor",
+      "twitter:description": "Por que o EZ Video Compressor existe: um compressor de vídeo grátis e privado que funciona no seu navegador, sem upload, sem cadastro e sem marca d’água.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Sobre nós",
+      "H2 Por que criamos",
+      "H2 O que ele tem de diferente",
+      "H2 Como funciona",
+      "H2 Fale com a gente"
+    ],
+    "links": [
+      "#main",
+      "/about/",
+      "/de/about/",
+      "/es/about/",
+      "/fr/about/",
+      "/it/about/",
+      "/ja/about/",
+      "/ko/about/",
+      "/privacy",
+      "/pt/",
+      "/pt/about/",
+      "/pt/contact/",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/pt/contact/": {
+    "status": 200,
+    "lang": "pt-BR",
+    "title": "Contato | EZ Video Compressor",
+    "description": "Fale com o EZ Video Compressor por e-mail com dúvidas, relatos de erros ou ideias para o compressor de vídeo online grátis.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/pt/contact/",
+    "alternates": [
+      "en https://ezvideocompressor.com/contact/",
+      "es https://ezvideocompressor.com/es/contact/",
+      "ja https://ezvideocompressor.com/ja/contact/",
+      "fr https://ezvideocompressor.com/fr/contact/",
+      "de https://ezvideocompressor.com/de/contact/",
+      "pt https://ezvideocompressor.com/pt/contact/",
+      "ko https://ezvideocompressor.com/ko/contact/",
+      "it https://ezvideocompressor.com/it/contact/",
+      "x-default https://ezvideocompressor.com/contact/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "pt_BR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Contato | EZ Video Compressor",
+      "og:description": "Fale com o EZ Video Compressor por e-mail com dúvidas, relatos de erros ou ideias para o compressor de vídeo online grátis.",
+      "og:url": "https://ezvideocompressor.com/pt/contact/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Contato | EZ Video Compressor",
+      "twitter:description": "Fale com o EZ Video Compressor por e-mail com dúvidas, relatos de erros ou ideias para o compressor de vídeo online grátis.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Contato",
+      "H2 Como relatar um problema",
+      "H2 Antes de escrever"
+    ],
+    "links": [
+      "#main",
+      "/contact/",
+      "/de/contact/",
+      "/es/contact/",
+      "/fr/contact/",
+      "/it/contact/",
+      "/ja/contact/",
+      "/ko/contact/",
+      "/privacy",
+      "/pt/",
+      "/pt/about/",
+      "/pt/contact/",
+      "/pt/how-it-works/",
+      "/terms",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/pt/how-it-works/": {
+    "status": 200,
+    "lang": "pt-BR",
+    "title": "Como funciona | EZ Video Compressor",
+    "description": "Saiba como o EZ Video Compressor reduz vídeos dentro do seu navegador, o que cada configuração faz e como conseguir o menor arquivo.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/pt/how-it-works/",
+    "alternates": [
+      "en https://ezvideocompressor.com/how-it-works/",
+      "es https://ezvideocompressor.com/es/how-it-works/",
+      "ja https://ezvideocompressor.com/ja/how-it-works/",
+      "fr https://ezvideocompressor.com/fr/how-it-works/",
+      "de https://ezvideocompressor.com/de/how-it-works/",
+      "pt https://ezvideocompressor.com/pt/how-it-works/",
+      "ko https://ezvideocompressor.com/ko/how-it-works/",
+      "it https://ezvideocompressor.com/it/how-it-works/",
+      "x-default https://ezvideocompressor.com/how-it-works/"
+    ],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "pt_BR",
+      "og:locale:alternate": "it_IT",
+      "og:title": "Como funciona | EZ Video Compressor",
+      "og:description": "Saiba como o EZ Video Compressor reduz vídeos dentro do seu navegador, o que cada configuração faz e como conseguir o menor arquivo.",
+      "og:url": "https://ezvideocompressor.com/pt/how-it-works/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Como funciona | EZ Video Compressor",
+      "twitter:description": "Saiba como o EZ Video Compressor reduz vídeos dentro do seu navegador, o que cada configuração faz e como conseguir o menor arquivo.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
+    },
+    "ogLocaleAlternates": [
+      "en_US",
+      "es_ES",
+      "ja_JP",
+      "fr_FR",
+      "de_DE",
+      "ko_KR",
+      "it_IT"
+    ],
+    "headings": [
+      "H1 Como funciona",
+      "H2 No seu dispositivo",
+      "H2 O que as configurações fazem",
+      "H2 Como conseguir o menor arquivo",
+      "H2 Limites que vale a pena conhecer"
+    ],
+    "links": [
+      "#main",
+      "/de/how-it-works/",
+      "/es/how-it-works/",
+      "/fr/how-it-works/",
+      "/how-it-works/",
+      "/it/how-it-works/",
+      "/ja/how-it-works/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/",
+      "/pt/about/",
+      "/pt/contact/",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/terms/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Terms and Conditions | EZ Video Compressor",
+    "description": "The terms for using EZ Video Compressor, the free online video compressor that works in your browser without uploading your videos.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/terms/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Terms and Conditions | EZ Video Compressor",
+      "og:description": "The terms for using EZ Video Compressor, the free online video compressor that works in your browser without uploading your videos.",
+      "og:url": "https://ezvideocompressor.com/terms/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Terms and Conditions | EZ Video Compressor",
+      "twitter:description": "The terms for using EZ Video Compressor, the free online video compressor that works in your browser without uploading your videos.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Terms and conditions",
+      "H2 Agreeing to these terms",
+      "H2 Your videos",
+      "H2 Using the site fairly",
+      "H2 Results and your originals",
+      "H2 No warranty",
+      "H2 Limitation of liability",
+      "H2 Changes to the site and these terms",
+      "H2 Privacy",
+      "H2 Contact"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about",
+      "/contact",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/how-it-works",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms",
+      "/terms/",
+      "mailto:contact@ezvideocompressor.com"
+    ],
+    "structuredData": []
+  },
+  "/no-such-page": {
+    "status": 404,
+    "lang": "en",
+    "title": "Page not found | EZ Video Compressor",
+    "description": "This page doesn't exist. Compress a video from the home page instead.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Page not found | EZ Video Compressor",
+      "og:description": "This page doesn't exist. Compress a video from the home page instead.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Page not found | EZ Video Compressor",
+      "twitter:description": "This page doesn't exist. Compress a video from the home page instead.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 This page doesn't exist."
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/about",
+      "/contact",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/how-it-works",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/500.html": {
+    "status": 200,
+    "lang": "en",
+    "title": "Something went wrong | EZ Video Compressor",
+    "description": "The site couldn't load this page just now. Try again in a moment.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Something went wrong | EZ Video Compressor",
+      "og:description": "The site couldn't load this page just now. Try again in a moment.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Something went wrong | EZ Video Compressor",
+      "twitter:description": "The site couldn't load this page just now. Try again in a moment.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Something went wrong."
+    ],
+    "links": [
+      "",
+      "#main",
+      "/",
+      "/500/",
+      "/about",
+      "/contact",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/how-it-works",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/es/404.html": {
+    "status": 200,
+    "lang": "es",
+    "title": "Página no encontrada | EZ Video Compressor",
+    "description": "Esta página no existe. Comprime un video desde la página de inicio.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "es_ES",
+      "og:title": "Página no encontrada | EZ Video Compressor",
+      "og:description": "Esta página no existe. Comprime un video desde la página de inicio.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Página no encontrada | EZ Video Compressor",
+      "twitter:description": "Esta página no existe. Comprime un video desde la página de inicio.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Esta página no existe."
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/de/",
+      "/es/",
+      "/es/about/",
+      "/es/contact/",
+      "/es/how-it-works/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/ja/404.html": {
+    "status": 200,
+    "lang": "ja",
+    "title": "ページが見つかりません | EZ Video Compressor",
+    "description": "このページは存在しません。トップページから動画を圧縮できます。",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ja_JP",
+      "og:title": "ページが見つかりません | EZ Video Compressor",
+      "og:description": "このページは存在しません。トップページから動画を圧縮できます。",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "ページが見つかりません | EZ Video Compressor",
+      "twitter:description": "このページは存在しません。トップページから動画を圧縮できます。",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 このページは存在しません。"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ja/about/",
+      "/ja/contact/",
+      "/ja/how-it-works/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/fr/404.html": {
+    "status": 200,
+    "lang": "fr",
+    "title": "Page introuvable | EZ Video Compressor",
+    "description": "Cette page n’existe pas. Compressez une vidéo depuis la page d’accueil.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "fr_FR",
+      "og:title": "Page introuvable | EZ Video Compressor",
+      "og:description": "Cette page n’existe pas. Compressez une vidéo depuis la page d’accueil.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Page introuvable | EZ Video Compressor",
+      "twitter:description": "Cette page n’existe pas. Compressez une vidéo depuis la page d’accueil.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Cette page n’existe pas."
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/fr/about/",
+      "/fr/contact/",
+      "/fr/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/de/404.html": {
+    "status": 200,
+    "lang": "de",
+    "title": "Seite nicht gefunden | EZ Video Compressor",
+    "description": "Diese Seite gibt es nicht. Komprimiere stattdessen ein Video auf der Startseite.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "de_DE",
+      "og:title": "Seite nicht gefunden | EZ Video Compressor",
+      "og:description": "Diese Seite gibt es nicht. Komprimiere stattdessen ein Video auf der Startseite.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Seite nicht gefunden | EZ Video Compressor",
+      "twitter:description": "Diese Seite gibt es nicht. Komprimiere stattdessen ein Video auf der Startseite.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Diese Seite gibt es nicht."
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/de/",
+      "/de/about/",
+      "/de/contact/",
+      "/de/how-it-works/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/pt/404.html": {
+    "status": 200,
+    "lang": "pt-BR",
+    "title": "Página não encontrada | EZ Video Compressor",
+    "description": "Esta página não existe. Comprima um vídeo na página inicial.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "pt_BR",
+      "og:title": "Página não encontrada | EZ Video Compressor",
+      "og:description": "Esta página não existe. Comprima um vídeo na página inicial.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Página não encontrada | EZ Video Compressor",
+      "twitter:description": "Esta página não existe. Comprima um vídeo na página inicial.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Esta página não existe."
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/pt/about/",
+      "/pt/contact/",
+      "/pt/how-it-works/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/ko/404.html": {
+    "status": 200,
+    "lang": "ko",
+    "title": "페이지를 찾을 수 없어요 | EZ Video Compressor",
+    "description": "없는 페이지예요. 홈페이지에서 동영상을 압축하세요.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "ko_KR",
+      "og:title": "페이지를 찾을 수 없어요 | EZ Video Compressor",
+      "og:description": "없는 페이지예요. 홈페이지에서 동영상을 압축하세요.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "페이지를 찾을 수 없어요 | EZ Video Compressor",
+      "twitter:description": "없는 페이지예요. 홈페이지에서 동영상을 압축하세요.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 없는 페이지예요."
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/ko/about/",
+      "/ko/contact/",
+      "/ko/how-it-works/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  },
+  "/it/404.html": {
+    "status": 200,
+    "lang": "it",
+    "title": "Pagina non trovata | EZ Video Compressor",
+    "description": "Questa pagina non esiste. Comprimi un video dalla home page.",
+    "robots": "noindex",
+    "canonical": null,
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "it_IT",
+      "og:title": "Pagina non trovata | EZ Video Compressor",
+      "og:description": "Questa pagina non esiste. Comprimi un video dalla home page.",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Pagina non trovata | EZ Video Compressor",
+      "twitter:description": "Questa pagina non esiste. Comprimi un video dalla home page.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Questa pagina non esiste."
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/404/",
+      "/de/",
+      "/es/",
+      "/fr/",
+      "/it/",
+      "/it/about/",
+      "/it/contact/",
+      "/it/how-it-works/",
+      "/ja/",
+      "/ko/",
+      "/privacy",
+      "/pt/",
+      "/terms"
+    ],
+    "structuredData": []
+  }
+}

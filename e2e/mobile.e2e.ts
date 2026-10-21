@@ -24,8 +24,12 @@ const SCREENS: Record<string, ReturnType<typeof screen> | null> = {
 /** Apple asks for 44 pt and Android for 48 dp; 44 CSS pixels is the smaller of the two. */
 const TAP = 44;
 
+/**
+ * A phone zooms out to fit a page that is too wide, which widens innerWidth along with it. The page's
+ * own width (clientWidth) stays at the screen's, so that is what the content must fit.
+ */
 async function expectNoSidewaysScroll(page: Page) {
-  const { scroll, viewport } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: innerWidth }));
+  const { scroll, viewport } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth }));
   expect(scroll).toBeLessThanOrEqual(viewport);
 }
 
@@ -50,7 +54,7 @@ async function compressOnThisScreen(page: Page, testInfo: TestInfo) {
   for (const control of await page.locator('header a:visible, header button, header summary, footer a').all()) {
     await expectTappable(control, `"${(await control.textContent())?.trim() || (await control.getAttribute('aria-label'))}"`);
   }
-  await expectTappable(page.locator('main summary').first(), 'the first question');
+  await expectTappable(page.locator('section[aria-labelledby="faq-title"] summary').first(), 'the first question');
 
   await pick(page, fixture('h264-aac-360p.mp4'));
   await waitReady(page);

@@ -115,6 +115,35 @@ export async function hookEncoder(page: Page) {
 export const encoder = (page: Page, settings: { fail?: boolean; slowMs?: number }) =>
   page.evaluate((s) => Object.assign((window as unknown as { __encoder: object }).__encoder, s), settings);
 
+export interface EncoderConfigs {
+  video: VideoEncoderConfig[];
+  audio: AudioEncoderConfig[];
+}
+
+/**
+ * Records every setup the page hands the browser's encoders: what the person's settings finally
+ * become, after the page and the video library have worked them out. Call before the page loads.
+ */
+export async function recordEncoders(page: Page) {
+  await page.addInitScript(() => {
+    const configs: EncoderConfigs = { video: [], audio: [] };
+    (window as unknown as { __configs: EncoderConfigs }).__configs = configs;
+    const video = VideoEncoder.prototype.configure;
+    VideoEncoder.prototype.configure = function (config) {
+      configs.video.push({ ...config });
+      return video.call(this, config);
+    };
+    const audio = AudioEncoder.prototype.configure;
+    AudioEncoder.prototype.configure = function (config) {
+      configs.audio.push({ ...config });
+      return audio.call(this, config);
+    };
+  });
+}
+
+export const encoderConfigs = (page: Page) =>
+  page.evaluate(() => (window as unknown as { __configs: EncoderConfigs }).__configs);
+
 export const tool = (page: Page) => page.locator('[data-tool]');
 export const el = (page: Page, name: string) => page.locator(`[data-el="${name}"]`);
 export const states = (page: Page) => page.evaluate(() => (window as unknown as { __states: string[] }).__states);

@@ -12,6 +12,8 @@ export default defineConfig({
   testMatch: '**/*.e2e.ts',
   timeout: 120_000,
   expect: { timeout: 15_000 },
+  // Recorded baselines (the SEO details) are the same on every computer, so no platform in the name.
+  snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}{ext}',
   // Compressions share the computer's video encoder, so two at a time keeps runs steady.
   workers: 2,
   reporter: [['list'], ['html', { open: 'never' }]],
@@ -24,7 +26,7 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop',
-      testIgnore: '**/mobile.e2e.ts',
+      testIgnore: ['**/mobile.e2e.ts', '**/cross-browser.e2e.ts'],
       // Playwright's own Chromium has no H.264, so tests run in the installed Chrome, like visitors do.
       use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
@@ -32,6 +34,19 @@ export default defineConfig({
       name: 'mobile',
       testMatch: '**/mobile.e2e.ts',
       use: { ...devices['Pixel 7'], channel: 'chrome' },
+    },
+    // Playwright's own builds of the other two engines (npx playwright install firefox webkit).
+    // `astro preview` listens on IPv6 only ([::1]), and Firefox sometimes tries "localhost" over IPv4
+    // and is refused, so these go to [::1] directly. It is still a secure context, which WebCodecs needs.
+    {
+      name: 'firefox',
+      testMatch: '**/cross-browser.e2e.ts',
+      use: { ...devices['Desktop Firefox'], baseURL: `http://[::1]:${PORT}` },
+    },
+    {
+      name: 'webkit',
+      testMatch: '**/cross-browser.e2e.ts',
+      use: { ...devices['Desktop Safari'], baseURL: `http://[::1]:${PORT}` },
     },
   ],
   webServer: {

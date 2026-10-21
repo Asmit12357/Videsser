@@ -21,7 +21,7 @@ interface Props {
   description: string;
   /** Extra JSON-LD objects for this page. */
   schema?: Record<string, unknown>[];
-  /** Puts the header on the cobalt band (navy in dark mode) and renders the "hero" slot inside it. */
+  /** Puts the header on the cobalt band (navy in dark mode) and continues the band under it with the "hero" slot. */
   hero?: boolean;
   /** For error pages: keeps them out of search results and gives them no address of their own. */
   noindex?: boolean;
@@ -161,9 +161,11 @@ const footerNav = [
           </button>
         </div>
       </header>
-      <slot name="hero" />
     </div>
     <main id="main">
+      <!-- The hero holds the page's headline and the tool, so it belongs to the main content: "Skip to content"
+           lands on it. It repeats the band's colors, so the band still looks like one piece. -->
+      {hero && <div class="bg-cobalt text-white dark:bg-ink"><slot name="hero" /></div>}
       <slot />
     </main>
     <footer class="border-t border-line">
