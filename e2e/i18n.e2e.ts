@@ -95,7 +95,7 @@ test('translated pages link to their own language, and to the English-only pages
   await expect(page.getByRole('navigation', { name: dict('it').layout.mainNav }).getByRole('link', { name: dict('it').layout.howItWorks })).toHaveAttribute('href', '/it/how-it-works/');
   const footer = page.getByRole('navigation', { name: dict('it').layout.footerNav });
   await expect(footer.getByRole('link', { name: dict('it').layout.footerContact })).toHaveAttribute('href', '/it/contact/');
-  await expect(footer.getByRole('link', { name: dict('it').layout.footerPrivacy })).toHaveAttribute('href', '/privacy');
+  await expect(footer.getByRole('link', { name: dict('it').layout.footerPrivacy })).toHaveAttribute('href', '/privacy/');
 });
 
 test('every language’s headline is squeezed on load, Japanese and Korean by pulling the letters together', async ({ page }) => {

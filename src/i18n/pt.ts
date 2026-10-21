@@ -321,12 +321,12 @@ export default {
       {
         title: 'Como funciona',
         blocks: [
-          'Os navegadores modernos conseguem ler e codificar vídeo sozinhos. O EZ Video Compressor coloca essa capacidade por trás de algumas escolhas simples. Leia [como funciona](/how-it-works) para ver os detalhes ou confira nossa [política de privacidade](/privacy) (em inglês).',
+          'Os navegadores modernos conseguem ler e codificar vídeo sozinhos. O EZ Video Compressor coloca essa capacidade por trás de algumas escolhas simples. Leia [como funciona](/how-it-works/) para ver os detalhes ou confira nossa [política de privacidade](/privacy/) (em inglês).',
         ],
       },
       {
         title: 'Fale com a gente',
-        blocks: ['Adoraríamos saber o que funciona e o que não funciona. [Entre em contato](/contact) com dúvidas, relatos de erros ou ideias.'],
+        blocks: ['Adoraríamos saber o que funciona e o que não funciona. [Entre em contato](/contact/) com dúvidas, relatos de erros ou ideias.'],
       },
     ],
     cta: 'Comprimir um vídeo',
@@ -355,7 +355,7 @@ export default {
       {
         title: 'Antes de escrever',
         blocks: [
-          '[Como funciona](/how-it-works) explica cada configuração e como conseguir o menor arquivo, e as perguntas no fim da [página inicial](/) respondem às mais comuns.',
+          '[Como funciona](/how-it-works/) explica cada configuração e como conseguir o menor arquivo, e as perguntas no fim da [página inicial](/) respondem às mais comuns.',
         ],
       },
     ],

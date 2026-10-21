@@ -41,16 +41,16 @@ const page = isTranslated(bare) && !bare.endsWith('/') ? `${bare}/` : bare;
 // Every language's copy of this page, for search engines. Error pages have no address of their own.
 const alternates = !noindex && isTranslated(page);
 const nav = [
-  { href: localePath(lang, '/how-it-works'), label: t.howItWorks },
-  { href: '/privacy', label: t.privacy },
+  { href: localePath(lang, '/how-it-works/'), label: t.howItWorks },
+  { href: '/privacy/', label: t.privacy },
 ];
 // The row pitch (gap-y-6 plus the 20 px line) keeps each link's 44 px tap area from overlapping the next row.
 const footerNav = [
-  { href: localePath(lang, '/how-it-works'), label: t.footerHowItWorks },
-  { href: localePath(lang, '/about'), label: t.footerAbout },
-  { href: localePath(lang, '/contact'), label: t.footerContact },
-  { href: '/privacy', label: t.footerPrivacy },
-  { href: '/terms', label: t.footerTerms },
+  { href: localePath(lang, '/how-it-works/'), label: t.footerHowItWorks },
+  { href: localePath(lang, '/about/'), label: t.footerAbout },
+  { href: localePath(lang, '/contact/'), label: t.footerContact },
+  { href: '/privacy/', label: t.footerPrivacy },
+  { href: '/terms/', label: t.footerTerms },
 ];
 ---
 

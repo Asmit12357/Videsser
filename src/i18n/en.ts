@@ -273,12 +273,12 @@ const en = {
       {
         title: 'How it works',
         blocks: [
-          'Modern browsers can read and encode video on their own. EZ Video Compressor puts that ability behind a few simple choices. Read [how it works](/how-it-works) for the details, or see our [privacy policy](/privacy).',
+          'Modern browsers can read and encode video on their own. EZ Video Compressor puts that ability behind a few simple choices. Read [how it works](/how-it-works/) for the details, or see our [privacy policy](/privacy/).',
         ],
       },
       {
         title: 'Get in touch',
-        blocks: ["We'd love to hear what works and what doesn't. [Contact us](/contact) with questions, bug reports or ideas."],
+        blocks: ["We'd love to hear what works and what doesn't. [Contact us](/contact/) with questions, bug reports or ideas."],
       },
     ],
     cta: 'Compress a video',
@@ -307,7 +307,7 @@ const en = {
       {
         title: 'Before you write',
         blocks: [
-          '[How it works](/how-it-works) explains each setting and how to get the smallest file, and the questions at the bottom of the [home page](/) cover the common ones.',
+          '[How it works](/how-it-works/) explains each setting and how to get the smallest file, and the questions at the bottom of the [home page](/) cover the common ones.',
         ],
       },
     ],

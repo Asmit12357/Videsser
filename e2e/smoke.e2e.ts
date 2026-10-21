@@ -31,10 +31,12 @@ for (const path of PAGES) {
     expect(levels.filter((l) => l === 1)).toHaveLength(1);
     levels.forEach((level, i) => i > 0 && expect(level).toBeLessThanOrEqual(levels[i - 1] + 1));
 
-    // Every internal link leads to a real page.
+    // Every internal link leads to a real page, at its own address: Cloudflare Pages answers "/about"
+    // with a redirect to "/about/", which costs every click and every crawl an extra trip.
     const links = await page.locator('a[href^="/"]').evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute('href')!))]);
     for (const href of links.filter((h) => !h.startsWith('/#'))) {
       expect((await request.get(href)).status(), href).toBe(200);
+      expect(href.split('#')[0], 'a page address ends in a slash, a file in its extension').toMatch(/(\/|\.\w+)$/);
     }
 
     // Words next to a link keep their space: Astro drops a line break between a word and a tag, so
@@ -92,7 +94,7 @@ test('the error page for Cloudflare offers a retry and a way home', async ({ pag
   await page.goto('/500.html');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Something went wrong.');
   await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
-  await expect(page.locator('main').getByRole('link', { name: 'contact us' })).toHaveAttribute('href', '/contact');
+  await expect(page.locator('main').getByRole('link', { name: 'contact us' })).toHaveAttribute('href', '/contact/');
   await expectErrorPage(page);
 
   // "Try again" reloads the address that failed, wherever the page is shown.

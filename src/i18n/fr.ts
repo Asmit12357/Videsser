@@ -321,12 +321,12 @@ export default {
       {
         title: 'Comment ça marche',
         blocks: [
-          'Les navigateurs récents savent lire et encoder de la vidéo par eux-mêmes. EZ Video Compressor met cette capacité derrière quelques choix simples. Lisez [comment ça marche](/how-it-works) pour les détails, ou consultez notre [politique de confidentialité](/privacy) (en anglais).',
+          'Les navigateurs récents savent lire et encoder de la vidéo par eux-mêmes. EZ Video Compressor met cette capacité derrière quelques choix simples. Lisez [comment ça marche](/how-it-works/) pour les détails, ou consultez notre [politique de confidentialité](/privacy/) (en anglais).',
         ],
       },
       {
         title: 'Nous écrire',
-        blocks: ['Nous aimerions savoir ce qui marche et ce qui ne marche pas. [Contactez-nous](/contact) pour vos questions, vos signalements de bugs ou vos idées.'],
+        blocks: ['Nous aimerions savoir ce qui marche et ce qui ne marche pas. [Contactez-nous](/contact/) pour vos questions, vos signalements de bugs ou vos idées.'],
       },
     ],
     cta: 'Compresser une vidéo',
@@ -355,7 +355,7 @@ export default {
       {
         title: 'Avant d’écrire',
         blocks: [
-          '[Comment ça marche](/how-it-works) explique chaque réglage et comment obtenir le fichier le plus léger, et les questions en bas de la [page d’accueil](/) répondent aux plus courantes.',
+          '[Comment ça marche](/how-it-works/) explique chaque réglage et comment obtenir le fichier le plus léger, et les questions en bas de la [page d’accueil](/) répondent aux plus courantes.',
         ],
       },
     ],
