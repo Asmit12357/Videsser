@@ -97,10 +97,13 @@ test('the error page for Cloudflare offers a retry and a way home', async ({ pag
   await expect(page.locator('main').getByRole('link', { name: 'contact us' })).toHaveAttribute('href', '/contact/');
   await expectErrorPage(page);
 
-  // "Try again" reloads the address that failed, wherever the page is shown.
+  // "Try again" reloads the address that failed, wherever the page is shown. Cloudflare Pages
+  // serves this page at "/500", without ".html", so compare with the address it really has.
   await page.goto('/500.html?from=test');
+  const failed = page.url();
+  expect(failed).toMatch(/\?from=test$/);
   await page.getByRole('link', { name: 'Try again' }).click();
-  await expect(page).toHaveURL(/\/500\.html\?from=test$/);
+  await expect(page).toHaveURL(failed);
   expect(log.pageErrors).toEqual([]);
   expect(log.external).toEqual([]);
 });

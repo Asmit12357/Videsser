@@ -58,19 +58,19 @@ The translations were written for this site, not by a professional translator. A
 
 ## Deploying to Cloudflare Pages
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build:pages` |
-| Build output directory | `dist` |
-| Environment variable | `NODE_VERSION` = `22` |
-
-Every push to `master` deploys straight to production. The build command runs the type check and unit tests first, so a push that breaks them fails the build, and the last good version stays live. The browser tests don't run there, because they need a real Chrome that can encode video. Run `npm run test:e2e` before pushing, and `npm run test:live` after a deploy:
+The site is the Pages project `ezvideocompressor` (https://ezvideocompressor.pages.dev), uploaded from this computer rather than built from GitHub, so a push does not deploy. Log in once with `npx wrangler login`, then:
 
 ```bash
-LIVE_URL=https://<project>.pages.dev npm run test:live
+npm run deploy
 ```
 
-In PowerShell, set the address first: `$env:LIVE_URL = 'https://<project>.pages.dev'; npm run test:live`. Without `LIVE_URL` it checks ezvideocompressor.com.
+It runs the type check and unit tests, builds, and uploads `dist` to production. If the check or the tests fail, nothing is uploaded and the last good version stays live. The browser tests don't run there, because they need a real Chrome that can encode video. Run `npm run test:e2e` before deploying, and `npm run test:live` after:
+
+```bash
+LIVE_URL=https://ezvideocompressor.pages.dev npm run test:live
+```
+
+In PowerShell, set the address first: `$env:LIVE_URL = 'https://ezvideocompressor.pages.dev'; npm run test:live`. Without `LIVE_URL` it checks ezvideocompressor.com.
 
 Security and cache headers live in `public/_headers`. No special isolation headers are needed.
 

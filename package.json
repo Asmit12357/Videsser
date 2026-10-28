@@ -18,7 +18,8 @@
     "test:all": "astro check && vitest run && playwright test",
     "test:seo:update": "playwright test e2e/seo.e2e.ts --project=desktop --update-snapshots",
     "test:live": "playwright test --config playwright.live.config.ts",
-    "bench": "node bench/run.ts"
+    "bench": "node bench/run.ts",
+    "deploy": "npm run build:pages && wrangler pages deploy dist --project-name ezvideocompressor --branch master"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
@@ -38,6 +39,7 @@
     "@types/node": "^24.19.2",
     "@vitest/coverage-v8": "^5.0.3",
     "typescript": "^6.0.3",
-    "vitest": "^5.0.3"
+    "vitest": "^5.0.3",
+    "wrangler": "^4.154.0"
   }
 }

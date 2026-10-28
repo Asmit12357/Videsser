@@ -34,3 +34,6 @@ bench/last.json
 # Playwright results and reports
 test-results/
 playwright-report/
+
+# Wrangler's local state
+.wrangler/
