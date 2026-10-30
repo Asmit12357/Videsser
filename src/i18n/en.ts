@@ -83,7 +83,7 @@ const en = {
     heroLabel: 'Free online video compressor',
     heroTitle: 'Make big videos small.',
     heroIntro:
-      'Compress video right in your browser, for Discord, email or anywhere with a size limit. Nothing is uploaded, and there is no sign-up or watermark.',
+      'Compress video right in your browser, for Discord, email or anywhere with a size limit. Nothing you upload is stored, and there is no sign-up or watermark.',
     stepsTitle: 'Three steps. No account.',
     steps: [
       { title: 'Add your video', body: 'Drop it in, paste it, or choose a file. It opens right here in your browser.' },
