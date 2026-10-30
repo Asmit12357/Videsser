@@ -65,12 +65,17 @@ const COPY_AUDIO_SLACK = 1.05;
  * the planned bitrate is copied as it is, which skips decoding and re-encoding it. When the browser
  * can't make AAC at the planned bitrate or sample rate, the nearest workable one is used instead,
  * rather than letting the library quietly switch to a format many players can't open.
+ *
+ * A browser with no AAC encoder (Firefox) would make Opus, which iPhones and QuickTime don't play.
+ * There, AAC sound is copied even when it is bigger than planned, as long as it takes no more than
+ * `spareBps` extra. `extraBps` says how much more than planned the copied sound takes.
  */
-async function audioOptions(input: Input, plannedBps: number, source: SourceInfo) {
+async function audioOptions(input: Input, plannedBps: number, source: SourceInfo, spareBps: number) {
   const track = await input.getPrimaryAudioTrack();
   if (track) {
-    if ((await track.getCodec()) === 'aac' && source.audioBps && source.audioBps <= plannedBps * COPY_AUDIO_SLACK) {
-      return { codec: 'aac' as const };
+    const aac = (await track.getCodec()) === 'aac';
+    if (aac && source.audioBps && source.audioBps <= plannedBps * COPY_AUDIO_SLACK) {
+      return { options: { codec: 'aac' as const }, extraBps: 0 };
     }
     const numberOfChannels = await track.getNumberOfChannels();
     const original = await track.getSampleRate();
@@ -79,16 +84,21 @@ async function audioOptions(input: Input, plannedBps: number, source: SourceInfo
       for (const bitrate of bitrates) {
         if (await canEncodeAudio('aac', { numberOfChannels, sampleRate, bitrate })) {
           return {
-            codec: 'aac' as const,
-            quality: new Quality({ bitrate }),
-            ...(sampleRate === original ? {} : { sampleRate }),
-            forceTranscode: true,
+            options: {
+              codec: 'aac' as const,
+              quality: new Quality({ bitrate }),
+              ...(sampleRate === original ? {} : { sampleRate }),
+              forceTranscode: true,
+            },
+            extraBps: 0,
           };
         }
       }
     }
+    const extraBps = (source.audioBps ?? Infinity) - plannedBps;
+    if (aac && extraBps <= spareBps) return { options: { codec: 'aac' as const }, extraBps };
   }
-  return { quality: new Quality({ bitrate: plannedBps }), forceTranscode: true };
+  return { options: { quality: new Quality({ bitrate: plannedBps }), forceTranscode: true }, extraBps: 0 };
 }
 
 /** Reads length, size, frame rate and bitrates without decoding the whole video. */
@@ -200,6 +210,10 @@ export class Engine {
     let finished = false;
 
     try {
+      // A size target pays for sound kept bigger than planned with picture bits, up to half of them.
+      const target = settings.mode === 'target';
+      const audio = plan.audioBps ? await audioOptions(input, plan.audioBps, source, target ? plan.videoBps / 2 : Infinity) : null;
+      const videoBps = target ? plan.videoBps - (audio?.extraBps ?? 0) : plan.videoBps;
       const conversion = await Conversion.init({
         input,
         output,
@@ -210,11 +224,11 @@ export class Engine {
           fit: 'fill',
           ...(plan.frameRate ? { frameRate: plan.frameRate } : {}),
           codec: settings.codec === 'h265' ? 'hevc' : 'avc',
-          quality: new Quality({ bitrate: plan.videoBps }),
+          quality: new Quality({ bitrate: Math.round(videoBps) }),
           hardwareAcceleration: 'no-preference',
           forceTranscode: true,
         },
-        audio: plan.audioBps ? await audioOptions(input, plan.audioBps, source) : { discard: true },
+        audio: audio?.options ?? { discard: true },
       });
       this.conversion = conversion;
       if (this.cancelled) throw new ConversionCanceledError();

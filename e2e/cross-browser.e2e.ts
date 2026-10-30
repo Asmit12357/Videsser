@@ -97,7 +97,8 @@ test('the tool compresses, or says plainly that this browser cannot', async ({ p
   const info = await probe(out.path);
   expect(info.container).toBe('MP4');
   expect(info.video).toMatchObject({ codec: 'avc', displayWidth: 640, displayHeight: 360 });
-  expect(info.audio).not.toBeNull();
+  // Firefox can't make AAC, so the clip's own AAC sound is copied: Opus wouldn't play on an iPhone.
+  expect(info.audio?.codec).toBe('aac');
   testInfo.annotations.push({ type: 'output', description: `video ${info.video!.codec}, sound ${info.audio!.codec}, ${out.bytes} bytes; note: "${await el(page, 'doneNote').textContent()}"` });
   expect(log.pageErrors).toEqual([]);
   expect(log.sent).toEqual([]);

@@ -65,7 +65,7 @@ Tests that need something to go wrong do it through the real page, not a mocked 
 
 ## What the automated tests can't tell you
 
-- Real phones, real Safari and real Firefox installs: see [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Playwright's WebKit for Windows has no WebCodecs, so it only checks the pages and the "can't compress" message. Playwright's Firefox compresses, but can't make AAC sound, so its results have Opus sound instead.
+- Real phones, real Safari and real Firefox installs: see [BROWSER-CHECKLIST.md](BROWSER-CHECKLIST.md). Playwright's WebKit for Windows has no WebCodecs, so it only checks the pages and the "can't compress" message. Playwright's Firefox compresses, but can't make AAC sound, so the test checks that the clip's own AAC sound is copied instead of becoming Opus.
 - Picture quality. The tests check that outputs are valid, the right size and shape, and play from start to end, not how they look.
 - Files of several GB. Memory limits and saving straight to disk are tested with stand-ins and small files.
 - Cloudflare's own behaviour (headers, redirects, the 404 page in each folder): `npm run test:live` after a deploy.

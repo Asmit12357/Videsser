@@ -226,6 +226,35 @@ describe('keeping the sound as AAC, which plays everywhere', () => {
     expect(audioOf().quality.options.bitrate).toBe(96_000);
   });
 
+  describe('in a browser that cannot make AAC (Firefox)', () => {
+    const videoOf = () => fake.inits[0].video.quality.options.bitrate;
+    const aacSource = { ...hd, audioBps: 192_000 };
+    beforeEach(() => {
+      fake.canMakeAac = () => false;
+      fake.audioTrack = { codec: 'aac', channels: 2, sampleRate: 48000 };
+    });
+
+    it('copies AAC sound as it is rather than turning it into Opus', async () => {
+      await run(s(), aacSource).result;
+      expect(audioOf()).toEqual({ codec: 'aac' });
+      expect(videoOf()).toBe(planOutput(s(), aacSource).videoBps);
+    });
+
+    it('pays for the bigger sound with picture bits when aiming for a size', async () => {
+      const settings = s({ mode: 'target', targetBytes: 5 * MB });
+      await run(settings, aacSource).result;
+      expect(audioOf()).toEqual({ codec: 'aac' });
+      expect(videoOf()).toBe(planOutput(settings, aacSource).videoBps - (192_000 - 96_000));
+    });
+
+    it('lets the library choose another format when the sound would eat most of a small size target', async () => {
+      const settings = s({ mode: 'target', targetBytes: 1 * MB });
+      await run(settings, { ...aacSource, audioBps: 320_000 }).result;
+      expect(audioOf()).not.toHaveProperty('codec');
+      expect(videoOf()).toBe(planOutput(settings, { ...aacSource, audioBps: 320_000 }).videoBps);
+    });
+  });
+
   it('does not look for sound when it is being removed', async () => {
     fake.canMakeAac = () => {
       throw new Error('should not be asked');
