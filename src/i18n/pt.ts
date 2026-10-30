@@ -124,7 +124,7 @@ export default {
   home: {
     title: 'Compressor de vídeo grátis online, sem cadastro e sem marca d’água',
     description:
-      'Compressor de vídeo online e grátis que funciona no seu navegador. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord. Sem upload, sem cadastro e sem marca d’água.',
+      'Compressor de vídeo online e grátis que funciona no seu navegador: seu vídeo nunca sai do seu dispositivo. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord.',
     schemaDescription:
       'Compressor de vídeo online e grátis que funciona no seu navegador. Reduza vídeos para qualquer tamanho, como 8 MB para o Discord. Nada é enviado, sem cadastro e sem marca d’água.',
     heroAria: 'Comprimir um vídeo',

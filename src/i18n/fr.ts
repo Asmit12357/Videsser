@@ -124,7 +124,7 @@ export default {
   home: {
     title: 'Compresseur vidéo gratuit en ligne, sans inscription ni filigrane',
     description:
-      'Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord. Sans envoi, sans inscription, sans filigrane.',
+      'Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Votre vidéo ne quitte jamais votre appareil. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord.',
     schemaDescription:
       'Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos vidéos à la taille voulue, par exemple 8 Mo pour Discord. Rien n’est envoyé en ligne, sans inscription ni filigrane.',
     heroAria: 'Compresser une vidéo',
