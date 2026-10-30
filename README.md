@@ -11,7 +11,7 @@ Built with [Astro](https://astro.build), [Tailwind CSS v4](https://tailwindcss.c
 | `npm install` | Install dependencies |
 | `npm run dev` | Dev server at `localhost:4321` |
 | `npm run build` | Static build into `dist/` |
-| `npm run build:pages` | Type-check, unit tests, then build. Cloudflare Pages runs this, so a failing check stops the deploy |
+| `npm run build:pages` | Type-check, unit tests, then build. `npm run deploy` runs this first, so a failing check stops the upload |
 | `npm run preview` | Serve the production build |
 | `npm test` | Unit tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright): builds the site, serves it on port 4391, compresses real clips in your installed Chrome and checks the downloaded files. Also checks accessibility, layout, the SEO baseline, and Playwright's Firefox and WebKit |
@@ -64,7 +64,7 @@ The site is the Pages project `ezvideocompressor` (https://ezvideocompressor.pag
 npm run deploy
 ```
 
-It runs the type check and unit tests, builds, and uploads `dist` to production. If the check or the tests fail, nothing is uploaded and the last good version stays live. The browser tests don't run there, because they need a real Chrome that can encode video. Run `npm run test:e2e` before deploying, and `npm run test:live` after:
+It stops if any tracked file has uncommitted changes (and lists them), so the live site is always a commit in Git. Then it runs the type check and unit tests, builds, and uploads `dist` to production. If the check or the tests fail, nothing is uploaded and the last good version stays live. The browser tests don't run there, because they need a real Chrome that can encode video. Run `npm run test:e2e` before deploying, and `npm run test:live` after:
 
 ```bash
 LIVE_URL=https://ezvideocompressor.pages.dev npm run test:live
@@ -74,7 +74,7 @@ In PowerShell, set the address first: `$env:LIVE_URL = 'https://ezvideocompresso
 
 Security and cache headers live in `public/_headers`. No special isolation headers are needed.
 
-Pages shows `404.html` for any address that doesn't exist, with a real 404 status. The site has no server code, so Pages never needs `500.html` itself. It's there for Cloudflare's custom error pages: once the domain is on Cloudflare, point the 5xx error page at `https://ezvideocompressor.com/500.html`. Both error pages are marked `noindex` and left out of the sitemap.
+Pages shows `404.html` for any address that doesn't exist, with a real 404 status. The site has no server code, so Pages never needs `500.html` itself. It's there for Cloudflare's custom error pages: once the domain is on Cloudflare, point the 5xx error page at `https://ezvideocompressor.com/500` (Pages answers `/500.html` with a redirect to `/500`). Both error pages are marked `noindex` and left out of the sitemap.
 
 `robots.txt` is in `public/`. The sitemap is built at `/sitemap.xml` from `src/pages/sitemap.xml.ts`, which lists every page in `src/pages` except the error pages, plus every language's copy of the translated pages, so a new page is added to it automatically.
 
