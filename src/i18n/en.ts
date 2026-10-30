@@ -74,9 +74,9 @@ const en = {
   messages: MESSAGES_EN,
 
   home: {
-    title: 'Video Compressor: Free Online, No Upload, No Watermark',
+    title: 'Video Compressor: Free Online, No Sign-up, No Watermark',
     description:
-      'Free online video compressor that runs in your browser. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord. No upload, no sign-up, no watermark.',
+      'Free online video compressor that runs in your browser: your video never leaves your device. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord.',
     schemaDescription:
       'Free online video compressor that runs in your browser. Shrink videos to any size, such as 8 MB for Discord. Nothing is uploaded, and there is no sign-up or watermark.',
     heroAria: 'Compress a video',
