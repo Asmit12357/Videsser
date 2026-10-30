@@ -131,7 +131,7 @@ export default {
     heroLabel: 'Compressor de vídeo online grátis',
     heroTitle: 'Vídeos grandes, arquivos pequenos.',
     heroIntro:
-      'Comprima vídeos direto no navegador, para o Discord, o e-mail ou qualquer lugar com limite de tamanho. Nada é enviado, sem cadastro e sem marca d’água.',
+      'Comprima vídeos direto no navegador, para o Discord, o e-mail ou qualquer lugar com limite de tamanho. Nada do que você envia fica salvo, sem cadastro e sem marca d’água.',
     stepsTitle: 'Três passos. Sem conta.',
     steps: [
       { title: 'Adicione seu vídeo', body: 'Solte, cole ou escolha um arquivo. Ele abre aqui mesmo, no seu navegador.' },
