@@ -82,6 +82,13 @@
     "structuredData": [
       {
         "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "EZ Video Compressor - No Watermark or Sign-up",
+        "alternateName": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/"
+      },
+      {
+        "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/",

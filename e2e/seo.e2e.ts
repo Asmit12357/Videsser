@@ -71,6 +71,9 @@ test('the FAQ markup matches questions people can see on the page', async ({ pag
     const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((text) => JSON.parse(text));
     const app = blocks.find((b) => b['@type'] === 'WebApplication');
     expect(app, path).toMatchObject({ '@context': 'https://schema.org', name: 'EZ Video Compressor', url: SITE + path, offers: { '@type': 'Offer', price: '0' } });
+    // The site name for search results, on the root home page only.
+    const site = blocks.filter((b) => b['@type'] === 'WebSite');
+    expect(site, path).toEqual(path === '/' ? [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'EZ Video Compressor - No Watermark or Sign-up', alternateName: 'EZ Video Compressor', url: SITE + '/' }] : []);
     const faq = blocks.find((b) => b['@type'] === 'FAQPage');
     expect(faq?.mainEntity.length, path).toBeGreaterThan(2);
     const shown = (await page.locator('main').innerText()).replace(/\s+/g, ' ');

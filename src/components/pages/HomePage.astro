@@ -14,6 +14,19 @@ const { home: t } = dict(lang);
 const url = new URL(localePath(lang, '/'), Astro.site).href;
 
 const schema = [
+  // The site name Google shows above results. It reads this from the home page at the domain's root only.
+  // alternateName is the plain name, which Google can use if it won't show the longer one.
+  ...(lang === 'en'
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'EZ Video Compressor - No Watermark or Sign-up',
+          alternateName: 'EZ Video Compressor',
+          url,
+        },
+      ]
+    : []),
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
