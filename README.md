@@ -64,7 +64,7 @@ The site is the Pages project `ezvideocompressor` (https://ezvideocompressor.pag
 npm run deploy
 ```
 
-It stops if any tracked file has uncommitted changes (and lists them), so the live site is always a commit in Git. Then it runs the type check and unit tests, builds, and uploads `dist` to production. If the check or the tests fail, nothing is uploaded and the last good version stays live. The browser tests don't run there, because they need a real Chrome that can encode video. Run `npm run test:e2e` before deploying, and `npm run test:live` after:
+It stops if any tracked file has uncommitted changes (and lists them), so you don't ship edits by accident. Then it runs the type check and unit tests, builds, and uploads `dist` to production. If the check or the tests fail, nothing is uploaded and the last good version stays live. The browser tests don't run there, because they need a real Chrome that can encode video. Run `npm run test:e2e` before deploying, and `npm run test:live` after:
 
 ```bash
 LIVE_URL=https://ezvideocompressor.pages.dev npm run test:live
