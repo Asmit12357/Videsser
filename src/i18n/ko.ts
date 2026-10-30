@@ -122,7 +122,7 @@ export default {
   },
 
   home: {
-    title: '동영상 압축: 무료 온라인, 업로드 없이, 워터마크 없이',
+    title: '동영상 압축: 무료 온라인, 가입 없이, 워터마크 없이',
     description:
       '브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. MP4, MOV, MKV, WebM 동영상 용량을 원하는 크기로 줄이세요. 디스코드용 8MB도 가능해요. 업로드, 가입, 워터마크 모두 없어요.',
     schemaDescription:

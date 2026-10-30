@@ -122,7 +122,7 @@ export default {
   },
 
   home: {
-    title: 'Compressore video gratis online, senza upload né filigrana',
+    title: 'Compressore video gratis online, senza registrazione né filigrana',
     description:
       'Compressore video online e gratuito che funziona nel tuo browser. Riduci MP4, MOV, MKV e WebM alla dimensione che vuoi, come 8 MB per Discord. Senza upload, senza registrazione, senza filigrana.',
     schemaDescription:

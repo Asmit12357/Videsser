@@ -122,7 +122,7 @@ export default {
   },
 
   home: {
-    title: '動画圧縮ツール｜無料・オンライン・アップロード不要・透かしなし',
+    title: '動画圧縮ツール｜無料・オンライン・登録不要・透かしなし',
     description:
       'ブラウザで使える無料のオンライン動画圧縮ツール。MP4、MOV、MKV、WebMを好きなサイズに。Discord向けの8MBにも。アップロード不要、登録不要、透かしなし。',
     schemaDescription:

@@ -122,7 +122,7 @@ export default {
   },
 
   home: {
-    title: 'Video komprimieren: kostenlos online, ohne Upload und Wasserzeichen',
+    title: 'Video komprimieren: kostenlos online, ohne Anmeldung und Wasserzeichen',
     description:
       'Kostenloser Online-Videokompressor, der in deinem Browser läuft. Verkleinere MP4, MOV, MKV und WebM auf jede Größe, etwa 8 MB für Discord. Kein Upload, keine Anmeldung, kein Wasserzeichen.',
     schemaDescription:

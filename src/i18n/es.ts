@@ -122,7 +122,7 @@ export default {
   },
 
   home: {
-    title: 'Compresor de video gratis online, sin subir archivos ni marca de agua',
+    title: 'Compresor de video gratis online, sin registro ni marca de agua',
     description:
       'Compresor de video online y gratis que funciona en tu navegador. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord. Sin subir nada, sin registro y sin marca de agua.',
     schemaDescription:
