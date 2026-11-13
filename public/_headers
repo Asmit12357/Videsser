@@ -7,3 +7,9 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+https://ezvideocompressor.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.ezvideocompressor.pages.dev/*
+  X-Robots-Tag: noindex

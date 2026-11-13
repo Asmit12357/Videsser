@@ -55,3 +55,10 @@ describe('caching', () => {
     }
   });
 });
+
+describe('search engine indexing', () => {
+  it('prevents search engines from indexing pages.dev domains', () => {
+    expect(rules['https://ezvideocompressor.pages.dev/*']['x-robots-tag']).toBe('noindex');
+    expect(rules['https://:version.ezvideocompressor.pages.dev/*']['x-robots-tag']).toBe('noindex');
+  });
+});
