@@ -1,18 +1,20 @@
+import { localePath, type Lang, type ToolSlug } from '../i18n/languages';
+
 export const tools = [
   { slug: 'discord-video-compressor', title: 'Discord video compressor', label: 'Discord' },
   { slug: 'email-video-compressor', title: 'Email video compressor', label: 'Email' },
   { slug: 'whatsapp-video-compressor', title: 'WhatsApp video compressor', label: 'WhatsApp' },
   { slug: 'compress-mov-to-mp4', title: 'Compress MOV to MP4', label: 'MOV to MP4' },
   { slug: 'private-video-compressor', title: 'Private video compressor', label: 'Private compression' },
-];
+] satisfies { slug: ToolSlug; title: string; label: string }[];
 
 type FAQ = { q: string; a: string };
-export function useCaseSchema(site: URL, path: string, title: string, faqs: FAQ[]) {
+export function useCaseSchema(site: URL, path: string, title: string, faqs: FAQ[], lang: Lang = 'en', home = 'Home') {
   return [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) =>
       ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement:
-      [['Home', '/'], [title, path]].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href, site).href })) },
+      [[home, localePath(lang, '/')], [title, path]].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(href, site).href })) },
   ];
 }
 

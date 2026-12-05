@@ -1,0 +1,199 @@
+{
+  "home": "Accueil",
+  "more": "Autres outils vidéo",
+  "guide": "À savoir",
+  "faq": "Questions fréquentes",
+  "stepTitles": [
+    "Ouvrez la vidéo",
+    "Choisissez un réglage",
+    "Enregistrez le MP4"
+  ],
+  "steps": [
+    "Sélectionnez le fichier d’origine sur votre appareil.",
+    "Vérifiez la taille visée ou le niveau de qualité avant de lancer la compression.",
+    "Téléchargez la copie et vérifiez le résultat à la lecture."
+  ],
+  "cases": {
+    "discord-video-compressor": {
+      "title": "Compresseur vidéo pour Discord",
+      "headline": "Faites tenir votre vidéo dans un message Discord.",
+      "intro": "Choisissez la limite de votre compte et récupérez un MP4 prêt à envoyer.",
+      "labels": [
+        "Compte gratuit",
+        "Nitro Basic"
+      ],
+      "guidance": [
+        [
+          "Gardez une marge",
+          "Le réglage gratuit vise 18 Mo pour une limite de 20 Mo. Avec Nitro Basic, il vise 45 Mo sur les 50 Mo autorisés."
+        ],
+        [
+          "Pour les séquences longues",
+          "À taille égale, chaque seconde dispose de moins de données. Coupez un passage si la taille minimale dépasse votre limite."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Quelle limite s’applique ?",
+          "a": "Celle de la personne qui envoie le fichier. Si Discord affiche une autre valeur, choisissez une cible inférieure."
+        },
+        {
+          "q": "Et si le fichier passe déjà ?",
+          "a": "Envoyez l’original pour éviter une perte de qualité supplémentaire."
+        },
+        {
+          "q": "Quel codec choisir ?",
+          "a": "Gardez H.264 pour faciliter la lecture du MP4 dans la discussion."
+        },
+        {
+          "q": "La vidéo quitte-t-elle mon appareil ?",
+          "a": "La compression est locale. Vous l’envoyez ensuite vous-même sur Discord."
+        }
+      ]
+    },
+    "email-video-compressor": {
+      "title": "Compresseur vidéo pour e-mail",
+      "headline": "Envoyez votre vidéo en pièce jointe.",
+      "intro": "Réglez la taille pour Gmail, Yahoo, Proton ou Outlook, puis joignez le MP4 à votre message.",
+      "labels": [
+        "Gmail / Yahoo / Proton",
+        "Outlook"
+      ],
+      "guidance": [
+        [
+          "Pourquoi 24 Mo peuvent dépasser la limite",
+          "L’encodage Base64 ajoute environ un tiers au poids du fichier. Une vidéo de 24 Mo occupe déjà environ 32 Mo avant les en-têtes MIME."
+        ],
+        [
+          "Si la limite porte sur le message entier",
+          "Essayez 18 Mo pour un plafond de 25 Mo ou 14 Mo pour un plafond de 20 Mo. Prévoyez aussi la place des autres pièces jointes."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Pourquoi Gmail propose-t-il un lien Drive ?",
+          "a": "Quand le total des pièces jointes dépasse la limite, Gmail passe par Drive."
+        },
+        {
+          "q": "Pourquoi Outlook refuse-t-il mon fichier ?",
+          "a": "Le compte ou le serveur du destinataire peut limiter la taille du message après encodage."
+        },
+        {
+          "q": "Une cible de 20 Mo garantit-elle la livraison ?",
+          "a": "Non. Vérifiez la taille obtenue et réduisez-la si le message est refusé."
+        },
+        {
+          "q": "Qui peut voir ma vidéo ?",
+          "a": "Elle est traitée sur votre appareil. Vous joignez vous-même le résultat. Gardez H.264 pour faciliter la lecture chez le destinataire."
+        }
+      ]
+    },
+    "whatsapp-video-compressor": {
+      "title": "Compresseur vidéo pour WhatsApp",
+      "headline": "Allégez votre vidéo pour WhatsApp.",
+      "intro": "Visez 60 Mo pour une discussion ou 15 Mo pour économiser des données mobiles.",
+      "labels": [
+        "Vidéo pour la discussion",
+        "Envoi rapide sur réseau lent"
+      ],
+      "guidance": [
+        [
+          "Média ou document ?",
+          "WhatsApp indique une limite vidéo de 64 à 100 Mo selon la connexion et peut recompresser les médias. En document, vous pouvez envoyer jusqu’à 2 Go en conservant le fichier choisi."
+        ],
+        [
+          "Réduisez le temps d’envoi",
+          "Partez de l’original. Vérifiez les passages en mouvement avant d’envoyer une version beaucoup plus légère."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Quelle taille choisir pour une discussion ?",
+          "a": "Commencez par 60 Mo. Sur un réseau lent, essayez 15 Mo."
+        },
+        {
+          "q": "Et pour un statut ?",
+          "a": "La compression ne change pas la durée. Découpez la vidéo si votre statut est trop long."
+        },
+        {
+          "q": "Comment éviter une nouvelle compression ?",
+          "a": "Joignez le MP4 comme document plutôt que depuis le sélecteur de photos et vidéos."
+        },
+        {
+          "q": "Puis-je utiliser mon téléphone ?",
+          "a": "Oui, si le navigateur sait lire la source et l’encoder avec WebCodecs. Gardez l’onglet ouvert."
+        }
+      ]
+    },
+    "compress-mov-to-mp4": {
+      "title": "Convertir un MOV en MP4",
+      "headline": "Transformez votre MOV en MP4 plus léger.",
+      "intro": "Ouvrez une vidéo d’iPhone ou de Mac et exportez une copie H.264 sans transférer l’original.",
+      "labels": [
+        "Moins de 20 Mo"
+      ],
+      "guidance": [
+        [
+          "Le format MOV ne dit pas tout",
+          "MOV est un conteneur. Une vidéo HEVC ou ProRes peut nécessiter un autre décodeur sous Windows ou Android. Une haute résolution augmente souvent la taille."
+        ],
+        [
+          "Qualité ou poids précis",
+          "Commencez par la qualité équilibrée. Le réglage pour rester sous 20 Mo vise 18 Mo."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Tous les MOV sont-ils acceptés ?",
+          "a": "Le navigateur doit pouvoir décoder les pistes du fichier."
+        },
+        {
+          "q": "Puis-je simplement changer l’extension ?",
+          "a": "Non. Renommer le fichier ne convertit pas la vidéo en H.264."
+        },
+        {
+          "q": "La conversion conserve-t-elle les détails ?",
+          "a": "Un nouvel encodage peut en perdre. Gardez l’original et comparez les deux versions."
+        },
+        {
+          "q": "Faut-il transférer mon MOV ?",
+          "a": "Non. Le navigateur le lit localement. La mémoire disponible peut limiter les longues séquences."
+        }
+      ]
+    },
+    "private-video-compressor": {
+      "title": "Compresseur vidéo privé",
+      "headline": "Compressez sans envoyer votre vidéo.",
+      "intro": "Réduisez des vidéos de famille ou des séquences confidentielles directement sur votre appareil.",
+      "labels": [],
+      "guidance": [
+        [
+          "Traitement local",
+          "WebCodecs encode la vidéo dans le navigateur. Aucun serveur de compression n’en conserve de copie."
+        ],
+        [
+          "Vérifiez le trafic réseau",
+          "Ouvrez l’onglet Réseau des outils de développement avant de choisir le fichier. Des ressources et des requêtes de mesure d’audience peuvent apparaître, mais aucune ne doit contenir votre vidéo."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Puis-je travailler hors connexion ?",
+          "a": "Utilisez d’abord l’outil pour charger l’encodeur. Coupez ensuite la connexion sans fermer l’onglet."
+        },
+        {
+          "q": "La copie est-elle stockée en ligne ?",
+          "a": "L’outil ne la transfère pas. Enregistrez-la dans un dossier local si vos téléchargements sont synchronisés."
+        },
+        {
+          "q": "Quels navigateurs conviennent ?",
+          "a": "Essayez Chrome ou Edge. Dans Safari, la prise en charge dépend de la version, de l’appareil et des codecs."
+        },
+        {
+          "q": "Quelle est la taille maximale ?",
+          "a": "Il n’y a pas de quota de transfert. La mémoire, le stockage et la durée déterminent ce que votre appareil peut traiter."
+        }
+      ]
+    }
+  }
+}

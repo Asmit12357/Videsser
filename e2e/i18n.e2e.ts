@@ -24,7 +24,9 @@ for (const lang of LANGS) {
       expect(response.status()).toBe(200);
       const html = await response.text();
       expect(html).toContain(`<html lang="${HTML_LANG[lang]}">`);
-      expect(html).toContain(`<title>${dict(lang)[TITLE_KEY[page as keyof typeof TITLE_KEY]].title}</title>`);
+      const key = TITLE_KEY[page as keyof typeof TITLE_KEY];
+      if (key) expect(html).toContain(`<title>${dict(lang)[key].title}</title>`);
+      else expect(html).toMatch(/<title>[^<]+<\/title>/);
       expect(html).toContain(`<link rel="canonical" href="${SITE + path}">`);
       expect(html).toContain(`<meta property="og:locale" content="${OG_LOCALE[lang]}">`);
       // The same set on every copy, so each language points back at the others.
@@ -34,7 +36,7 @@ for (const lang of LANGS) {
 }
 
 test('English-only pages and error pages have no language copies', async ({ request }) => {
-  for (const path of ['/privacy/', '/terms/', '/discord-video-compressor/', '/404.html', '/es/404.html']) {
+  for (const path of ['/privacy/', '/terms/', '/404.html', '/es/404.html']) {
     expect(alternatesIn(await (await request.get(path)).text()), path).toEqual([]);
   }
 });

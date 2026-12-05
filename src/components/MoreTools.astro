@@ -1,9 +1,14 @@
 ---
+import { toolCopy } from '../i18n/useCases';
+import { localePath, type Lang } from '../i18n/languages';
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const copy = toolCopy(lang);
 import { tools } from '../lib/useCases';
 ---
-<nav aria-label="More video tools" class="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
-  <h2 class="font-display text-2xl font-semibold">Compress video for…</h2>
+<nav aria-label={copy?.more ?? 'More video tools'} class="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8">
+  <h2 class="font-display text-2xl font-semibold">{copy?.more ?? 'Compress video for…'}</h2>
   <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-3">
-    {tools.map(tool => <li><a class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter" aria-current={Astro.url.pathname === '/' + tool.slug + '/' ? 'page' : undefined} href={'/' + tool.slug + '/'}>{tool.label}</a></li>)}
+    {tools.map(tool => <li><a class="font-semibold text-cobalt underline underline-offset-4 dark:text-butter" aria-current={Astro.url.pathname === localePath(lang, '/' + tool.slug + '/') ? 'page' : undefined} href={localePath(lang, '/' + tool.slug + '/')}>{copy?.cases[tool.slug].title ?? tool.label}</a></li>)}
   </ul>
 </nav>

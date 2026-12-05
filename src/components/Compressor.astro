@@ -116,7 +116,7 @@ const units = messages.units.split(' ');
           presets.map(([id, preset]) => (
             <label class="tile">
               <input type="radio" name="preset" value={id} class="sr-only" checked={id === 'balanced'} />
-              <span class="font-display text-lg font-semibold">{balancedMP4 && id === 'balanced' ? 'Balanced MP4' : preset.label}</span>
+              <span class="font-display text-lg font-semibold">{balancedMP4 && id === 'balanced' ? (lang === 'en' ? 'Balanced MP4' : `${preset.label} · MP4`) : preset.label}</span>
               <span class="text-sm opacity-80">{preset.blurb}</span>
             </label>
           ))
@@ -133,7 +133,7 @@ const units = messages.units.split(' ');
                   <label class="tile">
                     <input type="radio" name="limit" value={item.aimMB} class="sr-only" checked={i === 0} />
                     <span class="font-display text-lg font-semibold">{item.label}</span>
-                    <span class="text-sm opacity-80">{item.limit ? fill(t.limitLine, { limit: item.limit, aim: item.aimMB }) : `Aim for ${item.aimMB} MB`}</span>
+                    <span class="text-sm opacity-80">{item.limit ? fill(t.limitLine, { limit: item.limit, aim: item.aimMB }) : (lang === 'en' ? `Aim for ${item.aimMB} MB` : `${t.aimFor} · ${item.aimMB} ${units[2]}`)}</span>
                   </label>
                 ))}
                 <label class="tile">

@@ -1,0 +1,11 @@
+---
+import UseCasePage from '../../components/pages/UseCasePage.astro';
+import { TOOL_SLUGS, TRANSLATED_LANGS } from '../../i18n/languages';
+
+export function getStaticPaths() {
+  return TRANSLATED_LANGS.flatMap(lang =>
+    TOOL_SLUGS.map(slug => ({ params: { lang, tool: slug }, props: { lang, slug } }))
+  );
+}
+---
+<UseCasePage {...Astro.props} />

@@ -180,7 +180,7 @@ export default {
           'O Discord limita o tamanho dos arquivos que você pode enviar sem Nitro. Desde agosto de 2026, o limite gratuito é de 20 MB por arquivo. Antes era de 10 MB e, por anos, de 8 MB, por isso tantos guias ainda falam em comprimir vídeo para 8 MB. Quando um clipe é grande demais, o Discord recusa e sugere fazer upgrade.',
           'Para usar como compressor de vídeo para o Discord, escolha "Definir um tamanho" e digite o tamanho que você precisa. Uns 19 MB deixam você com folga abaixo do limite gratuito atual. Digite 8 MB se quiser um arquivo que também caiba em limites antigos ou nas regras próprias de um servidor. O compressor calcula a taxa de bits a partir da duração do vídeo, e o resultado fica no tamanho que você pediu ou um pouco abaixo.',
           'O mesmo vale para qualquer site com limite de upload, como anexos de e-mail, formulários, apps de conversa e plataformas de cursos.',
-          'Vai mandar pelo Discord? Nosso [compressor de vídeo para Discord](/discord-video-compressor/) (em inglês) tem tamanhos de um clique para contas gratuitas e Nitro Basic.',
+          'Vai mandar pelo Discord? Nosso [compressor de vídeo para Discord](/discord-video-compressor/) tem tamanhos de um clique para contas gratuitas e Nitro Basic.',
         ],
       },
       {

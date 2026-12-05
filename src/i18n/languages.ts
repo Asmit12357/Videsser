@@ -39,8 +39,10 @@ export const OG_LOCALE: Record<Lang, string> = {
   it: 'it_IT',
 };
 
-/** The pages that exist in every language. The legal pages and the Discord page are English only. */
-export const TRANSLATED_PAGES = ['/', '/how-it-works/', '/about/', '/contact/'];
+/** The pages that exist in every language. The legal pages are English only. */
+export const TOOL_SLUGS = ['discord-video-compressor', 'email-video-compressor', 'whatsapp-video-compressor', 'compress-mov-to-mp4', 'private-video-compressor'] as const;
+export type ToolSlug = typeof TOOL_SLUGS[number];
+export const TRANSLATED_PAGES = ['/', '/how-it-works/', '/about/', '/contact/', ...TOOL_SLUGS.map(slug => `/${slug}/`)];
 
 const withSlash = (path: string) => (path.endsWith('/') ? path : `${path}/`);
 

@@ -1,0 +1,199 @@
+{
+  "home": "Inicio",
+  "more": "Más herramientas de video",
+  "guide": "Antes de comprimir",
+  "faq": "Preguntas frecuentes",
+  "stepTitles": [
+    "Abre el video",
+    "Elige el ajuste",
+    "Guarda el MP4"
+  ],
+  "steps": [
+    "Elige el archivo original en tu dispositivo.",
+    "Revisa el tamaño o la calidad antes de empezar.",
+    "Descarga el resultado y comprueba cómo se ve."
+  ],
+  "cases": {
+    "discord-video-compressor": {
+      "title": "Compresor de video para Discord",
+      "headline": "Que tu video quepa en Discord.",
+      "intro": "Ajusta el video al límite de tu cuenta y descarga un MP4 listo para el chat.",
+      "labels": [
+        "Cuenta gratuita",
+        "Nitro Basic"
+      ],
+      "guidance": [
+        [
+          "Deja un margen",
+          "El ajuste gratuito apunta a 18 MB para un límite de 20 MB. Nitro Basic apunta a 45 MB para un límite de 50 MB."
+        ],
+        [
+          "Para videos largos",
+          "Cuanto más dura el video, menos detalle cabe por segundo. Si el tamaño mínimo supera el límite, recorta el clip primero."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "¿Qué límite cuenta?",
+          "a": "El de la cuenta que envía el archivo. Si Discord indica otro límite, introduce un tamaño menor."
+        },
+        {
+          "q": "¿Y si el video ya cabe?",
+          "a": "Envíalo tal cual para conservar la calidad."
+        },
+        {
+          "q": "¿Qué formato conviene?",
+          "a": "Deja H.264 para que el MP4 se reproduzca en el chat."
+        },
+        {
+          "q": "¿Se sube el video aquí?",
+          "a": "No. Se procesa en tu navegador. Tú decides cuándo enviarlo a Discord."
+        }
+      ]
+    },
+    "email-video-compressor": {
+      "title": "Compresor de video para correo",
+      "headline": "Envía el video como adjunto.",
+      "intro": "Elige un tamaño para Gmail, Yahoo, Proton u Outlook y adjunta el MP4 al mensaje.",
+      "labels": [
+        "Gmail / Yahoo / Proton",
+        "Outlook"
+      ],
+      "guidance": [
+        [
+          "El mensaje pesa más que el archivo",
+          "Base64 añade alrededor de un tercio al tamaño del video, además de las cabeceras MIME. Un archivo de 24 MB puede ocupar unos 32 MB en el correo."
+        ],
+        [
+          "Si el servidor cuenta el mensaje completo",
+          "Prueba con 18 MB para un límite de 25 MB o con 14 MB para uno de 20 MB. Deja más margen si adjuntas otros archivos."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "¿Por qué Gmail pone un enlace de Drive?",
+          "a": "Si los adjuntos superan el límite, Gmail los comparte por Drive. Comprueba el tamaño total."
+        },
+        {
+          "q": "¿Por qué Outlook rechaza mi clip?",
+          "a": "La cuenta o el servidor de destino pueden limitar el mensaje ya codificado."
+        },
+        {
+          "q": "¿Los 20 MB garantizan la entrega?",
+          "a": "No. Comprueba el archivo final y reduce el objetivo si el mensaje rebota."
+        },
+        {
+          "q": "¿Alguien recibe mi video al comprimirlo?",
+          "a": "No. El MP4 se crea en tu dispositivo. Adjunta tú el resultado; H.264 facilita la reproducción."
+        }
+      ]
+    },
+    "whatsapp-video-compressor": {
+      "title": "Compresor de video para WhatsApp",
+      "headline": "Prepara un video para el chat.",
+      "intro": "Apunta a 60 MB para el chat o a 15 MB si quieres gastar menos datos.",
+      "labels": [
+        "Video para chat",
+        "Envío rápido o conexión lenta"
+      ],
+      "guidance": [
+        [
+          "Multimedia o documento",
+          "WhatsApp indica límites de video de 64 a 100 MB según la conexión y puede volver a comprimir el archivo. Como documento admite hasta 2 GB y conserva la copia elegida."
+        ],
+        [
+          "Menos tiempo de subida",
+          "Comprime el original una sola vez y revisa las escenas con movimiento antes de enviarlo."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "¿Qué tamaño elijo para el chat?",
+          "a": "Prueba con 60 MB. Para una conexión lenta, empieza con 15 MB."
+        },
+        {
+          "q": "¿Sirve también para los estados?",
+          "a": "Comprimir no acorta el video. Recórtalo si el estado supera la duración permitida."
+        },
+        {
+          "q": "¿Cómo evito otra compresión?",
+          "a": "Adjunta el MP4 como documento, en vez de elegirlo desde la galería."
+        },
+        {
+          "q": "¿Funciona en el móvil?",
+          "a": "Sí, si el navegador puede leer el video y codificarlo con WebCodecs. Mantén la pestaña abierta."
+        }
+      ]
+    },
+    "compress-mov-to-mp4": {
+      "title": "Convertir MOV a MP4",
+      "headline": "Convierte tu MOV en un MP4 más ligero.",
+      "intro": "Abre una grabación de iPhone o Mac y guarda una copia H.264 sin subir el original.",
+      "labels": [
+        "Menos de 20 MB"
+      ],
+      "guidance": [
+        [
+          "El códec importa",
+          "MOV es un contenedor. Un video en HEVC o ProRes puede ocupar mucho o necesitar otro decodificador en Windows o Android."
+        ],
+        [
+          "Calidad o tamaño",
+          "Empieza con el ajuste equilibrado. Para compartir, el objetivo de 18 MB deja margen por debajo de 20 MB."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "¿Puedo abrir cualquier MOV?",
+          "a": "Solo si tu navegador puede decodificar las pistas del archivo."
+        },
+        {
+          "q": "¿Basta con cambiar la extensión?",
+          "a": "No. Cambiar el nombre no convierte el video a H.264."
+        },
+        {
+          "q": "¿Se pierde detalle?",
+          "a": "Una nueva compresión puede reducirlo. Conserva el original y revisa la copia."
+        },
+        {
+          "q": "¿Tengo que subir el archivo entero?",
+          "a": "No. Se lee en tu dispositivo; la memoria disponible puede limitar los clips largos."
+        }
+      ]
+    },
+    "private-video-compressor": {
+      "title": "Compresor de video privado",
+      "headline": "Comprime sin subir el video.",
+      "intro": "Reduce videos familiares o de clientes en tu navegador y guarda la copia en tu dispositivo.",
+      "labels": [],
+      "guidance": [
+        [
+          "Procesamiento local",
+          "WebCodecs procesa el video en el dispositivo. No se guarda una copia en un servidor."
+        ],
+        [
+          "Cómo comprobarlo",
+          "Abre Red en las herramientas de desarrollo antes de elegir el archivo. Puedes ver recursos y solicitudes de analítica, pero ninguna debe contener el video."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "¿Puedo trabajar sin conexión?",
+          "a": "Carga primero el codificador usando la herramienta. Después desconecta la red y mantén abierta la pestaña."
+        },
+        {
+          "q": "¿Se guarda en la nube?",
+          "a": "La herramienta no lo sube. Elige una carpeta local si tu dispositivo sincroniza las descargas."
+        },
+        {
+          "q": "¿Qué navegadores sirven?",
+          "a": "Prueba Chrome o Edge. En Safari depende de la versión, el dispositivo y los códecs."
+        },
+        {
+          "q": "¿Hay un tamaño máximo?",
+          "a": "No hay cuota de subida. La memoria, el almacenamiento y la duración limitan lo que puedes procesar."
+        }
+      ]
+    }
+  }
+}

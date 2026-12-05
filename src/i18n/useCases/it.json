@@ -1,0 +1,199 @@
+{
+  "home": "Home",
+  "more": "Altri strumenti per i video",
+  "guide": "Cosa sapere",
+  "faq": "Domande frequenti",
+  "stepTitles": [
+    "Apri il video",
+    "Scegli le impostazioni",
+    "Salva il file MP4"
+  ],
+  "steps": [
+    "Seleziona il file originale sul dispositivo.",
+    "Controlla la dimensione desiderata o il livello di qualità prima di iniziare.",
+    "Scarica la copia e riproducila per controllare il risultato."
+  ],
+  "cases": {
+    "discord-video-compressor": {
+      "title": "Compressore video per Discord",
+      "headline": "Fai entrare il video nella chat di Discord.",
+      "intro": "Scegli il limite del tuo account e scarica un MP4 da inviare in chat.",
+      "labels": [
+        "Account gratuito",
+        "Nitro Basic"
+      ],
+      "guidance": [
+        [
+          "Lascia un margine",
+          "Con l’account gratuito la dimensione desiderata è 18 MB su un limite di 20 MB. Con Nitro Basic è 45 MB su 50 MB."
+        ],
+        [
+          "Se il video è lungo",
+          "A parità di dimensione restano meno dati per ogni secondo. Se il minimo supera il limite, accorcia il video."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Quale limite devo seguire?",
+          "a": "Quello dell’account che invia il file. Se Discord mostra un valore diverso, imposta una dimensione inferiore."
+        },
+        {
+          "q": "Il file è già abbastanza piccolo?",
+          "a": "Invia l’originale per evitare un’altra perdita di qualità."
+        },
+        {
+          "q": "Quale codec conviene usare?",
+          "a": "Mantieni H.264 per facilitare la riproduzione del file MP4 in chat."
+        },
+        {
+          "q": "Il video viene caricato online?",
+          "a": "La compressione avviene sul dispositivo. Sei tu a inviare il risultato su Discord."
+        }
+      ]
+    },
+    "email-video-compressor": {
+      "title": "Compressore video per email",
+      "headline": "Invia il video come allegato.",
+      "intro": "Scegli una dimensione per Gmail, Yahoo, Proton o Outlook, poi allega il file MP4 al messaggio.",
+      "labels": [
+        "Gmail / Yahoo / Proton",
+        "Outlook"
+      ],
+      "guidance": [
+        [
+          "Anche 24 MB possono essere troppi",
+          "La codifica Base64 aggiunge circa un terzo ai dati del video. Un file da 24 MB arriva a circa 32 MB prima delle intestazioni MIME."
+        ],
+        [
+          "Se conta il messaggio completo",
+          "Prova 18 MB per un limite di 25 MB o 14 MB per un limite di 20 MB. Lascia spazio anche agli altri allegati."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Perché Gmail inserisce un link a Drive?",
+          "a": "Se gli allegati superano insieme il limite, Gmail li condivide tramite Drive."
+        },
+        {
+          "q": "Perché Outlook rifiuta il video?",
+          "a": "L’account o il server del destinatario può imporre un limite al messaggio già codificato."
+        },
+        {
+          "q": "Con 20 MB la consegna è garantita?",
+          "a": "No. Controlla il peso del risultato e riducilo ancora se il messaggio torna indietro."
+        },
+        {
+          "q": "Chi può vedere il video?",
+          "a": "Viene elaborato sul tuo dispositivo. Alleghi tu il risultato; H.264 facilita la riproduzione per chi lo riceve."
+        }
+      ]
+    },
+    "whatsapp-video-compressor": {
+      "title": "Compressore video per WhatsApp",
+      "headline": "Riduci il video per la chat.",
+      "intro": "Punta a 60 MB per la chat o a 15 MB per consumare meno dati mobili.",
+      "labels": [
+        "Video per la chat",
+        "Invio rapido con rete lenta"
+      ],
+      "guidance": [
+        [
+          "Video o documento?",
+          "WhatsApp indica limiti da 64 a 100 MB per i video secondo la connessione e può ricomprimerli. Come documento puoi inviare fino a 2 GB conservando il file scelto."
+        ],
+        [
+          "Riduci i tempi di invio",
+          "Parti dall’originale e controlla le scene in movimento prima di condividere una copia molto più piccola."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Quale dimensione scelgo per la chat?",
+          "a": "Inizia da 60 MB. Se la connessione è lenta, prova 15 MB."
+        },
+        {
+          "q": "Va bene anche per lo stato?",
+          "a": "La compressione non riduce la durata. Taglia il video se è troppo lungo per lo stato."
+        },
+        {
+          "q": "Come evito una seconda compressione?",
+          "a": "Allega il file MP4 come documento invece di sceglierlo dalla galleria."
+        },
+        {
+          "q": "Funziona sul telefono?",
+          "a": "Il browser deve poter leggere il file e codificarlo con WebCodecs. Lascia aperta la scheda."
+        }
+      ]
+    },
+    "compress-mov-to-mp4": {
+      "title": "Convertire MOV in MP4",
+      "headline": "Trasforma il MOV in un MP4 più leggero.",
+      "intro": "Apri una registrazione di iPhone o Mac e salva una copia H.264 senza caricare l’originale.",
+      "labels": [
+        "Meno di 20 MB"
+      ],
+      "guidance": [
+        [
+          "Conta il codec",
+          "MOV è un contenitore. Per riprodurre HEVC o ProRes su Windows o Android può servire un decoder specifico. Le riprese ad alta risoluzione spesso occupano molto spazio."
+        ],
+        [
+          "Qualità o dimensione",
+          "Prova prima la qualità bilanciata. Per restare sotto i 20 MB, il valore preimpostato è 18 MB."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Posso aprire qualsiasi MOV?",
+          "a": "Solo se il browser riesce a decodificare le tracce del file."
+        },
+        {
+          "q": "Basta cambiare estensione?",
+          "a": "No. Rinominare il file non converte il video in H.264."
+        },
+        {
+          "q": "La qualità resta uguale?",
+          "a": "Una nuova codifica può perdere dettagli. Conserva l’originale."
+        },
+        {
+          "q": "Devo caricare tutto il MOV?",
+          "a": "No. Il browser legge il file in locale; memoria e spazio disponibili possono limitare i video lunghi."
+        }
+      ]
+    },
+    "private-video-compressor": {
+      "title": "Compressore video privato",
+      "headline": "Comprimi senza caricare il video online.",
+      "intro": "Riduci filmati di famiglia o riprese riservate dei clienti direttamente sul dispositivo.",
+      "labels": [],
+      "guidance": [
+        [
+          "Elaborazione locale",
+          "WebCodecs codifica il video nel browser. Non viene creata una copia su un server di compressione."
+        ],
+        [
+          "Come verificare il traffico",
+          "Apri la scheda Rete negli strumenti per sviluppatori prima di scegliere il file. Puoi vedere risorse della pagina e richieste di analisi, ma nessuna dovrebbe contenere il video."
+        ]
+      ],
+      "faqs": [
+        {
+          "q": "Posso lavorare senza connessione?",
+          "a": "Usa prima lo strumento per caricare il codificatore. Poi scollega la rete e tieni aperta la scheda."
+        },
+        {
+          "q": "Il risultato finisce nel cloud?",
+          "a": "Lo strumento non lo carica. Se sincronizzi i download, scegli una cartella locale."
+        },
+        {
+          "q": "Quale browser posso usare?",
+          "a": "Prova Chrome o Edge. Su Safari dipende dalla versione, dal dispositivo e dai codec."
+        },
+        {
+          "q": "Qual è il limite di dimensione?",
+          "a": "Non c’è una quota di caricamento. Contano la memoria, lo spazio libero e la durata del filmato."
+        }
+      ]
+    }
+  }
+}

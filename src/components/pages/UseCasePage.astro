@@ -3,13 +3,28 @@ import Layout from '../../layouts/Layout.astro';
 import Compressor from '../Compressor.astro';
 import MoreTools from '../MoreTools.astro';
 import { pages, tools, useCaseSchema } from '../../lib/useCases';
-interface Props { slug: string }
-const { slug } = Astro.props;
-const page = pages[slug];
-const title = tools.find(tool => tool.slug === slug)!.title;
+import { dict } from '../../i18n';
+import { toolCopy } from '../../i18n/useCases';
+import type { Lang, ToolSlug } from '../../i18n/languages';
+interface Props { slug: ToolSlug; lang?: Lang }
+const { slug, lang = 'en' } = Astro.props;
+const copy = toolCopy(lang);
+const local = copy?.cases[slug];
+const base = pages[slug];
+const page = local && copy ? {
+  ...local, steps: copy.steps,
+  balanced: base?.balanced,
+  limits: (slug === 'discord-video-compressor'
+    ? [{ aimMB: 18, limit: '20 MB' }, { aimMB: 45, limit: '50 MB' }]
+    : base.limits)?.map((item, i) => ({
+        ...item, label: local.labels[i],
+        limit: lang === 'fr' ? item.limit?.replace('MB', 'Mo') : item.limit,
+      })),
+} : base;
+const title = local?.title ?? tools.find(tool => tool.slug === slug)!.title;
 const { faqs } = page;
 ---
-<Layout hero title={title} description={page.intro} schema={useCaseSchema(Astro.site!, Astro.url.pathname, title, faqs)}>
+<Layout hero lang={lang} title={title} description={page.intro} schema={useCaseSchema(Astro.site!, Astro.url.pathname, title, faqs, lang, copy?.home)}>
   <section slot="hero" aria-label={title} class="mx-auto max-w-6xl px-5 pt-8 pb-0 sm:px-8 sm:pt-14">
     <h1 class="max-w-5xl font-extrabold">
       <span class="mb-4 block font-display text-lg font-semibold tracking-normal text-butter sm:text-xl">{title}</span>{' '}
@@ -19,20 +34,20 @@ const { faqs } = page;
       {page.intro}
     </p>
     <div class="relative z-10 mt-10 -mb-28 sm:-mb-24">
-      <Compressor limits={page.limits} balancedMP4={page.balanced} />
+      <Compressor lang={lang} limits={page.limits} balancedMP4={page.balanced} />
     </div>
   </section>
 
   <div class="mx-auto flex max-w-6xl flex-col gap-28 px-5 pt-44 pb-28 sm:px-8 sm:pt-40">
     <section aria-labelledby="steps-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-      <h2 id="steps-title" class="text-4xl font-bold sm:text-5xl">How to use it</h2>
+      <h2 id="steps-title" class="text-4xl font-bold sm:text-5xl">{copy ? dict(lang).layout.howItWorks : 'How to use it'}</h2>
       <ol class="flex flex-col">
         {
           page.steps.map((step, i) => (
             <li class="grid grid-cols-[3.5rem_1fr] items-baseline gap-4 border-t border-line py-6 first:border-t-0 first:pt-0">
               <span class="font-display text-5xl font-bold text-cobalt tabular dark:text-butter">{i + 1}</span>
               <div>
-                <h3 class="text-2xl font-semibold">{['Open your clip', 'Choose a setting', 'Save your video'][i]}</h3>
+                <h3 class="text-2xl font-semibold">{(copy?.stepTitles ?? ['Open your clip', 'Choose a setting', 'Save your video'])[i]}</h3>
                 <p class="mt-1 max-w-prose text-muted">{step}</p>
               </div>
             </li>
@@ -42,7 +57,7 @@ const { faqs } = page;
     </section>
 
     <section aria-labelledby="expect-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-      <h2 id="expect-title" class="text-4xl font-bold sm:text-5xl">What to expect.</h2>
+      <h2 id="expect-title" class="text-4xl font-bold sm:text-5xl">{copy?.guide ?? 'What to expect.'}</h2>
       <div class="flex flex-col gap-10">
         {
           page.guidance.map(([heading, body]) => (
@@ -56,7 +71,7 @@ const { faqs } = page;
     </section>
 
     <section aria-labelledby="faq-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-      <h2 id="faq-title" class="text-4xl font-bold sm:text-5xl">{title} FAQ</h2>
+      <h2 id="faq-title" class="text-4xl font-bold sm:text-5xl">{copy?.faq ?? `${title} FAQ`}</h2>
       <div class="flex flex-col">
         {
           faqs.map((faq) => (
@@ -78,5 +93,5 @@ const { faqs } = page;
     </section>
 
   </div>
-  <MoreTools />
+  <MoreTools lang={lang} />
 </Layout>

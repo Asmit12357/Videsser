@@ -24,7 +24,7 @@ describe('addresses', () => {
 
   it('leaves English-only pages at their English address', () => {
     expect(localePath('fr', '/privacy')).toBe('/privacy');
-    expect(localePath('ko', '/discord-video-compressor/')).toBe('/discord-video-compressor/');
+    expect(localePath('ko', '/terms/')).toBe('/terms/');
     expect(isTranslated('/terms/')).toBe(false);
   });
 
