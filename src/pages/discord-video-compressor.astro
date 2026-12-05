@@ -1,4 +1,6 @@
 ---
+import MoreTools from '../components/MoreTools.astro';
+import { useCaseSchema } from '../lib/useCases';
 import Layout from '../layouts/Layout.astro';
 import Compressor from '../components/Compressor.astro';
 
@@ -93,6 +95,7 @@ const link = 'font-semibold text-cobalt underline underline-offset-4 dark:text-b
 
 <Layout
   hero
+  schema={useCaseSchema(Astro.site!, Astro.url.pathname, 'Discord video compressor', faqs)}
   title="discord video compressor"
   description="Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark."
 >
@@ -195,4 +198,5 @@ const link = 'font-semibold text-cobalt underline underline-offset-4 dark:text-b
       </div>
     </section>
   </div>
+  <MoreTools />
 </Layout>

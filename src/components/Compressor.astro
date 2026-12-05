@@ -9,11 +9,12 @@ interface Props {
    * Size limits to offer as quick picks. When given, the tool opens on "Hit a file size" aimed at the
    * first one. Each aims a little under its limit, so a result that lands slightly over still fits.
    */
-  limits?: { label: string; limit: string; aimMB: number }[];
+  limits?: { label: string; limit?: string; aimMB: number }[];
+  balancedMP4?: boolean;
   lang?: Lang;
 }
 
-const { limits, lang = DEFAULT_LANG } = Astro.props;
+const { limits, balancedMP4 = false, lang = DEFAULT_LANG } = Astro.props;
 const { tool: t, messages } = dict(lang);
 const presets = Object.entries(PRESETS).map(([id, preset]) => [id, { ...preset, ...t.presets[id as PresetId] }] as const);
 const [orBefore, orFile, orAfter] = marked(t.orChoose);
@@ -99,13 +100,13 @@ const units = messages.units.split(' ');
         <label
           class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
-          <input type="radio" name="mode" value="preset" class="sr-only" checked={!limits} />
+          <input type="radio" name="mode" value="preset" class="sr-only" checked={!limits || balancedMP4} />
           {t.pickQuality}
         </label>
         <label
           class="flex-1 cursor-pointer rounded-full px-5 py-2 text-center font-medium has-checked:bg-cobalt has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus sm:flex-none"
         >
-          <input type="radio" name="mode" value="target" class="sr-only" checked={!!limits} />
+          <input type="radio" name="mode" value="target" class="sr-only" checked={!!limits && !balancedMP4} />
           {t.hitSize}
         </label>
       </div>
@@ -115,7 +116,7 @@ const units = messages.units.split(' ');
           presets.map(([id, preset]) => (
             <label class="tile">
               <input type="radio" name="preset" value={id} class="sr-only" checked={id === 'balanced'} />
-              <span class="font-display text-lg font-semibold">{preset.label}</span>
+              <span class="font-display text-lg font-semibold">{balancedMP4 && id === 'balanced' ? 'Balanced MP4' : preset.label}</span>
               <span class="text-sm opacity-80">{preset.blurb}</span>
             </label>
           ))
@@ -132,7 +133,7 @@ const units = messages.units.split(' ');
                   <label class="tile">
                     <input type="radio" name="limit" value={item.aimMB} class="sr-only" checked={i === 0} />
                     <span class="font-display text-lg font-semibold">{item.label}</span>
-                    <span class="text-sm opacity-80">{fill(t.limitLine, { limit: item.limit, aim: item.aimMB })}</span>
+                    <span class="text-sm opacity-80">{item.limit ? fill(t.limitLine, { limit: item.limit, aim: item.aimMB }) : `Aim for ${item.aimMB} MB`}</span>
                   </label>
                 ))}
                 <label class="tile">

@@ -1,4 +1,5 @@
 ---
+import MoreTools from '../MoreTools.astro';
 import Layout from '../../layouts/Layout.astro';
 import Compressor from '../Compressor.astro';
 import { dict } from '../../i18n';
@@ -136,4 +137,5 @@ const schema = [
       </div>
     </section>
   </div>
+  {lang === 'en' && <MoreTools />}
 </Layout>

@@ -59,16 +59,19 @@
       "H3 How to get the best result",
       "H3 Formats and devices",
       "H3 Why use EZ Video Compressor",
-      "H2 Video compressor FAQ"
+      "H2 Video compressor FAQ",
+      "H2 Compress video for…"
     ],
     "links": [
       "#",
       "#main",
       "/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/",
       "/fr/",
       "/how-it-works/",
@@ -76,8 +79,10 @@
       "/ja/",
       "/ko/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/",
-      "/terms/"
+      "/terms/",
+      "/whatsapp-video-compressor/"
     ],
     "structuredData": [
       {
@@ -253,6 +258,126 @@
       "/terms/"
     ],
     "structuredData": []
+  },
+  "/compress-mov-to-mp4/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Compress MOV to MP4",
+    "description": "Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/compress-mov-to-mp4/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Compress MOV to MP4",
+      "og:description": "Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.",
+      "og:url": "https://ezvideocompressor.com/compress-mov-to-mp4/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compress MOV to MP4",
+      "twitter:description": "Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Compress MOV to MP4 Turn your MOV into a smaller MP4.",
+      "H2 How to use it",
+      "H3 Open your clip",
+      "H3 Choose a setting",
+      "H3 Save your video",
+      "H2 What to expect.",
+      "H3 MOV is a container",
+      "H3 Convert the footage, not the filename",
+      "H2 Compress MOV to MP4 FAQ",
+      "H2 Compress video for…"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/about/",
+      "/compress-mov-to-mp4/",
+      "/contact/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy/",
+      "/private-video-compressor/",
+      "/pt/",
+      "/terms/",
+      "/whatsapp-video-compressor/"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I convert every iPhone MOV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if this browser and device can decode the source codec. If an HEVC or ProRes clip fails to open, try a compatible device or a desktop converter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which setting keeps more detail?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with Balanced MP4. Use the size target if an upload limit matters more. Encoding again can lose detail, so keep your original."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use H.264 instead of H.265?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "H.264 MP4 works in more players. H.265 can save space but the recipient may need an extra decoder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a large MOV need to upload first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your browser reads the local file. Device memory, disk space and codec support still limit which recordings will finish."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compress MOV to MP4",
+            "item": "https://ezvideocompressor.com/compress-mov-to-mp4/"
+          }
+        ]
+      }
+    ]
   },
   "/contact/": {
     "status": 200,
@@ -754,16 +879,19 @@
       "H3 Long videos need more room",
       "H3 An MP4 that Discord plays",
       "H2 Discord video compressor FAQ",
-      "H2 Not for Discord?"
+      "H2 Not for Discord?",
+      "H2 Compress video for…"
     ],
     "links": [
       "#",
       "#main",
       "/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/",
       "/fr/",
       "/how-it-works/",
@@ -771,10 +899,221 @@
       "/ja/",
       "/ko/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/",
-      "/terms/"
+      "/terms/",
+      "/whatsapp-video-compressor/"
     ],
-    "structuredData": []
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What size should I compress a video to for Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A little under your limit. For a free account, aim for about 18 MB to fit the 20 MB limit. With Nitro Basic, aim for about 45 MB to fit 50 MB. The quick picks above the size box do this for you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why aim under the limit instead of right at it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apps count megabytes in slightly different ways, and some videos come out a little over the size you pick. Aiming under leaves room for both, so the file still fits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my video is already small enough?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Then send it as it is. The tool only makes videos smaller, so if it says your size isn’t smaller than the original, the video already fits under that limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my compressed video definitely upload to Discord?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We can’t promise it. Discord sets the limit for each account, can try out different limits on some accounts, and can change them. If Discord turns the file down, check the limit it shows and compress again with a smaller size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can a video be and still fit under 20 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the video. Short clips fit easily. For long ones, the tool shows the smallest size it can make for that length before you start, so you know straight away if it won’t fit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my video uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The compressing happens in your browser, on your own device. Your video is only sent anywhere when you send it on Discord yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on my phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It runs in modern browsers with WebCodecs, and works best in Chrome and Edge. If your browser can’t compress video, the page tells you up front instead of failing halfway."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free? Is there a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is free, with no account, no trial and no watermark. The file you download is just your video, smaller."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Discord video compressor",
+            "item": "https://ezvideocompressor.com/discord-video-compressor/"
+          }
+        ]
+      }
+    ]
+  },
+  "/email-video-compressor/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Email video compressor",
+    "description": "Choose a size for Gmail, Yahoo, Proton or Outlook. Download the MP4 and attach it to your message.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/email-video-compressor/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Email video compressor",
+      "og:description": "Choose a size for Gmail, Yahoo, Proton or Outlook. Download the MP4 and attach it to your message.",
+      "og:url": "https://ezvideocompressor.com/email-video-compressor/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Email video compressor",
+      "twitter:description": "Choose a size for Gmail, Yahoo, Proton or Outlook. Download the MP4 and attach it to your message.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Email video compressor Fit a video in your email.",
+      "H2 How to use it",
+      "H3 Open your clip",
+      "H3 Choose a setting",
+      "H3 Save your video",
+      "H2 What to expect.",
+      "H3 Leave room for the message",
+      "H3 Keep the attachment playable",
+      "H2 Email video compressor FAQ",
+      "H2 Compress video for…"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/about/",
+      "/compress-mov-to-mp4/",
+      "/contact/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy/",
+      "/private-video-compressor/",
+      "/pt/",
+      "/terms/",
+      "/whatsapp-video-compressor/"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did Gmail insert a Drive link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gmail switches to Drive when attachments exceed its allowance. Check the combined size of everything attached, then try a smaller MP4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Outlook reject a video under 20 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The message, encoding and other attachments can count toward the limit. Work accounts and receiving servers can also enforce a lower cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the 20 MB pick guarantee delivery through Yahoo or Proton?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It targets the video file size. If either mail server measures the encoded message, use Another size and leave more room."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this tool see my attachment or send my email?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The video is compressed on your device. You download the result and attach it in your own mail app."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Email video compressor",
+            "item": "https://ezvideocompressor.com/email-video-compressor/"
+          }
+        ]
+      }
+    ]
   },
   "/es/": {
     "status": 200,
@@ -2855,6 +3194,126 @@
     ],
     "structuredData": []
   },
+  "/private-video-compressor/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Private video compressor",
+    "description": "Make a smaller copy of client footage or a family video on your own device. There is no upload queue or cloud copy.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/private-video-compressor/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Private video compressor",
+      "og:description": "Make a smaller copy of client footage or a family video on your own device. There is no upload queue or cloud copy.",
+      "og:url": "https://ezvideocompressor.com/private-video-compressor/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Private video compressor",
+      "twitter:description": "Make a smaller copy of client footage or a family video on your own device. There is no upload queue or cloud copy.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Private video compressor Compress video without uploading.",
+      "H2 How to use it",
+      "H3 Open your clip",
+      "H3 Choose a setting",
+      "H3 Save your video",
+      "H2 What to expect.",
+      "H3 What stays on your device?",
+      "H3 How to verify it never uploads",
+      "H2 Private video compressor FAQ",
+      "H2 Compress video for…"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/about/",
+      "/compress-mov-to-mp4/",
+      "/contact/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy/",
+      "/private-video-compressor/",
+      "/pt/",
+      "/terms/",
+      "/whatsapp-video-compressor/"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is confidential footage stored in the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This compressor creates no server copy. Save the output to a local folder if you also want to avoid your device’s own cloud sync."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compress offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Load the page and its encoder first. The encoder loads on demand, so opening the page alone may not fetch everything. Keep the tab open when testing offline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which browsers can encode video locally?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chrome and Edge are good starting points. Safari support depends on the browser version, hardware and codecs involved. WebCodecs availability alone does not guarantee a particular file will work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the largest file I can compress?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no server upload allowance. Available memory and storage, clip duration and browser limits determine how large a file your device can process."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Private video compressor",
+            "item": "https://ezvideocompressor.com/private-video-compressor/"
+          }
+        ]
+      }
+    ]
+  },
   "/pt/": {
     "status": 200,
     "lang": "pt-BR",
@@ -3302,6 +3761,126 @@
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
+  },
+  "/whatsapp-video-compressor/": {
+    "status": 200,
+    "lang": "en",
+    "title": "WhatsApp video compressor",
+    "description": "Aim for a 60 MB chat video or a 15 MB file for a slower connection. Send the finished MP4 from WhatsApp.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/whatsapp-video-compressor/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "WhatsApp video compressor",
+      "og:description": "Aim for a 60 MB chat video or a 15 MB file for a slower connection. Send the finished MP4 from WhatsApp.",
+      "og:url": "https://ezvideocompressor.com/whatsapp-video-compressor/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "WhatsApp video compressor",
+      "twitter:description": "Aim for a 60 MB chat video or a 15 MB file for a slower connection. Send the finished MP4 from WhatsApp.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 WhatsApp video compressor Shrink a video for WhatsApp.",
+      "H2 How to use it",
+      "H3 Open your clip",
+      "H3 Choose a setting",
+      "H3 Save your video",
+      "H2 What to expect.",
+      "H3 Media or Document?",
+      "H3 Spend fewer bytes on the upload",
+      "H2 WhatsApp video compressor FAQ",
+      "H2 Compress video for…"
+    ],
+    "links": [
+      "#",
+      "#main",
+      "/",
+      "/about/",
+      "/compress-mov-to-mp4/",
+      "/contact/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy/",
+      "/private-video-compressor/",
+      "/pt/",
+      "/terms/",
+      "/whatsapp-video-compressor/"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which target should I use for chat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Try 60 MB for a standard chat video. Choose 15 MB if upload time matters more than detail. Check the actual output size before sending."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will compressing a video make it fit my Status?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A smaller file still has the same duration. If Status asks you to shorten it, trim the clip or post separate segments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep WhatsApp from recompressing my MP4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attach the downloaded file as a Document. Sending through the photo and video picker lets WhatsApp process it as media."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a browser with working WebCodecs support for your clip and output codec. Keep the tab open. A shorter clip is easier on mobile memory."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "WhatsApp video compressor",
+            "item": "https://ezvideocompressor.com/whatsapp-video-compressor/"
+          }
+        ]
+      }
+    ]
   },
   "/no-such-page": {
     "status": 404,
