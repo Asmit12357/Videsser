@@ -18,8 +18,6 @@ for (const path of PAGES) {
     page.on('response', (r) => {
       if (r.status() >= 400 && r.request().resourceType() !== 'document') broken.push(`${r.status()} ${r.url()}`);
     });
-    const finished: string[] = [];
-    page.on('requestfinished', (r) => finished.push(r.url()));
     const missing = path === '/no-such-page';
     const response = await page.goto(path);
     expect(response?.status()).toBe(missing ? 404 : 200);
@@ -29,11 +27,7 @@ for (const path of PAGES) {
       const scroll = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(scroll, `${width} px`).toBeLessThanOrEqual(width);
     }
-    // After the page itself, only the video library loads: once the page is idle, and only where the
-    // browser can compress. Waiting for it is surer than "network idle", which Firefox sometimes never reports.
-    if ((await page.locator('[data-tool]').count()) && (await page.evaluate(() => typeof VideoEncoder !== 'undefined'))) {
-      await expect.poll(() => finished.some((url) => /\/_astro\/engine\./.test(url))).toBe(true);
-    }
+    expect(log.requests.some((url) => /\/_astro\/engine\./.test(url))).toBe(false);
     expect(broken).toEqual([]);
     expect(log.pageErrors).toEqual([]);
     // WebKit reports the missing page's own 404 in the console. Every file the page loads is checked above.

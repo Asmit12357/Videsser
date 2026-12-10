@@ -3,7 +3,7 @@
     "status": 200,
     "lang": "en",
     "title": "Video Compressor: Free Online, No Sign-up, No Watermark",
-    "description": "Free online video compressor that runs in your browser: your video never leaves your device. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord.",
+    "description": "Compress MP4, MOV, MKV and WebM for free in your browser. Your video stays on your device. Choose a target below Discord’s 20 MB free upload limit.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/",
     "alternates": [
@@ -23,7 +23,7 @@
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
       "og:title": "Video Compressor: Free Online, No Sign-up, No Watermark",
-      "og:description": "Free online video compressor that runs in your browser: your video never leaves your device. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord.",
+      "og:description": "Compress MP4, MOV, MKV and WebM for free in your browser. Your video stays on your device. Choose a target below Discord’s 20 MB free upload limit.",
       "og:url": "https://ezvideocompressor.com/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -32,7 +32,7 @@
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
       "twitter:title": "Video Compressor: Free Online, No Sign-up, No Watermark",
-      "twitter:description": "Free online video compressor that runs in your browser: your video never leaves your device. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord.",
+      "twitter:description": "Compress MP4, MOV, MKV and WebM for free in your browser. Your video stays on your device. Choose a target below Discord’s 20 MB free upload limit.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -60,10 +60,10 @@
       "H3 Formats and devices",
       "H3 Why use EZ Video Compressor",
       "H2 Video compressor FAQ",
-      "H2 Compress video for…"
+      "H2 Compress video for…",
+      "H2 Tools"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/about/",
@@ -97,10 +97,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/",
-        "description": "Free online video compressor that runs in your browser. Shrink videos to any size, such as 8 MB for Discord. Nothing is uploaded, and there is no sign-up or watermark.",
+        "description": "Compress MP4, MOV, MKV and WebM for free in your browser. Your video stays on your device. Choose a target below Discord’s 20 MB free upload limit.",
+        "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -173,7 +174,7 @@
             "name": "Can I use this video compressor for Discord?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Choose \"Hit a file size\" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit, or 8 MB to fit older limits. The result lands at or a little under the size you typed, so Discord will accept it."
+              "text": "Yes. Choose a target below Discord’s 20 MB free upload limit. Try 18 MB to leave room for variation, then check the exported file size before sending."
             }
           },
           {
@@ -239,14 +240,18 @@
       "H2 Why we built it",
       "H2 What makes it different",
       "H2 How it works",
-      "H2 Get in touch"
+      "H2 Get in touch",
+      "H2 Tools"
     ],
     "links": [
       "#main",
       "/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/about/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/about/",
       "/fr/about/",
       "/how-it-works/",
@@ -254,16 +259,20 @@
       "/ja/about/",
       "/ko/about/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/about/",
-      "/terms/"
+      "/terms/",
+      "/whatsapp-video-compressor/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "en",
-    "title": "Compress MOV to MP4",
-    "description": "Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.",
+    "title": "Compress MOV to MP4 | EZ Video Compressor",
+    "description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/compress-mov-to-mp4/",
     "alternates": [
@@ -282,8 +291,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compress MOV to MP4",
-      "og:description": "Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.",
+      "og:title": "Compress MOV to MP4 | EZ Video Compressor",
+      "og:description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
       "og:url": "https://ezvideocompressor.com/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -291,8 +300,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compress MOV to MP4",
-      "twitter:description": "Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.",
+      "twitter:title": "Compress MOV to MP4 | EZ Video Compressor",
+      "twitter:description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -315,10 +324,10 @@
       "H3 MOV is a container",
       "H3 Convert the footage, not the filename",
       "H2 Compress MOV to MP4 FAQ",
-      "H2 Compress video for…"
+      "H2 Compress video for…",
+      "H2 Tools"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/about/",
@@ -340,6 +349,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compress MOV to MP4",
+        "url": "https://ezvideocompressor.com/compress-mov-to-mp4/",
+        "description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -447,14 +473,18 @@
     "headings": [
       "H1 Contact us",
       "H2 Reporting a problem",
-      "H2 Before you write"
+      "H2 Before you write",
+      "H2 Tools"
     ],
     "links": [
       "#main",
       "/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/contact/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/contact/",
       "/fr/contact/",
       "/how-it-works/",
@@ -462,8 +492,11 @@
       "/ja/contact/",
       "/ko/contact/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/contact/",
       "/terms/",
+      "/whatsapp-video-compressor/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -472,7 +505,7 @@
     "status": 200,
     "lang": "de",
     "title": "Video komprimieren: kostenlos online, ohne Anmeldung und Wasserzeichen",
-    "description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft: Dein Video verlässt nie dein Gerät. Verkleinere MP4, MOV, MKV und WebM auf jede Größe, etwa 8 MB für Discord.",
+    "description": "Verkleinere MP4, MOV, MKV und WebM kostenlos im Browser. Dein Video bleibt auf deinem Gerät. Wähle für Discord Free eine Zielgröße unter 20 MB.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/de/",
     "alternates": [
@@ -492,7 +525,7 @@
       "og:locale": "de_DE",
       "og:locale:alternate": "it_IT",
       "og:title": "Video komprimieren: kostenlos online, ohne Anmeldung und Wasserzeichen",
-      "og:description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft: Dein Video verlässt nie dein Gerät. Verkleinere MP4, MOV, MKV und WebM auf jede Größe, etwa 8 MB für Discord.",
+      "og:description": "Verkleinere MP4, MOV, MKV und WebM kostenlos im Browser. Dein Video bleibt auf deinem Gerät. Wähle für Discord Free eine Zielgröße unter 20 MB.",
       "og:url": "https://ezvideocompressor.com/de/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -501,7 +534,7 @@
       "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
       "twitter:card": "summary_large_image",
       "twitter:title": "Video komprimieren: kostenlos online, ohne Anmeldung und Wasserzeichen",
-      "twitter:description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft: Dein Video verlässt nie dein Gerät. Verkleinere MP4, MOV, MKV und WebM auf jede Größe, etwa 8 MB für Discord.",
+      "twitter:description": "Verkleinere MP4, MOV, MKV und WebM kostenlos im Browser. Dein Video bleibt auf deinem Gerät. Wähle für Discord Free eine Zielgröße unter 20 MB.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
     },
@@ -529,10 +562,10 @@
       "H3 Formate und Geräte",
       "H3 Warum EZ Video Compressor",
       "H2 Häufige Fragen zum Komprimieren von Videos",
-      "H2 Weitere Videowerkzeuge"
+      "H2 Weitere Videowerkzeuge",
+      "H2 Werkzeuge"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/de/",
@@ -559,11 +592,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/de/",
-        "description": "Kostenloser Online-Videokompressor, der in deinem Browser läuft. Verkleinere Videos auf jede Größe, etwa 8 MB für Discord. Nichts wird hochgeladen, ohne Anmeldung und ohne Wasserzeichen.",
+        "description": "Verkleinere MP4, MOV, MKV und WebM kostenlos im Browser. Dein Video bleibt auf deinem Gerät. Wähle für Discord Free eine Zielgröße unter 20 MB.",
         "inLanguage": "de",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "Erfordert einen Browser mit WebCodecs-Unterstützung, etwa Chrome oder Edge.",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -636,7 +669,7 @@
             "name": "Kann ich diesen Videokompressor für Discord nutzen?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja. Wähle „Dateigröße vorgeben“ und gib eine Größe knapp unter deinem Discord-Upload-Limit ein, etwa 19 MB für das kostenlose Limit von 20 MB oder 8 MB für ältere Limits. Das Ergebnis landet bei der eingegebenen Größe oder knapp darunter, also nimmt Discord es an."
+              "text": "Ja. Für das kostenlose Discord-Limit von 20 MB bietet sich eine Zielgröße von 18 MB an. Prüfe vor dem Senden die Größe der fertigen Datei."
             }
           },
           {
@@ -702,15 +735,21 @@
       "H2 Warum wir es gebaut haben",
       "H2 Was es anders macht",
       "H2 So funktioniert’s",
-      "H2 Schreib uns"
+      "H2 Schreib uns",
+      "H2 Werkzeuge"
     ],
     "links": [
       "#main",
       "/about/",
       "/de/",
       "/de/about/",
+      "/de/compress-mov-to-mp4/",
       "/de/contact/",
+      "/de/discord-video-compressor/",
+      "/de/email-video-compressor/",
       "/de/how-it-works/",
+      "/de/private-video-compressor/",
+      "/de/whatsapp-video-compressor/",
       "/es/about/",
       "/fr/about/",
       "/it/about/",
@@ -718,15 +757,17 @@
       "/ko/about/",
       "/privacy/",
       "/pt/about/",
-      "/terms/"
+      "/terms/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/de/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "de",
-    "title": "MOV in MP4 umwandeln",
-    "description": "Öffne die Aufnahme vom iPhone oder Mac und speichere sie lokal als H.264-Video.",
+    "title": "MOV in MP4 umwandeln | EZ Video Compressor",
+    "description": "Wandle eine unterstützte MOV-Datei vom iPhone oder Mac im Browser in eine kleinere H.264-MP4 um. Wähle Qualität oder Zielgröße. Das Original bleibt bei dir.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/de/compress-mov-to-mp4/",
     "alternates": [
@@ -745,8 +786,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "de_DE",
       "og:locale:alternate": "it_IT",
-      "og:title": "MOV in MP4 umwandeln",
-      "og:description": "Öffne die Aufnahme vom iPhone oder Mac und speichere sie lokal als H.264-Video.",
+      "og:title": "MOV in MP4 umwandeln | EZ Video Compressor",
+      "og:description": "Wandle eine unterstützte MOV-Datei vom iPhone oder Mac im Browser in eine kleinere H.264-MP4 um. Wähle Qualität oder Zielgröße. Das Original bleibt bei dir.",
       "og:url": "https://ezvideocompressor.com/de/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -754,8 +795,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
       "twitter:card": "summary_large_image",
-      "twitter:title": "MOV in MP4 umwandeln",
-      "twitter:description": "Öffne die Aufnahme vom iPhone oder Mac und speichere sie lokal als H.264-Video.",
+      "twitter:title": "MOV in MP4 umwandeln | EZ Video Compressor",
+      "twitter:description": "Wandle eine unterstützte MOV-Datei vom iPhone oder Mac im Browser in eine kleinere H.264-MP4 um. Wähle Qualität oder Zielgröße. Das Original bleibt bei dir.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
     },
@@ -778,10 +819,10 @@
       "H3 Der Inhalt zählt",
       "H3 Qualität oder feste Größe",
       "H2 Häufige Fragen",
-      "H2 Weitere Videowerkzeuge"
+      "H2 Weitere Videowerkzeuge",
+      "H2 Werkzeuge"
     ],
     "links": [
-      "#",
       "#main",
       "/compress-mov-to-mp4/",
       "/de/",
@@ -803,6 +844,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MOV in MP4 umwandeln",
+        "url": "https://ezvideocompressor.com/de/compress-mov-to-mp4/",
+        "description": "Wandle eine unterstützte MOV-Datei vom iPhone oder Mac im Browser in eine kleinere H.264-MP4 um. Wähle Qualität oder Zielgröße. Das Original bleibt bei dir.",
+        "inLanguage": "de",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Erfordert einen Browser mit WebCodecs-Unterstützung, etwa Chrome oder Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -910,15 +968,21 @@
     "headings": [
       "H1 Kontakt",
       "H2 Ein Problem melden",
-      "H2 Bevor du schreibst"
+      "H2 Bevor du schreibst",
+      "H2 Werkzeuge"
     ],
     "links": [
       "#main",
       "/contact/",
       "/de/",
       "/de/about/",
+      "/de/compress-mov-to-mp4/",
       "/de/contact/",
+      "/de/discord-video-compressor/",
+      "/de/email-video-compressor/",
       "/de/how-it-works/",
+      "/de/private-video-compressor/",
+      "/de/whatsapp-video-compressor/",
       "/es/contact/",
       "/fr/contact/",
       "/it/contact/",
@@ -927,6 +991,7 @@
       "/privacy/",
       "/pt/contact/",
       "/terms/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -934,7 +999,7 @@
   "/de/discord-video-compressor/": {
     "status": 200,
     "lang": "de",
-    "title": "Videokompressor für Discord",
+    "title": "Videokompressor für Discord | EZ Video Compressor",
     "description": "Wähle das Uploadlimit deines Kontos und speichere das Video als MP4 für den Chat.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/de/discord-video-compressor/",
@@ -954,7 +1019,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "de_DE",
       "og:locale:alternate": "it_IT",
-      "og:title": "Videokompressor für Discord",
+      "og:title": "Videokompressor für Discord | EZ Video Compressor",
       "og:description": "Wähle das Uploadlimit deines Kontos und speichere das Video als MP4 für den Chat.",
       "og:url": "https://ezvideocompressor.com/de/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
@@ -963,7 +1028,7 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Videokompressor für Discord",
+      "twitter:title": "Videokompressor für Discord | EZ Video Compressor",
       "twitter:description": "Wähle das Uploadlimit deines Kontos und speichere das Video als MP4 für den Chat.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
@@ -987,10 +1052,10 @@
       "H3 Etwas Spielraum lassen",
       "H3 Länge kostet Details",
       "H2 Häufige Fragen",
-      "H2 Weitere Videowerkzeuge"
+      "H2 Weitere Videowerkzeuge",
+      "H2 Werkzeuge"
     ],
     "links": [
-      "#",
       "#main",
       "/de/",
       "/de/about/",
@@ -1012,6 +1077,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Videokompressor für Discord",
+        "url": "https://ezvideocompressor.com/de/discord-video-compressor/",
+        "description": "Wähle das Uploadlimit deines Kontos und speichere das Video als MP4 für den Chat.",
+        "inLanguage": "de",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Erfordert einen Browser mit WebCodecs-Unterstützung, etwa Chrome oder Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1073,8 +1155,8 @@
   "/de/email-video-compressor/": {
     "status": 200,
     "lang": "de",
-    "title": "Videokompressor für E-Mail",
-    "description": "Wähle eine Zielgröße für Gmail, Yahoo, Proton oder Outlook. Hänge die fertige MP4 an deine Nachricht an.",
+    "title": "Videokompressor für E-Mail | EZ Video Compressor",
+    "description": "Verkleinere Videos für Gmail, Yahoo, Proton oder Outlook. Lass bei der Zielgröße Platz für die E-Mail-Kodierung und hänge die fertige MP4 an.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/de/email-video-compressor/",
     "alternates": [
@@ -1093,8 +1175,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "de_DE",
       "og:locale:alternate": "it_IT",
-      "og:title": "Videokompressor für E-Mail",
-      "og:description": "Wähle eine Zielgröße für Gmail, Yahoo, Proton oder Outlook. Hänge die fertige MP4 an deine Nachricht an.",
+      "og:title": "Videokompressor für E-Mail | EZ Video Compressor",
+      "og:description": "Verkleinere Videos für Gmail, Yahoo, Proton oder Outlook. Lass bei der Zielgröße Platz für die E-Mail-Kodierung und hänge die fertige MP4 an.",
       "og:url": "https://ezvideocompressor.com/de/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -1102,8 +1184,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Videokompressor für E-Mail",
-      "twitter:description": "Wähle eine Zielgröße für Gmail, Yahoo, Proton oder Outlook. Hänge die fertige MP4 an deine Nachricht an.",
+      "twitter:title": "Videokompressor für E-Mail | EZ Video Compressor",
+      "twitter:description": "Verkleinere Videos für Gmail, Yahoo, Proton oder Outlook. Lass bei der Zielgröße Platz für die E-Mail-Kodierung und hänge die fertige MP4 an.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
     },
@@ -1126,10 +1208,10 @@
       "H3 Warum 24 MB zu viel sein können",
       "H3 Wenn das Limit für die ganze Mail gilt",
       "H2 Häufige Fragen",
-      "H2 Weitere Videowerkzeuge"
+      "H2 Weitere Videowerkzeuge",
+      "H2 Werkzeuge"
     ],
     "links": [
-      "#",
       "#main",
       "/de/",
       "/de/about/",
@@ -1151,6 +1233,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Videokompressor für E-Mail",
+        "url": "https://ezvideocompressor.com/de/email-video-compressor/",
+        "description": "Verkleinere Videos für Gmail, Yahoo, Proton oder Outlook. Lass bei der Zielgröße Platz für die E-Mail-Kodierung und hänge die fertige MP4 an.",
+        "inLanguage": "de",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Erfordert einen Browser mit WebCodecs-Unterstützung, etwa Chrome oder Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1260,14 +1359,20 @@
       "H2 Auf deinem Gerät",
       "H2 Was die Einstellungen bewirken",
       "H2 So wird die Datei am kleinsten",
-      "H2 Grenzen, die du kennen solltest"
+      "H2 Grenzen, die du kennen solltest",
+      "H2 Werkzeuge"
     ],
     "links": [
       "#main",
       "/de/",
       "/de/about/",
+      "/de/compress-mov-to-mp4/",
       "/de/contact/",
+      "/de/discord-video-compressor/",
+      "/de/email-video-compressor/",
       "/de/how-it-works/",
+      "/de/private-video-compressor/",
+      "/de/whatsapp-video-compressor/",
       "/es/how-it-works/",
       "/fr/how-it-works/",
       "/how-it-works/",
@@ -1283,8 +1388,8 @@
   "/de/private-video-compressor/": {
     "status": 200,
     "lang": "de",
-    "title": "Privater Videokompressor",
-    "description": "Verkleinere Kundenaufnahmen oder Familienvideos direkt auf deinem Gerät.",
+    "title": "Privater Videokompressor | EZ Video Compressor",
+    "description": "Verkleinere private Videos direkt auf deinem Gerät, ohne sie hochzuladen. Wähle Qualität oder Zielgröße und speichere die kleinere MP4 aus dem Browser.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/de/private-video-compressor/",
     "alternates": [
@@ -1303,8 +1408,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "de_DE",
       "og:locale:alternate": "it_IT",
-      "og:title": "Privater Videokompressor",
-      "og:description": "Verkleinere Kundenaufnahmen oder Familienvideos direkt auf deinem Gerät.",
+      "og:title": "Privater Videokompressor | EZ Video Compressor",
+      "og:description": "Verkleinere private Videos direkt auf deinem Gerät, ohne sie hochzuladen. Wähle Qualität oder Zielgröße und speichere die kleinere MP4 aus dem Browser.",
       "og:url": "https://ezvideocompressor.com/de/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -1312,8 +1417,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Privater Videokompressor",
-      "twitter:description": "Verkleinere Kundenaufnahmen oder Familienvideos direkt auf deinem Gerät.",
+      "twitter:title": "Privater Videokompressor | EZ Video Compressor",
+      "twitter:description": "Verkleinere private Videos direkt auf deinem Gerät, ohne sie hochzuladen. Wähle Qualität oder Zielgröße und speichere die kleinere MP4 aus dem Browser.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
     },
@@ -1336,10 +1441,10 @@
       "H3 Lokale Verarbeitung",
       "H3 So prüfst du den Datenverkehr",
       "H2 Häufige Fragen",
-      "H2 Weitere Videowerkzeuge"
+      "H2 Weitere Videowerkzeuge",
+      "H2 Werkzeuge"
     ],
     "links": [
-      "#",
       "#main",
       "/de/",
       "/de/about/",
@@ -1361,6 +1466,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Privater Videokompressor",
+        "url": "https://ezvideocompressor.com/de/private-video-compressor/",
+        "description": "Verkleinere private Videos direkt auf deinem Gerät, ohne sie hochzuladen. Wähle Qualität oder Zielgröße und speichere die kleinere MP4 aus dem Browser.",
+        "inLanguage": "de",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Erfordert einen Browser mit WebCodecs-Unterstützung, etwa Chrome oder Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1422,8 +1544,8 @@
   "/de/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "de",
-    "title": "Videokompressor für WhatsApp",
-    "description": "Ziele auf 60 MB für den Chat oder auf 15 MB, wenn du unterwegs Daten sparen willst.",
+    "title": "Videokompressor für WhatsApp | EZ Video Compressor",
+    "description": "Verkleinere ein Video für WhatsApp im Browser. Sende die MP4 im Chat oder als Dokument, wenn du die exportierte Datei in ihrer Qualität erhalten möchtest.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/de/whatsapp-video-compressor/",
     "alternates": [
@@ -1442,8 +1564,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "de_DE",
       "og:locale:alternate": "it_IT",
-      "og:title": "Videokompressor für WhatsApp",
-      "og:description": "Ziele auf 60 MB für den Chat oder auf 15 MB, wenn du unterwegs Daten sparen willst.",
+      "og:title": "Videokompressor für WhatsApp | EZ Video Compressor",
+      "og:description": "Verkleinere ein Video für WhatsApp im Browser. Sende die MP4 im Chat oder als Dokument, wenn du die exportierte Datei in ihrer Qualität erhalten möchtest.",
       "og:url": "https://ezvideocompressor.com/de/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -1451,8 +1573,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Videokompressor für WhatsApp",
-      "twitter:description": "Ziele auf 60 MB für den Chat oder auf 15 MB, wenn du unterwegs Daten sparen willst.",
+      "twitter:title": "Videokompressor für WhatsApp | EZ Video Compressor",
+      "twitter:description": "Verkleinere ein Video für WhatsApp im Browser. Sende die MP4 im Chat oder als Dokument, wenn du die exportierte Datei in ihrer Qualität erhalten möchtest.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: ein kostenloser Online-Videokompressor, der in deinem Browser läuft"
     },
@@ -1475,10 +1597,10 @@
       "H3 Medium oder Dokument?",
       "H3 Weniger hochladen",
       "H2 Häufige Fragen",
-      "H2 Weitere Videowerkzeuge"
+      "H2 Weitere Videowerkzeuge",
+      "H2 Werkzeuge"
     ],
     "links": [
-      "#",
       "#main",
       "/de/",
       "/de/about/",
@@ -1500,6 +1622,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Videokompressor für WhatsApp",
+        "url": "https://ezvideocompressor.com/de/whatsapp-video-compressor/",
+        "description": "Verkleinere ein Video für WhatsApp im Browser. Sende die MP4 im Chat oder als Dokument, wenn du die exportierte Datei in ihrer Qualität erhalten möchtest.",
+        "inLanguage": "de",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Erfordert einen Browser mit WebCodecs-Unterstützung, etwa Chrome oder Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1561,7 +1700,7 @@
   "/discord-video-compressor/": {
     "status": 200,
     "lang": "en",
-    "title": "discord video compressor",
+    "title": "Discord Video Compressor | EZ Video Compressor",
     "description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/discord-video-compressor/",
@@ -1581,7 +1720,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "discord video compressor",
+      "og:title": "Discord Video Compressor | EZ Video Compressor",
       "og:description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
       "og:url": "https://ezvideocompressor.com/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
@@ -1590,7 +1729,7 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "discord video compressor",
+      "twitter:title": "Discord Video Compressor | EZ Video Compressor",
       "twitter:description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
@@ -1618,10 +1757,10 @@
       "H3 An MP4 that Discord plays",
       "H2 Discord video compressor FAQ",
       "H2 Not for Discord?",
-      "H2 Compress video for…"
+      "H2 Compress video for…",
+      "H2 Tools"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/about/",
@@ -1643,6 +1782,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Discord Video Compressor",
+        "url": "https://ezvideocompressor.com/discord-video-compressor/",
+        "description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1726,7 +1882,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Discord video compressor",
+            "name": "Discord Video Compressor",
             "item": "https://ezvideocompressor.com/discord-video-compressor/"
           }
         ]
@@ -1736,8 +1892,8 @@
   "/email-video-compressor/": {
     "status": 200,
     "lang": "en",
-    "title": "Email video compressor",
-    "description": "Choose a size for Gmail, Yahoo, Proton or Outlook. Download the MP4 and attach it to your message.",
+    "title": "Email Video Compressor | EZ Video Compressor",
+    "description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/email-video-compressor/",
     "alternates": [
@@ -1756,8 +1912,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "Email video compressor",
-      "og:description": "Choose a size for Gmail, Yahoo, Proton or Outlook. Download the MP4 and attach it to your message.",
+      "og:title": "Email Video Compressor | EZ Video Compressor",
+      "og:description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
       "og:url": "https://ezvideocompressor.com/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -1765,8 +1921,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Email video compressor",
-      "twitter:description": "Choose a size for Gmail, Yahoo, Proton or Outlook. Download the MP4 and attach it to your message.",
+      "twitter:title": "Email Video Compressor | EZ Video Compressor",
+      "twitter:description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -1780,7 +1936,7 @@
       "it_IT"
     ],
     "headings": [
-      "H1 Email video compressor Fit a video in your email.",
+      "H1 Email Video Compressor Fit a video in your email.",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
@@ -1788,11 +1944,11 @@
       "H2 What to expect.",
       "H3 Leave room for the message",
       "H3 Keep the attachment playable",
-      "H2 Email video compressor FAQ",
-      "H2 Compress video for…"
+      "H2 Email Video Compressor FAQ",
+      "H2 Compress video for…",
+      "H2 Tools"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/about/",
@@ -1814,6 +1970,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Email Video Compressor",
+        "url": "https://ezvideocompressor.com/email-video-compressor/",
+        "description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1865,7 +2038,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Email video compressor",
+            "name": "Email Video Compressor",
             "item": "https://ezvideocompressor.com/email-video-compressor/"
           }
         ]
@@ -1876,7 +2049,7 @@
     "status": 200,
     "lang": "es",
     "title": "Compresor de video gratis online, sin registro ni marca de agua",
-    "description": "Compresor de video online y gratis que funciona en tu navegador: tu video nunca sale de tu dispositivo. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord.",
+    "description": "Comprime MP4, MOV, MKV y WebM gratis en tu navegador. Tu video se queda en tu dispositivo. Elige un tamaño inferior al límite gratuito de Discord de 20 MB.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/es/",
     "alternates": [
@@ -1896,7 +2069,7 @@
       "og:locale": "es_ES",
       "og:locale:alternate": "it_IT",
       "og:title": "Compresor de video gratis online, sin registro ni marca de agua",
-      "og:description": "Compresor de video online y gratis que funciona en tu navegador: tu video nunca sale de tu dispositivo. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord.",
+      "og:description": "Comprime MP4, MOV, MKV y WebM gratis en tu navegador. Tu video se queda en tu dispositivo. Elige un tamaño inferior al límite gratuito de Discord de 20 MB.",
       "og:url": "https://ezvideocompressor.com/es/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -1905,7 +2078,7 @@
       "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
       "twitter:card": "summary_large_image",
       "twitter:title": "Compresor de video gratis online, sin registro ni marca de agua",
-      "twitter:description": "Compresor de video online y gratis que funciona en tu navegador: tu video nunca sale de tu dispositivo. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord.",
+      "twitter:description": "Comprime MP4, MOV, MKV y WebM gratis en tu navegador. Tu video se queda en tu dispositivo. Elige un tamaño inferior al límite gratuito de Discord de 20 MB.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
     },
@@ -1933,10 +2106,10 @@
       "H3 Formatos y dispositivos",
       "H3 Por qué usar EZ Video Compressor",
       "H2 Preguntas frecuentes sobre el compresor de video",
-      "H2 Más herramientas de video"
+      "H2 Más herramientas de video",
+      "H2 Herramientas"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/de/",
@@ -1963,11 +2136,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/es/",
-        "description": "Compresor de video online y gratis que funciona en tu navegador. Reduce videos al tamaño que quieras, como 8 MB para Discord. No se sube nada, sin registro ni marca de agua.",
+        "description": "Comprime MP4, MOV, MKV y WebM gratis en tu navegador. Tu video se queda en tu dispositivo. Elige un tamaño inferior al límite gratuito de Discord de 20 MB.",
         "inLanguage": "es",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "Requiere un navegador compatible con WebCodecs, como Chrome o Edge.",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -2040,7 +2213,7 @@
             "name": "¿Puedo usar este compresor de video para Discord?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Elige «Fijar un tamaño» y escribe un tamaño un poco por debajo de tu límite de subida de Discord, como 19 MB para el límite gratuito de 20 MB, u 8 MB para límites antiguos. El resultado queda en el tamaño que escribiste o un poco por debajo, así que Discord lo aceptará."
+              "text": "Sí. El límite gratuito de Discord es de 20 MB. Prueba con un objetivo de 18 MB y comprueba el tamaño del archivo antes de enviarlo."
             }
           },
           {
@@ -2106,7 +2279,8 @@
       "H2 Por qué lo creamos",
       "H2 Qué lo hace diferente",
       "H2 Cómo funciona",
-      "H2 Escríbenos"
+      "H2 Escríbenos",
+      "H2 Herramientas"
     ],
     "links": [
       "#main",
@@ -2114,23 +2288,30 @@
       "/de/about/",
       "/es/",
       "/es/about/",
+      "/es/compress-mov-to-mp4/",
       "/es/contact/",
+      "/es/discord-video-compressor/",
+      "/es/email-video-compressor/",
       "/es/how-it-works/",
+      "/es/private-video-compressor/",
+      "/es/whatsapp-video-compressor/",
       "/fr/about/",
       "/it/about/",
       "/ja/about/",
       "/ko/about/",
       "/privacy/",
       "/pt/about/",
-      "/terms/"
+      "/terms/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/es/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "es",
-    "title": "Convertir MOV a MP4",
-    "description": "Abre una grabación de iPhone o Mac y guarda una copia H.264 sin subir el original.",
+    "title": "Convertir MOV a MP4 | EZ Video Compressor",
+    "description": "Convierte un MOV compatible de iPhone o Mac en un MP4 H.264 más pequeño. Elige la calidad o el tamaño final en tu navegador, sin subir el original.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/es/compress-mov-to-mp4/",
     "alternates": [
@@ -2149,8 +2330,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "es_ES",
       "og:locale:alternate": "it_IT",
-      "og:title": "Convertir MOV a MP4",
-      "og:description": "Abre una grabación de iPhone o Mac y guarda una copia H.264 sin subir el original.",
+      "og:title": "Convertir MOV a MP4 | EZ Video Compressor",
+      "og:description": "Convierte un MOV compatible de iPhone o Mac en un MP4 H.264 más pequeño. Elige la calidad o el tamaño final en tu navegador, sin subir el original.",
       "og:url": "https://ezvideocompressor.com/es/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -2158,8 +2339,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Convertir MOV a MP4",
-      "twitter:description": "Abre una grabación de iPhone o Mac y guarda una copia H.264 sin subir el original.",
+      "twitter:title": "Convertir MOV a MP4 | EZ Video Compressor",
+      "twitter:description": "Convierte un MOV compatible de iPhone o Mac en un MP4 H.264 más pequeño. Elige la calidad o el tamaño final en tu navegador, sin subir el original.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
     },
@@ -2182,10 +2363,10 @@
       "H3 El códec importa",
       "H3 Calidad o tamaño",
       "H2 Preguntas frecuentes",
-      "H2 Más herramientas de video"
+      "H2 Más herramientas de video",
+      "H2 Herramientas"
     ],
     "links": [
-      "#",
       "#main",
       "/compress-mov-to-mp4/",
       "/de/compress-mov-to-mp4/",
@@ -2207,6 +2388,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Convertir MOV a MP4",
+        "url": "https://ezvideocompressor.com/es/compress-mov-to-mp4/",
+        "description": "Convierte un MOV compatible de iPhone o Mac en un MP4 H.264 más pequeño. Elige la calidad o el tamaño final en tu navegador, sin subir el original.",
+        "inLanguage": "es",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requiere un navegador compatible con WebCodecs, como Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -2314,7 +2512,8 @@
     "headings": [
       "H1 Contacto",
       "H2 Cómo informar de un problema",
-      "H2 Antes de escribir"
+      "H2 Antes de escribir",
+      "H2 Herramientas"
     ],
     "links": [
       "#main",
@@ -2322,8 +2521,13 @@
       "/de/contact/",
       "/es/",
       "/es/about/",
+      "/es/compress-mov-to-mp4/",
       "/es/contact/",
+      "/es/discord-video-compressor/",
+      "/es/email-video-compressor/",
       "/es/how-it-works/",
+      "/es/private-video-compressor/",
+      "/es/whatsapp-video-compressor/",
       "/fr/contact/",
       "/it/contact/",
       "/ja/contact/",
@@ -2331,6 +2535,7 @@
       "/privacy/",
       "/pt/contact/",
       "/terms/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -2338,7 +2543,7 @@
   "/es/discord-video-compressor/": {
     "status": 200,
     "lang": "es",
-    "title": "Compresor de video para Discord",
+    "title": "Compresor de video para Discord | EZ Video Compressor",
     "description": "Ajusta el video al límite de tu cuenta y descarga un MP4 listo para el chat.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/es/discord-video-compressor/",
@@ -2358,7 +2563,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "es_ES",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresor de video para Discord",
+      "og:title": "Compresor de video para Discord | EZ Video Compressor",
       "og:description": "Ajusta el video al límite de tu cuenta y descarga un MP4 listo para el chat.",
       "og:url": "https://ezvideocompressor.com/es/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
@@ -2367,7 +2572,7 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresor de video para Discord",
+      "twitter:title": "Compresor de video para Discord | EZ Video Compressor",
       "twitter:description": "Ajusta el video al límite de tu cuenta y descarga un MP4 listo para el chat.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
@@ -2391,10 +2596,10 @@
       "H3 Deja un margen",
       "H3 Para videos largos",
       "H2 Preguntas frecuentes",
-      "H2 Más herramientas de video"
+      "H2 Más herramientas de video",
+      "H2 Herramientas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/discord-video-compressor/",
       "/discord-video-compressor/",
@@ -2416,6 +2621,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresor de video para Discord",
+        "url": "https://ezvideocompressor.com/es/discord-video-compressor/",
+        "description": "Ajusta el video al límite de tu cuenta y descarga un MP4 listo para el chat.",
+        "inLanguage": "es",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requiere un navegador compatible con WebCodecs, como Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -2477,8 +2699,8 @@
   "/es/email-video-compressor/": {
     "status": 200,
     "lang": "es",
-    "title": "Compresor de video para correo",
-    "description": "Elige un tamaño para Gmail, Yahoo, Proton u Outlook y adjunta el MP4 al mensaje.",
+    "title": "Compresor de video para correo | EZ Video Compressor",
+    "description": "Comprime un video para enviarlo por Gmail, Yahoo, Proton u Outlook. Elige un tamaño que deje margen para la codificación del mensaje y adjunta el MP4.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/es/email-video-compressor/",
     "alternates": [
@@ -2497,8 +2719,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "es_ES",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresor de video para correo",
-      "og:description": "Elige un tamaño para Gmail, Yahoo, Proton u Outlook y adjunta el MP4 al mensaje.",
+      "og:title": "Compresor de video para correo | EZ Video Compressor",
+      "og:description": "Comprime un video para enviarlo por Gmail, Yahoo, Proton u Outlook. Elige un tamaño que deje margen para la codificación del mensaje y adjunta el MP4.",
       "og:url": "https://ezvideocompressor.com/es/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -2506,8 +2728,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresor de video para correo",
-      "twitter:description": "Elige un tamaño para Gmail, Yahoo, Proton u Outlook y adjunta el MP4 al mensaje.",
+      "twitter:title": "Compresor de video para correo | EZ Video Compressor",
+      "twitter:description": "Comprime un video para enviarlo por Gmail, Yahoo, Proton u Outlook. Elige un tamaño que deje margen para la codificación del mensaje y adjunta el MP4.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
     },
@@ -2530,10 +2752,10 @@
       "H3 El mensaje pesa más que el archivo",
       "H3 Si el servidor cuenta el mensaje completo",
       "H2 Preguntas frecuentes",
-      "H2 Más herramientas de video"
+      "H2 Más herramientas de video",
+      "H2 Herramientas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/email-video-compressor/",
       "/email-video-compressor/",
@@ -2555,6 +2777,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresor de video para correo",
+        "url": "https://ezvideocompressor.com/es/email-video-compressor/",
+        "description": "Comprime un video para enviarlo por Gmail, Yahoo, Proton u Outlook. Elige un tamaño que deje margen para la codificación del mensaje y adjunta el MP4.",
+        "inLanguage": "es",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requiere un navegador compatible con WebCodecs, como Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -2664,15 +2903,21 @@
       "H2 En tu dispositivo",
       "H2 Qué hacen los ajustes",
       "H2 Cómo conseguir el archivo más pequeño",
-      "H2 Límites que conviene conocer"
+      "H2 Límites que conviene conocer",
+      "H2 Herramientas"
     ],
     "links": [
       "#main",
       "/de/how-it-works/",
       "/es/",
       "/es/about/",
+      "/es/compress-mov-to-mp4/",
       "/es/contact/",
+      "/es/discord-video-compressor/",
+      "/es/email-video-compressor/",
       "/es/how-it-works/",
+      "/es/private-video-compressor/",
+      "/es/whatsapp-video-compressor/",
       "/fr/how-it-works/",
       "/how-it-works/",
       "/it/how-it-works/",
@@ -2687,8 +2932,8 @@
   "/es/private-video-compressor/": {
     "status": 200,
     "lang": "es",
-    "title": "Compresor de video privado",
-    "description": "Reduce videos familiares o de clientes en tu navegador y guarda la copia en tu dispositivo.",
+    "title": "Compresor de video privado | EZ Video Compressor",
+    "description": "Reduce videos privados en tu dispositivo sin subirlos a un servidor. Elige la calidad o el tamaño que necesitas y descarga el MP4 desde tu navegador.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/es/private-video-compressor/",
     "alternates": [
@@ -2707,8 +2952,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "es_ES",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresor de video privado",
-      "og:description": "Reduce videos familiares o de clientes en tu navegador y guarda la copia en tu dispositivo.",
+      "og:title": "Compresor de video privado | EZ Video Compressor",
+      "og:description": "Reduce videos privados en tu dispositivo sin subirlos a un servidor. Elige la calidad o el tamaño que necesitas y descarga el MP4 desde tu navegador.",
       "og:url": "https://ezvideocompressor.com/es/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -2716,8 +2961,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresor de video privado",
-      "twitter:description": "Reduce videos familiares o de clientes en tu navegador y guarda la copia en tu dispositivo.",
+      "twitter:title": "Compresor de video privado | EZ Video Compressor",
+      "twitter:description": "Reduce videos privados en tu dispositivo sin subirlos a un servidor. Elige la calidad o el tamaño que necesitas y descarga el MP4 desde tu navegador.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
     },
@@ -2740,10 +2985,10 @@
       "H3 Procesamiento local",
       "H3 Cómo comprobarlo",
       "H2 Preguntas frecuentes",
-      "H2 Más herramientas de video"
+      "H2 Más herramientas de video",
+      "H2 Herramientas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/private-video-compressor/",
       "/es/",
@@ -2765,6 +3010,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresor de video privado",
+        "url": "https://ezvideocompressor.com/es/private-video-compressor/",
+        "description": "Reduce videos privados en tu dispositivo sin subirlos a un servidor. Elige la calidad o el tamaño que necesitas y descarga el MP4 desde tu navegador.",
+        "inLanguage": "es",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requiere un navegador compatible con WebCodecs, como Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -2826,8 +3088,8 @@
   "/es/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "es",
-    "title": "Compresor de video para WhatsApp",
-    "description": "Apunta a 60 MB para el chat o a 15 MB si quieres gastar menos datos.",
+    "title": "Compresor de video para WhatsApp | EZ Video Compressor",
+    "description": "Reduce un video para WhatsApp en tu navegador. Elige un MP4 ligero para el chat o envíalo como documento para conservar el archivo tal como lo guardaste.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/es/whatsapp-video-compressor/",
     "alternates": [
@@ -2846,8 +3108,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "es_ES",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresor de video para WhatsApp",
-      "og:description": "Apunta a 60 MB para el chat o a 15 MB si quieres gastar menos datos.",
+      "og:title": "Compresor de video para WhatsApp | EZ Video Compressor",
+      "og:description": "Reduce un video para WhatsApp en tu navegador. Elige un MP4 ligero para el chat o envíalo como documento para conservar el archivo tal como lo guardaste.",
       "og:url": "https://ezvideocompressor.com/es/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -2855,8 +3117,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresor de video para WhatsApp",
-      "twitter:description": "Apunta a 60 MB para el chat o a 15 MB si quieres gastar menos datos.",
+      "twitter:title": "Compresor de video para WhatsApp | EZ Video Compressor",
+      "twitter:description": "Reduce un video para WhatsApp en tu navegador. Elige un MP4 ligero para el chat o envíalo como documento para conservar el archivo tal como lo guardaste.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compresor de video online gratis que funciona en tu navegador"
     },
@@ -2879,10 +3141,10 @@
       "H3 Multimedia o documento",
       "H3 Menos tiempo de subida",
       "H2 Preguntas frecuentes",
-      "H2 Más herramientas de video"
+      "H2 Más herramientas de video",
+      "H2 Herramientas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/whatsapp-video-compressor/",
       "/es/",
@@ -2904,6 +3166,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresor de video para WhatsApp",
+        "url": "https://ezvideocompressor.com/es/whatsapp-video-compressor/",
+        "description": "Reduce un video para WhatsApp en tu navegador. Elige un MP4 ligero para el chat o envíalo como documento para conservar el archivo tal como lo guardaste.",
+        "inLanguage": "es",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requiere un navegador compatible con WebCodecs, como Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -2966,7 +3245,7 @@
     "status": 200,
     "lang": "fr",
     "title": "Compresseur vidéo gratuit en ligne, sans inscription ni filigrane",
-    "description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Votre vidéo ne quitte jamais votre appareil. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord.",
+    "description": "Compressez vos MP4, MOV, MKV et WebM gratuitement dans votre navigateur, sans envoi de fichier. Visez moins de 20 Mo pour un compte Discord gratuit.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/fr/",
     "alternates": [
@@ -2986,7 +3265,7 @@
       "og:locale": "fr_FR",
       "og:locale:alternate": "it_IT",
       "og:title": "Compresseur vidéo gratuit en ligne, sans inscription ni filigrane",
-      "og:description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Votre vidéo ne quitte jamais votre appareil. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord.",
+      "og:description": "Compressez vos MP4, MOV, MKV et WebM gratuitement dans votre navigateur, sans envoi de fichier. Visez moins de 20 Mo pour un compte Discord gratuit.",
       "og:url": "https://ezvideocompressor.com/fr/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -2995,7 +3274,7 @@
       "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
       "twitter:card": "summary_large_image",
       "twitter:title": "Compresseur vidéo gratuit en ligne, sans inscription ni filigrane",
-      "twitter:description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Votre vidéo ne quitte jamais votre appareil. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord.",
+      "twitter:description": "Compressez vos MP4, MOV, MKV et WebM gratuitement dans votre navigateur, sans envoi de fichier. Visez moins de 20 Mo pour un compte Discord gratuit.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
     },
@@ -3023,10 +3302,10 @@
       "H3 Formats et appareils",
       "H3 Pourquoi utiliser EZ Video Compressor",
       "H2 Questions fréquentes sur le compresseur vidéo",
-      "H2 Autres outils vidéo"
+      "H2 Autres outils vidéo",
+      "H2 Outils"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/de/",
@@ -3053,11 +3332,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/fr/",
-        "description": "Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos vidéos à la taille voulue, par exemple 8 Mo pour Discord. Rien n’est envoyé en ligne, sans inscription ni filigrane.",
+        "description": "Compressez vos MP4, MOV, MKV et WebM gratuitement dans votre navigateur, sans envoi de fichier. Visez moins de 20 Mo pour un compte Discord gratuit.",
         "inLanguage": "fr",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "Nécessite un navigateur compatible avec WebCodecs, comme Chrome ou Edge.",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -3130,7 +3409,7 @@
             "name": "Puis-je utiliser ce compresseur vidéo pour Discord ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Oui. Choisissez « Viser une taille » et indiquez une taille juste sous votre limite d’envoi Discord, par exemple 19 Mo pour la limite gratuite de 20 Mo, ou 8 Mo pour les anciennes limites. Le résultat arrive à la taille indiquée ou un peu en dessous, donc Discord l’acceptera."
+              "text": "Oui. Pour un compte gratuit limité à 20 Mo, visez environ 18 Mo. Vérifiez la taille du fichier obtenu avant de le joindre à votre message."
             }
           },
           {
@@ -3196,7 +3475,8 @@
       "H2 Pourquoi nous l’avons créé",
       "H2 Ce qui le rend différent",
       "H2 Comment ça marche",
-      "H2 Nous écrire"
+      "H2 Nous écrire",
+      "H2 Outils"
     ],
     "links": [
       "#main",
@@ -3205,22 +3485,29 @@
       "/es/about/",
       "/fr/",
       "/fr/about/",
+      "/fr/compress-mov-to-mp4/",
       "/fr/contact/",
+      "/fr/discord-video-compressor/",
+      "/fr/email-video-compressor/",
       "/fr/how-it-works/",
+      "/fr/private-video-compressor/",
+      "/fr/whatsapp-video-compressor/",
       "/it/about/",
       "/ja/about/",
       "/ko/about/",
       "/privacy/",
       "/pt/about/",
-      "/terms/"
+      "/terms/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/fr/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "fr",
-    "title": "Convertir un MOV en MP4",
-    "description": "Ouvrez une vidéo d’iPhone ou de Mac et exportez une copie H.264 sans transférer l’original.",
+    "title": "Convertir un MOV en MP4 | EZ Video Compressor",
+    "description": "Convertissez un MOV compatible filmé sur iPhone ou Mac en MP4 H.264 plus léger. Réglez la qualité ou la taille dans le navigateur, sans envoyer la vidéo.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/fr/compress-mov-to-mp4/",
     "alternates": [
@@ -3239,8 +3526,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "fr_FR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Convertir un MOV en MP4",
-      "og:description": "Ouvrez une vidéo d’iPhone ou de Mac et exportez une copie H.264 sans transférer l’original.",
+      "og:title": "Convertir un MOV en MP4 | EZ Video Compressor",
+      "og:description": "Convertissez un MOV compatible filmé sur iPhone ou Mac en MP4 H.264 plus léger. Réglez la qualité ou la taille dans le navigateur, sans envoyer la vidéo.",
       "og:url": "https://ezvideocompressor.com/fr/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -3248,8 +3535,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Convertir un MOV en MP4",
-      "twitter:description": "Ouvrez une vidéo d’iPhone ou de Mac et exportez une copie H.264 sans transférer l’original.",
+      "twitter:title": "Convertir un MOV en MP4 | EZ Video Compressor",
+      "twitter:description": "Convertissez un MOV compatible filmé sur iPhone ou Mac en MP4 H.264 plus léger. Réglez la qualité ou la taille dans le navigateur, sans envoyer la vidéo.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
     },
@@ -3272,10 +3559,10 @@
       "H3 Le format MOV ne dit pas tout",
       "H3 Qualité ou poids précis",
       "H2 Questions fréquentes",
-      "H2 Autres outils vidéo"
+      "H2 Autres outils vidéo",
+      "H2 Outils"
     ],
     "links": [
-      "#",
       "#main",
       "/compress-mov-to-mp4/",
       "/de/compress-mov-to-mp4/",
@@ -3297,6 +3584,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Convertir un MOV en MP4",
+        "url": "https://ezvideocompressor.com/fr/compress-mov-to-mp4/",
+        "description": "Convertissez un MOV compatible filmé sur iPhone ou Mac en MP4 H.264 plus léger. Réglez la qualité ou la taille dans le navigateur, sans envoyer la vidéo.",
+        "inLanguage": "fr",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Nécessite un navigateur compatible avec WebCodecs, comme Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -3404,7 +3708,8 @@
     "headings": [
       "H1 Contact",
       "H2 Signaler un problème",
-      "H2 Avant d’écrire"
+      "H2 Avant d’écrire",
+      "H2 Outils"
     ],
     "links": [
       "#main",
@@ -3413,14 +3718,20 @@
       "/es/contact/",
       "/fr/",
       "/fr/about/",
+      "/fr/compress-mov-to-mp4/",
       "/fr/contact/",
+      "/fr/discord-video-compressor/",
+      "/fr/email-video-compressor/",
       "/fr/how-it-works/",
+      "/fr/private-video-compressor/",
+      "/fr/whatsapp-video-compressor/",
       "/it/contact/",
       "/ja/contact/",
       "/ko/contact/",
       "/privacy/",
       "/pt/contact/",
       "/terms/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -3428,7 +3739,7 @@
   "/fr/discord-video-compressor/": {
     "status": 200,
     "lang": "fr",
-    "title": "Compresseur vidéo pour Discord",
+    "title": "Compresseur vidéo pour Discord | EZ Video Compressor",
     "description": "Choisissez la limite de votre compte et récupérez un MP4 prêt à envoyer.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/fr/discord-video-compressor/",
@@ -3448,7 +3759,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "fr_FR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresseur vidéo pour Discord",
+      "og:title": "Compresseur vidéo pour Discord | EZ Video Compressor",
       "og:description": "Choisissez la limite de votre compte et récupérez un MP4 prêt à envoyer.",
       "og:url": "https://ezvideocompressor.com/fr/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
@@ -3457,7 +3768,7 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresseur vidéo pour Discord",
+      "twitter:title": "Compresseur vidéo pour Discord | EZ Video Compressor",
       "twitter:description": "Choisissez la limite de votre compte et récupérez un MP4 prêt à envoyer.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
@@ -3481,10 +3792,10 @@
       "H3 Gardez une marge",
       "H3 Pour les séquences longues",
       "H2 Questions fréquentes",
-      "H2 Autres outils vidéo"
+      "H2 Autres outils vidéo",
+      "H2 Outils"
     ],
     "links": [
-      "#",
       "#main",
       "/de/discord-video-compressor/",
       "/discord-video-compressor/",
@@ -3506,6 +3817,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresseur vidéo pour Discord",
+        "url": "https://ezvideocompressor.com/fr/discord-video-compressor/",
+        "description": "Choisissez la limite de votre compte et récupérez un MP4 prêt à envoyer.",
+        "inLanguage": "fr",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Nécessite un navigateur compatible avec WebCodecs, comme Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -3567,8 +3895,8 @@
   "/fr/email-video-compressor/": {
     "status": 200,
     "lang": "fr",
-    "title": "Compresseur vidéo pour e-mail",
-    "description": "Réglez la taille pour Gmail, Yahoo, Proton ou Outlook, puis joignez le MP4 à votre message.",
+    "title": "Compresseur vidéo pour e-mail | EZ Video Compressor",
+    "description": "Compressez une vidéo pour Gmail, Yahoo, Proton ou Outlook. Prévoyez une marge pour l’encodage du message avant de joindre le MP4 à votre e-mail.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/fr/email-video-compressor/",
     "alternates": [
@@ -3587,8 +3915,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "fr_FR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresseur vidéo pour e-mail",
-      "og:description": "Réglez la taille pour Gmail, Yahoo, Proton ou Outlook, puis joignez le MP4 à votre message.",
+      "og:title": "Compresseur vidéo pour e-mail | EZ Video Compressor",
+      "og:description": "Compressez une vidéo pour Gmail, Yahoo, Proton ou Outlook. Prévoyez une marge pour l’encodage du message avant de joindre le MP4 à votre e-mail.",
       "og:url": "https://ezvideocompressor.com/fr/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -3596,8 +3924,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresseur vidéo pour e-mail",
-      "twitter:description": "Réglez la taille pour Gmail, Yahoo, Proton ou Outlook, puis joignez le MP4 à votre message.",
+      "twitter:title": "Compresseur vidéo pour e-mail | EZ Video Compressor",
+      "twitter:description": "Compressez une vidéo pour Gmail, Yahoo, Proton ou Outlook. Prévoyez une marge pour l’encodage du message avant de joindre le MP4 à votre e-mail.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
     },
@@ -3620,10 +3948,10 @@
       "H3 Pourquoi 24 Mo peuvent dépasser la limite",
       "H3 Si la limite porte sur le message entier",
       "H2 Questions fréquentes",
-      "H2 Autres outils vidéo"
+      "H2 Autres outils vidéo",
+      "H2 Outils"
     ],
     "links": [
-      "#",
       "#main",
       "/de/email-video-compressor/",
       "/email-video-compressor/",
@@ -3645,6 +3973,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresseur vidéo pour e-mail",
+        "url": "https://ezvideocompressor.com/fr/email-video-compressor/",
+        "description": "Compressez une vidéo pour Gmail, Yahoo, Proton ou Outlook. Prévoyez une marge pour l’encodage du message avant de joindre le MP4 à votre e-mail.",
+        "inLanguage": "fr",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Nécessite un navigateur compatible avec WebCodecs, comme Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -3754,7 +4099,8 @@
       "H2 Sur votre appareil",
       "H2 À quoi servent les réglages",
       "H2 Obtenir le fichier le plus léger",
-      "H2 Limites à connaître"
+      "H2 Limites à connaître",
+      "H2 Outils"
     ],
     "links": [
       "#main",
@@ -3762,8 +4108,13 @@
       "/es/how-it-works/",
       "/fr/",
       "/fr/about/",
+      "/fr/compress-mov-to-mp4/",
       "/fr/contact/",
+      "/fr/discord-video-compressor/",
+      "/fr/email-video-compressor/",
       "/fr/how-it-works/",
+      "/fr/private-video-compressor/",
+      "/fr/whatsapp-video-compressor/",
       "/how-it-works/",
       "/it/how-it-works/",
       "/ja/how-it-works/",
@@ -3777,8 +4128,8 @@
   "/fr/private-video-compressor/": {
     "status": 200,
     "lang": "fr",
-    "title": "Compresseur vidéo privé",
-    "description": "Réduisez des vidéos de famille ou des séquences confidentielles directement sur votre appareil.",
+    "title": "Compresseur vidéo privé | EZ Video Compressor",
+    "description": "Réduisez la taille d’une vidéo privée sur votre appareil, sans la transférer. Choisissez la qualité ou la taille cible, puis enregistrez le MP4.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/fr/private-video-compressor/",
     "alternates": [
@@ -3797,8 +4148,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "fr_FR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresseur vidéo privé",
-      "og:description": "Réduisez des vidéos de famille ou des séquences confidentielles directement sur votre appareil.",
+      "og:title": "Compresseur vidéo privé | EZ Video Compressor",
+      "og:description": "Réduisez la taille d’une vidéo privée sur votre appareil, sans la transférer. Choisissez la qualité ou la taille cible, puis enregistrez le MP4.",
       "og:url": "https://ezvideocompressor.com/fr/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -3806,8 +4157,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresseur vidéo privé",
-      "twitter:description": "Réduisez des vidéos de famille ou des séquences confidentielles directement sur votre appareil.",
+      "twitter:title": "Compresseur vidéo privé | EZ Video Compressor",
+      "twitter:description": "Réduisez la taille d’une vidéo privée sur votre appareil, sans la transférer. Choisissez la qualité ou la taille cible, puis enregistrez le MP4.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
     },
@@ -3830,10 +4181,10 @@
       "H3 Traitement local",
       "H3 Vérifiez le trafic réseau",
       "H2 Questions fréquentes",
-      "H2 Autres outils vidéo"
+      "H2 Autres outils vidéo",
+      "H2 Outils"
     ],
     "links": [
-      "#",
       "#main",
       "/de/private-video-compressor/",
       "/es/private-video-compressor/",
@@ -3855,6 +4206,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresseur vidéo privé",
+        "url": "https://ezvideocompressor.com/fr/private-video-compressor/",
+        "description": "Réduisez la taille d’une vidéo privée sur votre appareil, sans la transférer. Choisissez la qualité ou la taille cible, puis enregistrez le MP4.",
+        "inLanguage": "fr",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Nécessite un navigateur compatible avec WebCodecs, comme Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -3916,8 +4284,8 @@
   "/fr/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "fr",
-    "title": "Compresseur vidéo pour WhatsApp",
-    "description": "Visez 60 Mo pour une discussion ou 15 Mo pour économiser des données mobiles.",
+    "title": "Compresseur vidéo pour WhatsApp | EZ Video Compressor",
+    "description": "Compressez une vidéo pour WhatsApp dans votre navigateur. Envoyez le MP4 dans la discussion ou comme document pour conserver le fichier exporté.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/fr/whatsapp-video-compressor/",
     "alternates": [
@@ -3936,8 +4304,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "fr_FR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compresseur vidéo pour WhatsApp",
-      "og:description": "Visez 60 Mo pour une discussion ou 15 Mo pour économiser des données mobiles.",
+      "og:title": "Compresseur vidéo pour WhatsApp | EZ Video Compressor",
+      "og:description": "Compressez une vidéo pour WhatsApp dans votre navigateur. Envoyez le MP4 dans la discussion ou comme document pour conserver le fichier exporté.",
       "og:url": "https://ezvideocompressor.com/fr/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -3945,8 +4313,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compresseur vidéo pour WhatsApp",
-      "twitter:description": "Visez 60 Mo pour une discussion ou 15 Mo pour économiser des données mobiles.",
+      "twitter:title": "Compresseur vidéo pour WhatsApp | EZ Video Compressor",
+      "twitter:description": "Compressez une vidéo pour WhatsApp dans votre navigateur. Envoyez le MP4 dans la discussion ou comme document pour conserver le fichier exporté.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor : un compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur"
     },
@@ -3969,10 +4337,10 @@
       "H3 Média ou document ?",
       "H3 Réduisez le temps d’envoi",
       "H2 Questions fréquentes",
-      "H2 Autres outils vidéo"
+      "H2 Autres outils vidéo",
+      "H2 Outils"
     ],
     "links": [
-      "#",
       "#main",
       "/de/whatsapp-video-compressor/",
       "/es/whatsapp-video-compressor/",
@@ -3994,6 +4362,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compresseur vidéo pour WhatsApp",
+        "url": "https://ezvideocompressor.com/fr/whatsapp-video-compressor/",
+        "description": "Compressez une vidéo pour WhatsApp dans votre navigateur. Envoyez le MP4 dans la discussion ou comme document pour conserver le fichier exporté.",
+        "inLanguage": "fr",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Nécessite un navigateur compatible avec WebCodecs, comme Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -4103,14 +4488,18 @@
       "H2 On your device",
       "H2 What the settings do",
       "H2 Getting the smallest file",
-      "H2 Limits worth knowing"
+      "H2 Limits worth knowing",
+      "H2 Tools"
     ],
     "links": [
       "#main",
       "/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/how-it-works/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/how-it-works/",
       "/fr/how-it-works/",
       "/how-it-works/",
@@ -4118,8 +4507,10 @@
       "/ja/how-it-works/",
       "/ko/how-it-works/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/how-it-works/",
-      "/terms/"
+      "/terms/",
+      "/whatsapp-video-compressor/"
     ],
     "structuredData": []
   },
@@ -4127,7 +4518,7 @@
     "status": 200,
     "lang": "it",
     "title": "Compressore video gratis online, senza registrazione né filigrana",
-    "description": "Compressore video online e gratuito che funziona nel tuo browser: il tuo video non lascia mai il tuo dispositivo. Riduci MP4, MOV, MKV e WebM alla dimensione che vuoi, come 8 MB per Discord.",
+    "description": "Comprimi MP4, MOV, MKV e WebM gratis nel browser. Il video resta sul tuo dispositivo. Per Discord scegli una dimensione sotto il limite gratuito di 20 MB.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/it/",
     "alternates": [
@@ -4147,7 +4538,7 @@
       "og:locale": "it_IT",
       "og:locale:alternate": "ko_KR",
       "og:title": "Compressore video gratis online, senza registrazione né filigrana",
-      "og:description": "Compressore video online e gratuito che funziona nel tuo browser: il tuo video non lascia mai il tuo dispositivo. Riduci MP4, MOV, MKV e WebM alla dimensione che vuoi, come 8 MB per Discord.",
+      "og:description": "Comprimi MP4, MOV, MKV e WebM gratis nel browser. Il video resta sul tuo dispositivo. Per Discord scegli una dimensione sotto il limite gratuito di 20 MB.",
       "og:url": "https://ezvideocompressor.com/it/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -4156,7 +4547,7 @@
       "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
       "twitter:card": "summary_large_image",
       "twitter:title": "Compressore video gratis online, senza registrazione né filigrana",
-      "twitter:description": "Compressore video online e gratuito che funziona nel tuo browser: il tuo video non lascia mai il tuo dispositivo. Riduci MP4, MOV, MKV e WebM alla dimensione che vuoi, come 8 MB per Discord.",
+      "twitter:description": "Comprimi MP4, MOV, MKV e WebM gratis nel browser. Il video resta sul tuo dispositivo. Per Discord scegli una dimensione sotto il limite gratuito di 20 MB.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
     },
@@ -4184,10 +4575,10 @@
       "H3 Formati e dispositivi",
       "H3 Perché usare EZ Video Compressor",
       "H2 Domande frequenti sul compressore video",
-      "H2 Altri strumenti per i video"
+      "H2 Altri strumenti per i video",
+      "H2 Strumenti"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/de/",
@@ -4214,11 +4605,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/it/",
-        "description": "Compressore video online e gratuito che funziona nel tuo browser. Riduci i video alla dimensione che vuoi, come 8 MB per Discord. Non si carica nulla, senza registrazione né filigrana.",
+        "description": "Comprimi MP4, MOV, MKV e WebM gratis nel browser. Il video resta sul tuo dispositivo. Per Discord scegli una dimensione sotto il limite gratuito di 20 MB.",
         "inLanguage": "it",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "Richiede un browser compatibile con WebCodecs, come Chrome o Edge.",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -4291,7 +4682,7 @@
             "name": "Posso usare questo compressore video per Discord?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sì. Scegli «Imposta una dimensione» e scrivi una dimensione appena sotto il tuo limite di caricamento su Discord, come 19 MB per il limite gratuito di 20 MB, o 8 MB per i vecchi limiti. Il risultato arriva alla dimensione che hai scritto o poco sotto, quindi Discord lo accetterà."
+              "text": "Sì. Per il limite gratuito di Discord di 20 MB, prova con un obiettivo di 18 MB. Controlla le dimensioni del file esportato prima di inviarlo."
             }
           },
           {
@@ -4357,7 +4748,8 @@
       "H2 Perché l’abbiamo creato",
       "H2 Cosa lo rende diverso",
       "H2 Come funziona",
-      "H2 Scrivici"
+      "H2 Scrivici",
+      "H2 Strumenti"
     ],
     "links": [
       "#main",
@@ -4367,21 +4759,28 @@
       "/fr/about/",
       "/it/",
       "/it/about/",
+      "/it/compress-mov-to-mp4/",
       "/it/contact/",
+      "/it/discord-video-compressor/",
+      "/it/email-video-compressor/",
       "/it/how-it-works/",
+      "/it/private-video-compressor/",
+      "/it/whatsapp-video-compressor/",
       "/ja/about/",
       "/ko/about/",
       "/privacy/",
       "/pt/about/",
-      "/terms/"
+      "/terms/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/it/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "it",
-    "title": "Convertire MOV in MP4",
-    "description": "Apri una registrazione di iPhone o Mac e salva una copia H.264 senza caricare l’originale.",
+    "title": "Convertire MOV in MP4 | EZ Video Compressor",
+    "description": "Converti un MOV compatibile di iPhone o Mac in un MP4 H.264 più leggero. Scegli la qualità o le dimensioni nel browser, senza caricare il video.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/it/compress-mov-to-mp4/",
     "alternates": [
@@ -4400,8 +4799,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "it_IT",
       "og:locale:alternate": "ko_KR",
-      "og:title": "Convertire MOV in MP4",
-      "og:description": "Apri una registrazione di iPhone o Mac e salva una copia H.264 senza caricare l’originale.",
+      "og:title": "Convertire MOV in MP4 | EZ Video Compressor",
+      "og:description": "Converti un MOV compatibile di iPhone o Mac in un MP4 H.264 più leggero. Scegli la qualità o le dimensioni nel browser, senza caricare il video.",
       "og:url": "https://ezvideocompressor.com/it/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -4409,8 +4808,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Convertire MOV in MP4",
-      "twitter:description": "Apri una registrazione di iPhone o Mac e salva una copia H.264 senza caricare l’originale.",
+      "twitter:title": "Convertire MOV in MP4 | EZ Video Compressor",
+      "twitter:description": "Converti un MOV compatibile di iPhone o Mac in un MP4 H.264 più leggero. Scegli la qualità o le dimensioni nel browser, senza caricare il video.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
     },
@@ -4433,10 +4832,10 @@
       "H3 Conta il codec",
       "H3 Qualità o dimensione",
       "H2 Domande frequenti",
-      "H2 Altri strumenti per i video"
+      "H2 Altri strumenti per i video",
+      "H2 Strumenti"
     ],
     "links": [
-      "#",
       "#main",
       "/compress-mov-to-mp4/",
       "/de/compress-mov-to-mp4/",
@@ -4458,6 +4857,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Convertire MOV in MP4",
+        "url": "https://ezvideocompressor.com/it/compress-mov-to-mp4/",
+        "description": "Converti un MOV compatibile di iPhone o Mac in un MP4 H.264 più leggero. Scegli la qualità o le dimensioni nel browser, senza caricare il video.",
+        "inLanguage": "it",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Richiede un browser compatibile con WebCodecs, come Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -4565,7 +4981,8 @@
     "headings": [
       "H1 Contatti",
       "H2 Segnalare un problema",
-      "H2 Prima di scrivere"
+      "H2 Prima di scrivere",
+      "H2 Strumenti"
     ],
     "links": [
       "#main",
@@ -4575,13 +4992,19 @@
       "/fr/contact/",
       "/it/",
       "/it/about/",
+      "/it/compress-mov-to-mp4/",
       "/it/contact/",
+      "/it/discord-video-compressor/",
+      "/it/email-video-compressor/",
       "/it/how-it-works/",
+      "/it/private-video-compressor/",
+      "/it/whatsapp-video-compressor/",
       "/ja/contact/",
       "/ko/contact/",
       "/privacy/",
       "/pt/contact/",
       "/terms/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -4589,7 +5012,7 @@
   "/it/discord-video-compressor/": {
     "status": 200,
     "lang": "it",
-    "title": "Compressore video per Discord",
+    "title": "Compressore video per Discord | EZ Video Compressor",
     "description": "Scegli il limite del tuo account e scarica un MP4 da inviare in chat.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/it/discord-video-compressor/",
@@ -4609,7 +5032,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "it_IT",
       "og:locale:alternate": "ko_KR",
-      "og:title": "Compressore video per Discord",
+      "og:title": "Compressore video per Discord | EZ Video Compressor",
       "og:description": "Scegli il limite del tuo account e scarica un MP4 da inviare in chat.",
       "og:url": "https://ezvideocompressor.com/it/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
@@ -4618,7 +5041,7 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressore video per Discord",
+      "twitter:title": "Compressore video per Discord | EZ Video Compressor",
       "twitter:description": "Scegli il limite del tuo account e scarica un MP4 da inviare in chat.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
@@ -4642,10 +5065,10 @@
       "H3 Lascia un margine",
       "H3 Se il video è lungo",
       "H2 Domande frequenti",
-      "H2 Altri strumenti per i video"
+      "H2 Altri strumenti per i video",
+      "H2 Strumenti"
     ],
     "links": [
-      "#",
       "#main",
       "/de/discord-video-compressor/",
       "/discord-video-compressor/",
@@ -4667,6 +5090,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressore video per Discord",
+        "url": "https://ezvideocompressor.com/it/discord-video-compressor/",
+        "description": "Scegli il limite del tuo account e scarica un MP4 da inviare in chat.",
+        "inLanguage": "it",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Richiede un browser compatibile con WebCodecs, come Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -4728,8 +5168,8 @@
   "/it/email-video-compressor/": {
     "status": 200,
     "lang": "it",
-    "title": "Compressore video per email",
-    "description": "Scegli una dimensione per Gmail, Yahoo, Proton o Outlook, poi allega il file MP4 al messaggio.",
+    "title": "Compressore video per email | EZ Video Compressor",
+    "description": "Comprimi un video per Gmail, Yahoo, Proton o Outlook. Lascia spazio per la codifica del messaggio quando scegli le dimensioni, poi allega il file MP4.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/it/email-video-compressor/",
     "alternates": [
@@ -4748,8 +5188,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "it_IT",
       "og:locale:alternate": "ko_KR",
-      "og:title": "Compressore video per email",
-      "og:description": "Scegli una dimensione per Gmail, Yahoo, Proton o Outlook, poi allega il file MP4 al messaggio.",
+      "og:title": "Compressore video per email | EZ Video Compressor",
+      "og:description": "Comprimi un video per Gmail, Yahoo, Proton o Outlook. Lascia spazio per la codifica del messaggio quando scegli le dimensioni, poi allega il file MP4.",
       "og:url": "https://ezvideocompressor.com/it/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -4757,8 +5197,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressore video per email",
-      "twitter:description": "Scegli una dimensione per Gmail, Yahoo, Proton o Outlook, poi allega il file MP4 al messaggio.",
+      "twitter:title": "Compressore video per email | EZ Video Compressor",
+      "twitter:description": "Comprimi un video per Gmail, Yahoo, Proton o Outlook. Lascia spazio per la codifica del messaggio quando scegli le dimensioni, poi allega il file MP4.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
     },
@@ -4781,10 +5221,10 @@
       "H3 Anche 24 MB possono essere troppi",
       "H3 Se conta il messaggio completo",
       "H2 Domande frequenti",
-      "H2 Altri strumenti per i video"
+      "H2 Altri strumenti per i video",
+      "H2 Strumenti"
     ],
     "links": [
-      "#",
       "#main",
       "/de/email-video-compressor/",
       "/email-video-compressor/",
@@ -4806,6 +5246,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressore video per email",
+        "url": "https://ezvideocompressor.com/it/email-video-compressor/",
+        "description": "Comprimi un video per Gmail, Yahoo, Proton o Outlook. Lascia spazio per la codifica del messaggio quando scegli le dimensioni, poi allega il file MP4.",
+        "inLanguage": "it",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Richiede un browser compatibile con WebCodecs, come Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -4915,7 +5372,8 @@
       "H2 Sul tuo dispositivo",
       "H2 Cosa fanno le impostazioni",
       "H2 Come ottenere il file più piccolo",
-      "H2 Limiti da conoscere"
+      "H2 Limiti da conoscere",
+      "H2 Strumenti"
     ],
     "links": [
       "#main",
@@ -4925,8 +5383,13 @@
       "/how-it-works/",
       "/it/",
       "/it/about/",
+      "/it/compress-mov-to-mp4/",
       "/it/contact/",
+      "/it/discord-video-compressor/",
+      "/it/email-video-compressor/",
       "/it/how-it-works/",
+      "/it/private-video-compressor/",
+      "/it/whatsapp-video-compressor/",
       "/ja/how-it-works/",
       "/ko/how-it-works/",
       "/privacy/",
@@ -4938,8 +5401,8 @@
   "/it/private-video-compressor/": {
     "status": 200,
     "lang": "it",
-    "title": "Compressore video privato",
-    "description": "Riduci filmati di famiglia o riprese riservate dei clienti direttamente sul dispositivo.",
+    "title": "Compressore video privato | EZ Video Compressor",
+    "description": "Riduci le dimensioni dei video privati sul tuo dispositivo, senza caricarli online. Scegli la qualità o le dimensioni desiderate e salva il file MP4.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/it/private-video-compressor/",
     "alternates": [
@@ -4958,8 +5421,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "it_IT",
       "og:locale:alternate": "ko_KR",
-      "og:title": "Compressore video privato",
-      "og:description": "Riduci filmati di famiglia o riprese riservate dei clienti direttamente sul dispositivo.",
+      "og:title": "Compressore video privato | EZ Video Compressor",
+      "og:description": "Riduci le dimensioni dei video privati sul tuo dispositivo, senza caricarli online. Scegli la qualità o le dimensioni desiderate e salva il file MP4.",
       "og:url": "https://ezvideocompressor.com/it/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -4967,8 +5430,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressore video privato",
-      "twitter:description": "Riduci filmati di famiglia o riprese riservate dei clienti direttamente sul dispositivo.",
+      "twitter:title": "Compressore video privato | EZ Video Compressor",
+      "twitter:description": "Riduci le dimensioni dei video privati sul tuo dispositivo, senza caricarli online. Scegli la qualità o le dimensioni desiderate e salva il file MP4.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
     },
@@ -4991,10 +5454,10 @@
       "H3 Elaborazione locale",
       "H3 Come verificare il traffico",
       "H2 Domande frequenti",
-      "H2 Altri strumenti per i video"
+      "H2 Altri strumenti per i video",
+      "H2 Strumenti"
     ],
     "links": [
-      "#",
       "#main",
       "/de/private-video-compressor/",
       "/es/private-video-compressor/",
@@ -5016,6 +5479,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressore video privato",
+        "url": "https://ezvideocompressor.com/it/private-video-compressor/",
+        "description": "Riduci le dimensioni dei video privati sul tuo dispositivo, senza caricarli online. Scegli la qualità o le dimensioni desiderate e salva il file MP4.",
+        "inLanguage": "it",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Richiede un browser compatibile con WebCodecs, come Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -5077,8 +5557,8 @@
   "/it/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "it",
-    "title": "Compressore video per WhatsApp",
-    "description": "Punta a 60 MB per la chat o a 15 MB per consumare meno dati mobili.",
+    "title": "Compressore video per WhatsApp | EZ Video Compressor",
+    "description": "Comprimi un video per WhatsApp nel browser. Invia il file MP4 in chat oppure allegalo come documento per conservare la qualità del video esportato.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/it/whatsapp-video-compressor/",
     "alternates": [
@@ -5097,8 +5577,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "it_IT",
       "og:locale:alternate": "ko_KR",
-      "og:title": "Compressore video per WhatsApp",
-      "og:description": "Punta a 60 MB per la chat o a 15 MB per consumare meno dati mobili.",
+      "og:title": "Compressore video per WhatsApp | EZ Video Compressor",
+      "og:description": "Comprimi un video per WhatsApp nel browser. Invia il file MP4 in chat oppure allegalo come documento per conservare la qualità del video esportato.",
       "og:url": "https://ezvideocompressor.com/it/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -5106,8 +5586,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressore video per WhatsApp",
-      "twitter:description": "Punta a 60 MB per la chat o a 15 MB per consumare meno dati mobili.",
+      "twitter:title": "Compressore video per WhatsApp | EZ Video Compressor",
+      "twitter:description": "Comprimi un video per WhatsApp nel browser. Invia il file MP4 in chat oppure allegalo come documento per conservare la qualità del video esportato.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: un compressore video online gratuito che funziona nel tuo browser"
     },
@@ -5130,10 +5610,10 @@
       "H3 Video o documento?",
       "H3 Riduci i tempi di invio",
       "H2 Domande frequenti",
-      "H2 Altri strumenti per i video"
+      "H2 Altri strumenti per i video",
+      "H2 Strumenti"
     ],
     "links": [
-      "#",
       "#main",
       "/de/whatsapp-video-compressor/",
       "/es/whatsapp-video-compressor/",
@@ -5155,6 +5635,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressore video per WhatsApp",
+        "url": "https://ezvideocompressor.com/it/whatsapp-video-compressor/",
+        "description": "Comprimi un video per WhatsApp nel browser. Invia il file MP4 in chat oppure allegalo come documento per conservare la qualità del video esportato.",
+        "inLanguage": "it",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Richiede un browser compatibile con WebCodecs, come Chrome o Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -5217,7 +5714,7 @@
     "status": 200,
     "lang": "ja",
     "title": "動画圧縮ツール｜無料・オンライン・登録不要・透かしなし",
-    "description": "ブラウザで使える無料のオンライン動画圧縮ツール。動画が端末の外に出ることはありません。MP4、MOV、MKV、WebMを好きなサイズに。Discord向けの8MBにも。",
+    "description": "MP4、MOV、MKV、WebMをブラウザ内で無料圧縮。動画をアップロードせず、端末上でファイルサイズを指定できます。Discordの無料アカウントで送るなら、上限の20 MBより少し小さめに設定しましょう。",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ja/",
     "alternates": [
@@ -5237,7 +5734,7 @@
       "og:locale": "ja_JP",
       "og:locale:alternate": "it_IT",
       "og:title": "動画圧縮ツール｜無料・オンライン・登録不要・透かしなし",
-      "og:description": "ブラウザで使える無料のオンライン動画圧縮ツール。動画が端末の外に出ることはありません。MP4、MOV、MKV、WebMを好きなサイズに。Discord向けの8MBにも。",
+      "og:description": "MP4、MOV、MKV、WebMをブラウザ内で無料圧縮。動画をアップロードせず、端末上でファイルサイズを指定できます。Discordの無料アカウントで送るなら、上限の20 MBより少し小さめに設定しましょう。",
       "og:url": "https://ezvideocompressor.com/ja/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -5246,7 +5743,7 @@
       "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
       "twitter:card": "summary_large_image",
       "twitter:title": "動画圧縮ツール｜無料・オンライン・登録不要・透かしなし",
-      "twitter:description": "ブラウザで使える無料のオンライン動画圧縮ツール。動画が端末の外に出ることはありません。MP4、MOV、MKV、WebMを好きなサイズに。Discord向けの8MBにも。",
+      "twitter:description": "MP4、MOV、MKV、WebMをブラウザ内で無料圧縮。動画をアップロードせず、端末上でファイルサイズを指定できます。Discordの無料アカウントで送るなら、上限の20 MBより少し小さめに設定しましょう。",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
     },
@@ -5274,10 +5771,10 @@
       "H3 対応形式と端末",
       "H3 EZ Video Compressorを選ぶ理由",
       "H2 動画圧縮のよくある質問",
-      "H2 用途別の動画圧縮ツール"
+      "H2 用途別の動画圧縮ツール",
+      "H2 ツール"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/de/",
@@ -5304,11 +5801,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/ja/",
-        "description": "ブラウザで使える無料のオンライン動画圧縮ツール。Discord向けの8MBなど、動画を好きなサイズに圧縮できます。アップロードも登録も不要で、透かしも入りません。",
+        "description": "MP4、MOV、MKV、WebMをブラウザ内で無料圧縮。動画をアップロードせず、端末上でファイルサイズを指定できます。Discordの無料アカウントで送るなら、上限の20 MBより少し小さめに設定しましょう。",
         "inLanguage": "ja",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "ChromeやEdgeなど、WebCodecsに対応したブラウザが必要です。",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -5381,7 +5878,7 @@
             "name": "Discord用に使えますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい。「ファイルサイズを指定」を選び、Discordのアップロード上限より少し小さいサイズを入力してください。無料の上限20MBなら19MB、古い上限に合わせるなら8MBが目安です。結果は入力したサイズちょうどか少し下になるので、Discordで受け付けられます。"
+              "text": "はい。無料アカウントの上限は20 MBなので、18 MBを目安に圧縮してみてください。送信前に、書き出したファイルのサイズを確認しましょう。"
             }
           },
           {
@@ -5447,7 +5944,8 @@
       "H2 作った理由",
       "H2 ほかとの違い",
       "H2 仕組み",
-      "H2 ご連絡はこちら"
+      "H2 ご連絡はこちら",
+      "H2 ツール"
     ],
     "links": [
       "#main",
@@ -5458,20 +5956,27 @@
       "/it/about/",
       "/ja/",
       "/ja/about/",
+      "/ja/compress-mov-to-mp4/",
       "/ja/contact/",
+      "/ja/discord-video-compressor/",
+      "/ja/email-video-compressor/",
       "/ja/how-it-works/",
+      "/ja/private-video-compressor/",
+      "/ja/whatsapp-video-compressor/",
       "/ko/about/",
       "/privacy/",
       "/pt/about/",
-      "/terms/"
+      "/terms/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/ja/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "ja",
-    "title": "MOV を MP4 に圧縮・変換",
-    "description": "iPhone や Mac の録画を開き、アップロードせずに H.264 の MP4 として保存します。",
+    "title": "MOV を MP4 に圧縮・変換 | EZ Video Compressor",
+    "description": "iPhoneやMacで撮影した対応形式のMOVを、ブラウザ上で小さなH.264のMP4に変換できます。画質や目標サイズを選べるので、元の動画をアップロードせずに共有用のファイルを作れます。",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ja/compress-mov-to-mp4/",
     "alternates": [
@@ -5490,8 +5995,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ja_JP",
       "og:locale:alternate": "it_IT",
-      "og:title": "MOV を MP4 に圧縮・変換",
-      "og:description": "iPhone や Mac の録画を開き、アップロードせずに H.264 の MP4 として保存します。",
+      "og:title": "MOV を MP4 に圧縮・変換 | EZ Video Compressor",
+      "og:description": "iPhoneやMacで撮影した対応形式のMOVを、ブラウザ上で小さなH.264のMP4に変換できます。画質や目標サイズを選べるので、元の動画をアップロードせずに共有用のファイルを作れます。",
       "og:url": "https://ezvideocompressor.com/ja/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -5499,8 +6004,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
       "twitter:card": "summary_large_image",
-      "twitter:title": "MOV を MP4 に圧縮・変換",
-      "twitter:description": "iPhone や Mac の録画を開き、アップロードせずに H.264 の MP4 として保存します。",
+      "twitter:title": "MOV を MP4 に圧縮・変換 | EZ Video Compressor",
+      "twitter:description": "iPhoneやMacで撮影した対応形式のMOVを、ブラウザ上で小さなH.264のMP4に変換できます。画質や目標サイズを選べるので、元の動画をアップロードせずに共有用のファイルを作れます。",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
     },
@@ -5523,10 +6028,10 @@
       "H3 拡張子だけでは判断できません",
       "H3 画質とサイズの選び方",
       "H2 よくある質問",
-      "H2 用途別の動画圧縮ツール"
+      "H2 用途別の動画圧縮ツール",
+      "H2 ツール"
     ],
     "links": [
-      "#",
       "#main",
       "/compress-mov-to-mp4/",
       "/de/compress-mov-to-mp4/",
@@ -5548,6 +6053,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MOV を MP4 に圧縮・変換",
+        "url": "https://ezvideocompressor.com/ja/compress-mov-to-mp4/",
+        "description": "iPhoneやMacで撮影した対応形式のMOVを、ブラウザ上で小さなH.264のMP4に変換できます。画質や目標サイズを選べるので、元の動画をアップロードせずに共有用のファイルを作れます。",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "ChromeやEdgeなど、WebCodecsに対応したブラウザが必要です。",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -5655,7 +6177,8 @@
     "headings": [
       "H1 お問い合わせ",
       "H2 不具合の報告",
-      "H2 お問い合わせの前に"
+      "H2 お問い合わせの前に",
+      "H2 ツール"
     ],
     "links": [
       "#main",
@@ -5666,12 +6189,18 @@
       "/it/contact/",
       "/ja/",
       "/ja/about/",
+      "/ja/compress-mov-to-mp4/",
       "/ja/contact/",
+      "/ja/discord-video-compressor/",
+      "/ja/email-video-compressor/",
       "/ja/how-it-works/",
+      "/ja/private-video-compressor/",
+      "/ja/whatsapp-video-compressor/",
       "/ko/contact/",
       "/privacy/",
       "/pt/contact/",
       "/terms/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -5679,8 +6208,8 @@
   "/ja/discord-video-compressor/": {
     "status": 200,
     "lang": "ja",
-    "title": "Discord 用動画圧縮",
-    "description": "アカウントの送信上限に合わせて圧縮し、Discord に添付できる MP4 を保存します。",
+    "title": "Discord 用動画圧縮 | EZ Video Compressor",
+    "description": "Discordの無料アカウントで送れる動画は1ファイル20 MBまで。ブラウザ内で目標サイズを設定して圧縮し、完成したMP4をチャットに添付できます。",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ja/discord-video-compressor/",
     "alternates": [
@@ -5699,8 +6228,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ja_JP",
       "og:locale:alternate": "it_IT",
-      "og:title": "Discord 用動画圧縮",
-      "og:description": "アカウントの送信上限に合わせて圧縮し、Discord に添付できる MP4 を保存します。",
+      "og:title": "Discord 用動画圧縮 | EZ Video Compressor",
+      "og:description": "Discordの無料アカウントで送れる動画は1ファイル20 MBまで。ブラウザ内で目標サイズを設定して圧縮し、完成したMP4をチャットに添付できます。",
       "og:url": "https://ezvideocompressor.com/ja/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -5708,8 +6237,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Discord 用動画圧縮",
-      "twitter:description": "アカウントの送信上限に合わせて圧縮し、Discord に添付できる MP4 を保存します。",
+      "twitter:title": "Discord 用動画圧縮 | EZ Video Compressor",
+      "twitter:description": "Discordの無料アカウントで送れる動画は1ファイル20 MBまで。ブラウザ内で目標サイズを設定して圧縮し、完成したMP4をチャットに添付できます。",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
     },
@@ -5732,10 +6261,10 @@
       "H3 上限に少し余裕を持たせる",
       "H3 長い動画を送るとき",
       "H2 よくある質問",
-      "H2 用途別の動画圧縮ツール"
+      "H2 用途別の動画圧縮ツール",
+      "H2 ツール"
     ],
     "links": [
-      "#",
       "#main",
       "/de/discord-video-compressor/",
       "/discord-video-compressor/",
@@ -5757,6 +6286,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Discord 用動画圧縮",
+        "url": "https://ezvideocompressor.com/ja/discord-video-compressor/",
+        "description": "Discordの無料アカウントで送れる動画は1ファイル20 MBまで。ブラウザ内で目標サイズを設定して圧縮し、完成したMP4をチャットに添付できます。",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "ChromeやEdgeなど、WebCodecsに対応したブラウザが必要です。",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -5818,8 +6364,8 @@
   "/ja/email-video-compressor/": {
     "status": 200,
     "lang": "ja",
-    "title": "メール添付用の動画圧縮",
-    "description": "Gmail、Yahoo、Proton、Outlook に合わせて目標サイズを選び、完成した MP4 をメールに添付します。",
+    "title": "メール添付用の動画圧縮 | EZ Video Compressor",
+    "description": "Gmail、Yahoo、Proton、Outlookで動画を添付したいときに、ブラウザ内でMP4を圧縮できます。メールのエンコードで増える容量を見込んで目標サイズを選び、保存したファイルを添付しましょう。",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ja/email-video-compressor/",
     "alternates": [
@@ -5838,8 +6384,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ja_JP",
       "og:locale:alternate": "it_IT",
-      "og:title": "メール添付用の動画圧縮",
-      "og:description": "Gmail、Yahoo、Proton、Outlook に合わせて目標サイズを選び、完成した MP4 をメールに添付します。",
+      "og:title": "メール添付用の動画圧縮 | EZ Video Compressor",
+      "og:description": "Gmail、Yahoo、Proton、Outlookで動画を添付したいときに、ブラウザ内でMP4を圧縮できます。メールのエンコードで増える容量を見込んで目標サイズを選び、保存したファイルを添付しましょう。",
       "og:url": "https://ezvideocompressor.com/ja/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -5847,8 +6393,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
       "twitter:card": "summary_large_image",
-      "twitter:title": "メール添付用の動画圧縮",
-      "twitter:description": "Gmail、Yahoo、Proton、Outlook に合わせて目標サイズを選び、完成した MP4 をメールに添付します。",
+      "twitter:title": "メール添付用の動画圧縮 | EZ Video Compressor",
+      "twitter:description": "Gmail、Yahoo、Proton、Outlookで動画を添付したいときに、ブラウザ内でMP4を圧縮できます。メールのエンコードで増える容量を見込んで目標サイズを選び、保存したファイルを添付しましょう。",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
     },
@@ -5871,10 +6417,10 @@
       "H3 24 MB でも送れない理由",
       "H3 メール全体に上限がある場合",
       "H2 よくある質問",
-      "H2 用途別の動画圧縮ツール"
+      "H2 用途別の動画圧縮ツール",
+      "H2 ツール"
     ],
     "links": [
-      "#",
       "#main",
       "/de/email-video-compressor/",
       "/email-video-compressor/",
@@ -5896,6 +6442,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "メール添付用の動画圧縮",
+        "url": "https://ezvideocompressor.com/ja/email-video-compressor/",
+        "description": "Gmail、Yahoo、Proton、Outlookで動画を添付したいときに、ブラウザ内でMP4を圧縮できます。メールのエンコードで増える容量を見込んで目標サイズを選び、保存したファイルを添付しましょう。",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "ChromeやEdgeなど、WebCodecsに対応したブラウザが必要です。",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -6005,7 +6568,8 @@
       "H2 端末の中で完結",
       "H2 設定の働き",
       "H2 最も小さいファイルにするには",
-      "H2 知っておきたい制限"
+      "H2 知っておきたい制限",
+      "H2 ツール"
     ],
     "links": [
       "#main",
@@ -6016,8 +6580,13 @@
       "/it/how-it-works/",
       "/ja/",
       "/ja/about/",
+      "/ja/compress-mov-to-mp4/",
       "/ja/contact/",
+      "/ja/discord-video-compressor/",
+      "/ja/email-video-compressor/",
       "/ja/how-it-works/",
+      "/ja/private-video-compressor/",
+      "/ja/whatsapp-video-compressor/",
       "/ko/how-it-works/",
       "/privacy/",
       "/pt/how-it-works/",
@@ -6028,8 +6597,8 @@
   "/ja/private-video-compressor/": {
     "status": 200,
     "lang": "ja",
-    "title": "アップロード不要の動画圧縮",
-    "description": "家族の動画や取引先の非公開映像を、外部に送らずブラウザで小さくできます。",
+    "title": "アップロード不要の動画圧縮 | EZ Video Compressor",
+    "description": "仕事や家族の動画をサーバーに送らず、端末内で圧縮できます。画質を選ぶか目標のファイルサイズを指定して、共有したい動画だけを小さなMP4として保存できます。",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ja/private-video-compressor/",
     "alternates": [
@@ -6048,8 +6617,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ja_JP",
       "og:locale:alternate": "it_IT",
-      "og:title": "アップロード不要の動画圧縮",
-      "og:description": "家族の動画や取引先の非公開映像を、外部に送らずブラウザで小さくできます。",
+      "og:title": "アップロード不要の動画圧縮 | EZ Video Compressor",
+      "og:description": "仕事や家族の動画をサーバーに送らず、端末内で圧縮できます。画質を選ぶか目標のファイルサイズを指定して、共有したい動画だけを小さなMP4として保存できます。",
       "og:url": "https://ezvideocompressor.com/ja/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -6057,8 +6626,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
       "twitter:card": "summary_large_image",
-      "twitter:title": "アップロード不要の動画圧縮",
-      "twitter:description": "家族の動画や取引先の非公開映像を、外部に送らずブラウザで小さくできます。",
+      "twitter:title": "アップロード不要の動画圧縮 | EZ Video Compressor",
+      "twitter:description": "仕事や家族の動画をサーバーに送らず、端末内で圧縮できます。画質を選ぶか目標のファイルサイズを指定して、共有したい動画だけを小さなMP4として保存できます。",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
     },
@@ -6081,10 +6650,10 @@
       "H3 映像データの処理場所",
       "H3 通信内容を確かめるには",
       "H2 よくある質問",
-      "H2 用途別の動画圧縮ツール"
+      "H2 用途別の動画圧縮ツール",
+      "H2 ツール"
     ],
     "links": [
-      "#",
       "#main",
       "/de/private-video-compressor/",
       "/es/private-video-compressor/",
@@ -6106,6 +6675,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "アップロード不要の動画圧縮",
+        "url": "https://ezvideocompressor.com/ja/private-video-compressor/",
+        "description": "仕事や家族の動画をサーバーに送らず、端末内で圧縮できます。画質を選ぶか目標のファイルサイズを指定して、共有したい動画だけを小さなMP4として保存できます。",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "ChromeやEdgeなど、WebCodecsに対応したブラウザが必要です。",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -6167,8 +6753,8 @@
   "/ja/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "ja",
-    "title": "WhatsApp 用動画圧縮",
-    "description": "標準は 60 MB、通信量を抑えたいときは 15 MB を目標に圧縮します。",
+    "title": "WhatsApp 用動画圧縮 | EZ Video Compressor",
+    "description": "WhatsAppで送りたい動画を、アップロードせずにブラウザで圧縮できます。チャットには軽いMP4を、書き出した画質のまま共有したいときは「ドキュメント」を選んで送信しましょう。",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ja/whatsapp-video-compressor/",
     "alternates": [
@@ -6187,8 +6773,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ja_JP",
       "og:locale:alternate": "it_IT",
-      "og:title": "WhatsApp 用動画圧縮",
-      "og:description": "標準は 60 MB、通信量を抑えたいときは 15 MB を目標に圧縮します。",
+      "og:title": "WhatsApp 用動画圧縮 | EZ Video Compressor",
+      "og:description": "WhatsAppで送りたい動画を、アップロードせずにブラウザで圧縮できます。チャットには軽いMP4を、書き出した画質のまま共有したいときは「ドキュメント」を選んで送信しましょう。",
       "og:url": "https://ezvideocompressor.com/ja/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -6196,8 +6782,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール",
       "twitter:card": "summary_large_image",
-      "twitter:title": "WhatsApp 用動画圧縮",
-      "twitter:description": "標準は 60 MB、通信量を抑えたいときは 15 MB を目標に圧縮します。",
+      "twitter:title": "WhatsApp 用動画圧縮 | EZ Video Compressor",
+      "twitter:description": "WhatsAppで送りたい動画を、アップロードせずにブラウザで圧縮できます。チャットには軽いMP4を、書き出した画質のまま共有したいときは「ドキュメント」を選んで送信しましょう。",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor：ブラウザで使える無料のオンライン動画圧縮ツール"
     },
@@ -6220,10 +6806,10 @@
       "H3 動画とドキュメントの違い",
       "H3 アップロード時間を短くする",
       "H2 よくある質問",
-      "H2 用途別の動画圧縮ツール"
+      "H2 用途別の動画圧縮ツール",
+      "H2 ツール"
     ],
     "links": [
-      "#",
       "#main",
       "/de/whatsapp-video-compressor/",
       "/es/whatsapp-video-compressor/",
@@ -6245,6 +6831,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "WhatsApp 用動画圧縮",
+        "url": "https://ezvideocompressor.com/ja/whatsapp-video-compressor/",
+        "description": "WhatsAppで送りたい動画を、アップロードせずにブラウザで圧縮できます。チャットには軽いMP4を、書き出した画質のまま共有したいときは「ドキュメント」を選んで送信しましょう。",
+        "inLanguage": "ja",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "ChromeやEdgeなど、WebCodecsに対応したブラウザが必要です。",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -6307,7 +6910,7 @@
     "status": 200,
     "lang": "ko",
     "title": "동영상 압축: 무료 온라인, 가입 없이, 워터마크 없이",
-    "description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. 동영상이 기기 밖으로 나가지 않아요. MP4, MOV, MKV, WebM 동영상 용량을 원하는 크기로 줄이세요. 디스코드용 8MB도 가능해요.",
+    "description": "MP4, MOV, MKV, WebM 동영상을 브라우저에서 무료로 압축하세요. 파일은 기기에 그대로 보관됩니다. 디스코드 무료 계정으로 보내려면 업로드 한도인 20MB보다 조금 작게 설정하세요.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ko/",
     "alternates": [
@@ -6327,7 +6930,7 @@
       "og:locale": "ko_KR",
       "og:locale:alternate": "it_IT",
       "og:title": "동영상 압축: 무료 온라인, 가입 없이, 워터마크 없이",
-      "og:description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. 동영상이 기기 밖으로 나가지 않아요. MP4, MOV, MKV, WebM 동영상 용량을 원하는 크기로 줄이세요. 디스코드용 8MB도 가능해요.",
+      "og:description": "MP4, MOV, MKV, WebM 동영상을 브라우저에서 무료로 압축하세요. 파일은 기기에 그대로 보관됩니다. 디스코드 무료 계정으로 보내려면 업로드 한도인 20MB보다 조금 작게 설정하세요.",
       "og:url": "https://ezvideocompressor.com/ko/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -6336,7 +6939,7 @@
       "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
       "twitter:card": "summary_large_image",
       "twitter:title": "동영상 압축: 무료 온라인, 가입 없이, 워터마크 없이",
-      "twitter:description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. 동영상이 기기 밖으로 나가지 않아요. MP4, MOV, MKV, WebM 동영상 용량을 원하는 크기로 줄이세요. 디스코드용 8MB도 가능해요.",
+      "twitter:description": "MP4, MOV, MKV, WebM 동영상을 브라우저에서 무료로 압축하세요. 파일은 기기에 그대로 보관됩니다. 디스코드 무료 계정으로 보내려면 업로드 한도인 20MB보다 조금 작게 설정하세요.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
     },
@@ -6364,10 +6967,10 @@
       "H3 지원 형식과 기기",
       "H3 EZ Video Compressor를 써야 하는 이유",
       "H2 동영상 압축 자주 묻는 질문",
-      "H2 용도별 동영상 압축 도구"
+      "H2 용도별 동영상 압축 도구",
+      "H2 도구"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/de/",
@@ -6394,11 +6997,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/ko/",
-        "description": "브라우저에서 바로 쓰는 무료 온라인 동영상 압축기. 디스코드용 8MB처럼 원하는 크기로 동영상 용량을 줄여요. 아무것도 업로드되지 않고, 가입이나 워터마크도 없어요.",
+        "description": "MP4, MOV, MKV, WebM 동영상을 브라우저에서 무료로 압축하세요. 파일은 기기에 그대로 보관됩니다. 디스코드 무료 계정으로 보내려면 업로드 한도인 20MB보다 조금 작게 설정하세요.",
         "inLanguage": "ko",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "Chrome이나 Edge처럼 WebCodecs를 지원하는 브라우저가 필요해요.",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -6471,7 +7074,7 @@
             "name": "디스코드용으로 쓸 수 있나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "네. \"파일 크기 지정\"을 고르고 디스코드 업로드 제한보다 조금 작은 크기를 입력하세요. 무료 제한 20MB라면 19MB, 예전 제한에 맞추려면 8MB가 좋아요. 결과는 입력한 크기이거나 조금 더 작게 나오니 디스코드에서 받아 줄 거예요."
+              "text": "네. 디스코드 무료 계정의 업로드 한도는 20MB예요. 18MB를 목표로 압축하고 보내기 전에 완성된 파일 크기를 확인하세요."
             }
           },
           {
@@ -6537,7 +7140,8 @@
       "H2 만든 이유",
       "H2 무엇이 다른가요",
       "H2 작동 방식",
-      "H2 연락하기"
+      "H2 연락하기",
+      "H2 도구"
     ],
     "links": [
       "#main",
@@ -6549,19 +7153,26 @@
       "/ja/about/",
       "/ko/",
       "/ko/about/",
+      "/ko/compress-mov-to-mp4/",
       "/ko/contact/",
+      "/ko/discord-video-compressor/",
+      "/ko/email-video-compressor/",
       "/ko/how-it-works/",
+      "/ko/private-video-compressor/",
+      "/ko/whatsapp-video-compressor/",
       "/privacy/",
       "/pt/about/",
-      "/terms/"
+      "/terms/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/ko/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "ko",
-    "title": "MOV를 MP4로 변환",
-    "description": "iPhone이나 Mac에서 녹화한 영상을 열고 원본을 업로드하지 않고 H.264로 저장하세요.",
+    "title": "MOV를 MP4로 변환 | EZ Video Compressor",
+    "description": "아이폰이나 Mac에서 촬영한 호환 MOV 영상을 브라우저에서 더 작은 H.264 MP4로 변환하세요. 원본을 업로드할 필요 없이 화질이나 목표 용량을 직접 선택할 수 있어요.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ko/compress-mov-to-mp4/",
     "alternates": [
@@ -6580,8 +7191,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ko_KR",
       "og:locale:alternate": "it_IT",
-      "og:title": "MOV를 MP4로 변환",
-      "og:description": "iPhone이나 Mac에서 녹화한 영상을 열고 원본을 업로드하지 않고 H.264로 저장하세요.",
+      "og:title": "MOV를 MP4로 변환 | EZ Video Compressor",
+      "og:description": "아이폰이나 Mac에서 촬영한 호환 MOV 영상을 브라우저에서 더 작은 H.264 MP4로 변환하세요. 원본을 업로드할 필요 없이 화질이나 목표 용량을 직접 선택할 수 있어요.",
       "og:url": "https://ezvideocompressor.com/ko/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -6589,8 +7200,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
       "twitter:card": "summary_large_image",
-      "twitter:title": "MOV를 MP4로 변환",
-      "twitter:description": "iPhone이나 Mac에서 녹화한 영상을 열고 원본을 업로드하지 않고 H.264로 저장하세요.",
+      "twitter:title": "MOV를 MP4로 변환 | EZ Video Compressor",
+      "twitter:description": "아이폰이나 Mac에서 촬영한 호환 MOV 영상을 브라우저에서 더 작은 H.264 MP4로 변환하세요. 원본을 업로드할 필요 없이 화질이나 목표 용량을 직접 선택할 수 있어요.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
     },
@@ -6613,10 +7224,10 @@
       "H3 확장자보다 코덱이 중요합니다",
       "H3 화질과 용량 선택",
       "H2 자주 묻는 질문",
-      "H2 용도별 동영상 압축 도구"
+      "H2 용도별 동영상 압축 도구",
+      "H2 도구"
     ],
     "links": [
-      "#",
       "#main",
       "/compress-mov-to-mp4/",
       "/de/compress-mov-to-mp4/",
@@ -6638,6 +7249,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MOV를 MP4로 변환",
+        "url": "https://ezvideocompressor.com/ko/compress-mov-to-mp4/",
+        "description": "아이폰이나 Mac에서 촬영한 호환 MOV 영상을 브라우저에서 더 작은 H.264 MP4로 변환하세요. 원본을 업로드할 필요 없이 화질이나 목표 용량을 직접 선택할 수 있어요.",
+        "inLanguage": "ko",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Chrome이나 Edge처럼 WebCodecs를 지원하는 브라우저가 필요해요.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -6745,7 +7373,8 @@
     "headings": [
       "H1 문의하기",
       "H2 문제 신고하기",
-      "H2 문의하기 전에"
+      "H2 문의하기 전에",
+      "H2 도구"
     ],
     "links": [
       "#main",
@@ -6757,11 +7386,17 @@
       "/ja/contact/",
       "/ko/",
       "/ko/about/",
+      "/ko/compress-mov-to-mp4/",
       "/ko/contact/",
+      "/ko/discord-video-compressor/",
+      "/ko/email-video-compressor/",
       "/ko/how-it-works/",
+      "/ko/private-video-compressor/",
+      "/ko/whatsapp-video-compressor/",
       "/privacy/",
       "/pt/contact/",
       "/terms/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -6769,8 +7404,8 @@
   "/ko/discord-video-compressor/": {
     "status": 200,
     "lang": "ko",
-    "title": "Discord용 동영상 압축",
-    "description": "계정의 첨부 한도에 맞춰 압축하고 Discord에 보낼 MP4를 저장하세요.",
+    "title": "Discord용 동영상 압축 | EZ Video Compressor",
+    "description": "디스코드 무료 계정의 파일당 업로드 한도는 20MB예요. 계정에 맞춰 목표 용량을 정하고 브라우저에서 압축한 MP4를 채팅에 첨부하세요.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ko/discord-video-compressor/",
     "alternates": [
@@ -6789,8 +7424,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ko_KR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Discord용 동영상 압축",
-      "og:description": "계정의 첨부 한도에 맞춰 압축하고 Discord에 보낼 MP4를 저장하세요.",
+      "og:title": "Discord용 동영상 압축 | EZ Video Compressor",
+      "og:description": "디스코드 무료 계정의 파일당 업로드 한도는 20MB예요. 계정에 맞춰 목표 용량을 정하고 브라우저에서 압축한 MP4를 채팅에 첨부하세요.",
       "og:url": "https://ezvideocompressor.com/ko/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -6798,8 +7433,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Discord용 동영상 압축",
-      "twitter:description": "계정의 첨부 한도에 맞춰 압축하고 Discord에 보낼 MP4를 저장하세요.",
+      "twitter:title": "Discord용 동영상 압축 | EZ Video Compressor",
+      "twitter:description": "디스코드 무료 계정의 파일당 업로드 한도는 20MB예요. 계정에 맞춰 목표 용량을 정하고 브라우저에서 압축한 MP4를 채팅에 첨부하세요.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
     },
@@ -6822,10 +7457,10 @@
       "H3 상한보다 조금 작게",
       "H3 긴 영상을 보낼 때",
       "H2 자주 묻는 질문",
-      "H2 용도별 동영상 압축 도구"
+      "H2 용도별 동영상 압축 도구",
+      "H2 도구"
     ],
     "links": [
-      "#",
       "#main",
       "/de/discord-video-compressor/",
       "/discord-video-compressor/",
@@ -6847,6 +7482,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Discord용 동영상 압축",
+        "url": "https://ezvideocompressor.com/ko/discord-video-compressor/",
+        "description": "디스코드 무료 계정의 파일당 업로드 한도는 20MB예요. 계정에 맞춰 목표 용량을 정하고 브라우저에서 압축한 MP4를 채팅에 첨부하세요.",
+        "inLanguage": "ko",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Chrome이나 Edge처럼 WebCodecs를 지원하는 브라우저가 필요해요.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -6908,8 +7560,8 @@
   "/ko/email-video-compressor/": {
     "status": 200,
     "lang": "ko",
-    "title": "이메일 첨부용 동영상 압축",
-    "description": "Gmail, Yahoo, Proton 또는 Outlook에 맞는 용량을 선택하고 완성된 MP4를 첨부하세요.",
+    "title": "이메일 첨부용 동영상 압축 | EZ Video Compressor",
+    "description": "Gmail, Yahoo, Proton, Outlook에 첨부할 동영상을 브라우저에서 압축하세요. 메일 인코딩으로 늘어날 용량까지 고려해 크기를 정하고 완성된 MP4를 첨부하세요.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ko/email-video-compressor/",
     "alternates": [
@@ -6928,8 +7580,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ko_KR",
       "og:locale:alternate": "it_IT",
-      "og:title": "이메일 첨부용 동영상 압축",
-      "og:description": "Gmail, Yahoo, Proton 또는 Outlook에 맞는 용량을 선택하고 완성된 MP4를 첨부하세요.",
+      "og:title": "이메일 첨부용 동영상 압축 | EZ Video Compressor",
+      "og:description": "Gmail, Yahoo, Proton, Outlook에 첨부할 동영상을 브라우저에서 압축하세요. 메일 인코딩으로 늘어날 용량까지 고려해 크기를 정하고 완성된 MP4를 첨부하세요.",
       "og:url": "https://ezvideocompressor.com/ko/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -6937,8 +7589,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
       "twitter:card": "summary_large_image",
-      "twitter:title": "이메일 첨부용 동영상 압축",
-      "twitter:description": "Gmail, Yahoo, Proton 또는 Outlook에 맞는 용량을 선택하고 완성된 MP4를 첨부하세요.",
+      "twitter:title": "이메일 첨부용 동영상 압축 | EZ Video Compressor",
+      "twitter:description": "Gmail, Yahoo, Proton, Outlook에 첨부할 동영상을 브라우저에서 압축하세요. 메일 인코딩으로 늘어날 용량까지 고려해 크기를 정하고 완성된 MP4를 첨부하세요.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
     },
@@ -6961,10 +7613,10 @@
       "H3 24 MB인데도 전송이 안 되는 이유",
       "H3 메일 전체에 한도가 있다면",
       "H2 자주 묻는 질문",
-      "H2 용도별 동영상 압축 도구"
+      "H2 용도별 동영상 압축 도구",
+      "H2 도구"
     ],
     "links": [
-      "#",
       "#main",
       "/de/email-video-compressor/",
       "/email-video-compressor/",
@@ -6986,6 +7638,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "이메일 첨부용 동영상 압축",
+        "url": "https://ezvideocompressor.com/ko/email-video-compressor/",
+        "description": "Gmail, Yahoo, Proton, Outlook에 첨부할 동영상을 브라우저에서 압축하세요. 메일 인코딩으로 늘어날 용량까지 고려해 크기를 정하고 완성된 MP4를 첨부하세요.",
+        "inLanguage": "ko",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Chrome이나 Edge처럼 WebCodecs를 지원하는 브라우저가 필요해요.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -7095,7 +7764,8 @@
       "H2 내 기기에서",
       "H2 설정의 역할",
       "H2 가장 작은 파일을 만드는 방법",
-      "H2 알아 두면 좋은 한계"
+      "H2 알아 두면 좋은 한계",
+      "H2 도구"
     ],
     "links": [
       "#main",
@@ -7107,8 +7777,13 @@
       "/ja/how-it-works/",
       "/ko/",
       "/ko/about/",
+      "/ko/compress-mov-to-mp4/",
       "/ko/contact/",
+      "/ko/discord-video-compressor/",
+      "/ko/email-video-compressor/",
       "/ko/how-it-works/",
+      "/ko/private-video-compressor/",
+      "/ko/whatsapp-video-compressor/",
       "/privacy/",
       "/pt/how-it-works/",
       "/terms/"
@@ -7118,8 +7793,8 @@
   "/ko/private-video-compressor/": {
     "status": 200,
     "lang": "ko",
-    "title": "업로드 없는 동영상 압축",
-    "description": "가족 영상이나 고객의 비공개 촬영물을 서버로 보내지 않고 브라우저에서 압축하세요.",
+    "title": "업로드 없는 동영상 압축 | EZ Video Compressor",
+    "description": "업무 영상이나 가족 동영상을 서버에 업로드하지 않고 내 기기에서 압축하세요. 원하는 화질이나 목표 용량을 선택한 뒤 작은 MP4 파일로 저장할 수 있어요.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ko/private-video-compressor/",
     "alternates": [
@@ -7138,8 +7813,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ko_KR",
       "og:locale:alternate": "it_IT",
-      "og:title": "업로드 없는 동영상 압축",
-      "og:description": "가족 영상이나 고객의 비공개 촬영물을 서버로 보내지 않고 브라우저에서 압축하세요.",
+      "og:title": "업로드 없는 동영상 압축 | EZ Video Compressor",
+      "og:description": "업무 영상이나 가족 동영상을 서버에 업로드하지 않고 내 기기에서 압축하세요. 원하는 화질이나 목표 용량을 선택한 뒤 작은 MP4 파일로 저장할 수 있어요.",
       "og:url": "https://ezvideocompressor.com/ko/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -7147,8 +7822,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
       "twitter:card": "summary_large_image",
-      "twitter:title": "업로드 없는 동영상 압축",
-      "twitter:description": "가족 영상이나 고객의 비공개 촬영물을 서버로 보내지 않고 브라우저에서 압축하세요.",
+      "twitter:title": "업로드 없는 동영상 압축 | EZ Video Compressor",
+      "twitter:description": "업무 영상이나 가족 동영상을 서버에 업로드하지 않고 내 기기에서 압축하세요. 원하는 화질이나 목표 용량을 선택한 뒤 작은 MP4 파일로 저장할 수 있어요.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
     },
@@ -7171,10 +7846,10 @@
       "H3 영상이 처리되는 곳",
       "H3 통신 내역 확인하기",
       "H2 자주 묻는 질문",
-      "H2 용도별 동영상 압축 도구"
+      "H2 용도별 동영상 압축 도구",
+      "H2 도구"
     ],
     "links": [
-      "#",
       "#main",
       "/de/private-video-compressor/",
       "/es/private-video-compressor/",
@@ -7196,6 +7871,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "업로드 없는 동영상 압축",
+        "url": "https://ezvideocompressor.com/ko/private-video-compressor/",
+        "description": "업무 영상이나 가족 동영상을 서버에 업로드하지 않고 내 기기에서 압축하세요. 원하는 화질이나 목표 용량을 선택한 뒤 작은 MP4 파일로 저장할 수 있어요.",
+        "inLanguage": "ko",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Chrome이나 Edge처럼 WebCodecs를 지원하는 브라우저가 필요해요.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -7257,8 +7949,8 @@
   "/ko/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "ko",
-    "title": "WhatsApp용 동영상 압축",
-    "description": "일반 채팅은 60 MB, 모바일 데이터를 아끼고 싶을 때는 15 MB를 목표로 압축하세요.",
+    "title": "WhatsApp용 동영상 압축 | EZ Video Compressor",
+    "description": "WhatsApp으로 보낼 동영상을 브라우저에서 작은 MP4로 압축하세요. 채팅에 바로 첨부하거나, 내보낸 파일의 화질을 유지하려면 문서로 보내세요.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/ko/whatsapp-video-compressor/",
     "alternates": [
@@ -7277,8 +7969,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "ko_KR",
       "og:locale:alternate": "it_IT",
-      "og:title": "WhatsApp용 동영상 압축",
-      "og:description": "일반 채팅은 60 MB, 모바일 데이터를 아끼고 싶을 때는 15 MB를 목표로 압축하세요.",
+      "og:title": "WhatsApp용 동영상 압축 | EZ Video Compressor",
+      "og:description": "WhatsApp으로 보낼 동영상을 브라우저에서 작은 MP4로 압축하세요. 채팅에 바로 첨부하거나, 내보낸 파일의 화질을 유지하려면 문서로 보내세요.",
       "og:url": "https://ezvideocompressor.com/ko/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -7286,8 +7978,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기",
       "twitter:card": "summary_large_image",
-      "twitter:title": "WhatsApp용 동영상 압축",
-      "twitter:description": "일반 채팅은 60 MB, 모바일 데이터를 아끼고 싶을 때는 15 MB를 목표로 압축하세요.",
+      "twitter:title": "WhatsApp용 동영상 압축 | EZ Video Compressor",
+      "twitter:description": "WhatsApp으로 보낼 동영상을 브라우저에서 작은 MP4로 압축하세요. 채팅에 바로 첨부하거나, 내보낸 파일의 화질을 유지하려면 문서로 보내세요.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: 브라우저에서 바로 쓰는 무료 온라인 동영상 압축기"
     },
@@ -7310,10 +8002,10 @@
       "H3 미디어와 문서의 차이",
       "H3 업로드 시간 줄이기",
       "H2 자주 묻는 질문",
-      "H2 용도별 동영상 압축 도구"
+      "H2 용도별 동영상 압축 도구",
+      "H2 도구"
     ],
     "links": [
-      "#",
       "#main",
       "/de/whatsapp-video-compressor/",
       "/es/whatsapp-video-compressor/",
@@ -7335,6 +8027,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "WhatsApp용 동영상 압축",
+        "url": "https://ezvideocompressor.com/ko/whatsapp-video-compressor/",
+        "description": "WhatsApp으로 보낼 동영상을 브라우저에서 작은 MP4로 압축하세요. 채팅에 바로 첨부하거나, 내보낸 파일의 화질을 유지하려면 문서로 보내세요.",
+        "inLanguage": "ko",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Chrome이나 Edge처럼 WebCodecs를 지원하는 브라우저가 필요해요.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -7397,7 +8106,7 @@
     "status": 200,
     "lang": "en",
     "title": "Privacy Policy | EZ Video Compressor",
-    "description": "EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking.",
+    "description": "Learn how EZ Video Compressor processes videos on your device, keeps files private, and measures pageviews without analytics or advertising cookies.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/privacy/",
     "alternates": [],
@@ -7406,7 +8115,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:title": "Privacy Policy | EZ Video Compressor",
-      "og:description": "EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking.",
+      "og:description": "Learn how EZ Video Compressor processes videos on your device, keeps files private, and measures pageviews without analytics or advertising cookies.",
       "og:url": "https://ezvideocompressor.com/privacy/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -7415,7 +8124,7 @@
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
       "twitter:title": "Privacy Policy | EZ Video Compressor",
-      "twitter:description": "EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking.",
+      "twitter:description": "Learn how EZ Video Compressor processes videos on your device, keeps files private, and measures pageviews without analytics or advertising cookies.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -7430,14 +8139,18 @@
       "H2 Children",
       "H2 How to check for yourself",
       "H2 Changes to this policy",
-      "H2 Questions"
+      "H2 Questions",
+      "H2 Tools"
     ],
     "links": [
       "#main",
       "/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/",
       "/fr/",
       "/how-it-works/",
@@ -7445,8 +8158,10 @@
       "/ja/",
       "/ko/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/",
       "/terms/",
+      "/whatsapp-video-compressor/",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -7454,8 +8169,8 @@
   "/private-video-compressor/": {
     "status": 200,
     "lang": "en",
-    "title": "Private video compressor",
-    "description": "Make a smaller copy of client footage or a family video on your own device. There is no upload queue or cloud copy.",
+    "title": "Private Video Compressor | EZ Video Compressor",
+    "description": "Compress private videos on your own device without uploading them. Choose a quality preset or target file size, then download the smaller MP4.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/private-video-compressor/",
     "alternates": [
@@ -7474,8 +8189,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "Private video compressor",
-      "og:description": "Make a smaller copy of client footage or a family video on your own device. There is no upload queue or cloud copy.",
+      "og:title": "Private Video Compressor | EZ Video Compressor",
+      "og:description": "Compress private videos on your own device without uploading them. Choose a quality preset or target file size, then download the smaller MP4.",
       "og:url": "https://ezvideocompressor.com/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -7483,8 +8198,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Private video compressor",
-      "twitter:description": "Make a smaller copy of client footage or a family video on your own device. There is no upload queue or cloud copy.",
+      "twitter:title": "Private Video Compressor | EZ Video Compressor",
+      "twitter:description": "Compress private videos on your own device without uploading them. Choose a quality preset or target file size, then download the smaller MP4.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -7498,7 +8213,7 @@
       "it_IT"
     ],
     "headings": [
-      "H1 Private video compressor Compress video without uploading.",
+      "H1 Private Video Compressor Compress video without uploading.",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
@@ -7506,11 +8221,11 @@
       "H2 What to expect.",
       "H3 What stays on your device?",
       "H3 How to verify it never uploads",
-      "H2 Private video compressor FAQ",
-      "H2 Compress video for…"
+      "H2 Private Video Compressor FAQ",
+      "H2 Compress video for…",
+      "H2 Tools"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/about/",
@@ -7532,6 +8247,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Private Video Compressor",
+        "url": "https://ezvideocompressor.com/private-video-compressor/",
+        "description": "Compress private videos on your own device without uploading them. Choose a quality preset or target file size, then download the smaller MP4.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -7583,7 +8315,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Private video compressor",
+            "name": "Private Video Compressor",
             "item": "https://ezvideocompressor.com/private-video-compressor/"
           }
         ]
@@ -7594,7 +8326,7 @@
     "status": 200,
     "lang": "pt-BR",
     "title": "Compressor de vídeo grátis online, sem cadastro e sem marca d’água",
-    "description": "Compressor de vídeo online e grátis que funciona no seu navegador: seu vídeo nunca sai do seu dispositivo. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord.",
+    "description": "Comprima MP4, MOV, MKV e WebM grátis no navegador. O vídeo fica no seu dispositivo. Escolha um tamanho abaixo do limite de 20 MB do Discord gratuito.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/pt/",
     "alternates": [
@@ -7614,7 +8346,7 @@
       "og:locale": "pt_BR",
       "og:locale:alternate": "it_IT",
       "og:title": "Compressor de vídeo grátis online, sem cadastro e sem marca d’água",
-      "og:description": "Compressor de vídeo online e grátis que funciona no seu navegador: seu vídeo nunca sai do seu dispositivo. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord.",
+      "og:description": "Comprima MP4, MOV, MKV e WebM grátis no navegador. O vídeo fica no seu dispositivo. Escolha um tamanho abaixo do limite de 20 MB do Discord gratuito.",
       "og:url": "https://ezvideocompressor.com/pt/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -7623,7 +8355,7 @@
       "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
       "twitter:card": "summary_large_image",
       "twitter:title": "Compressor de vídeo grátis online, sem cadastro e sem marca d’água",
-      "twitter:description": "Compressor de vídeo online e grátis que funciona no seu navegador: seu vídeo nunca sai do seu dispositivo. Reduza MP4, MOV, MKV e WebM para qualquer tamanho, como 8 MB para o Discord.",
+      "twitter:description": "Comprima MP4, MOV, MKV e WebM grátis no navegador. O vídeo fica no seu dispositivo. Escolha um tamanho abaixo do limite de 20 MB do Discord gratuito.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
     },
@@ -7651,10 +8383,10 @@
       "H3 Formatos e dispositivos",
       "H3 Por que usar o EZ Video Compressor",
       "H2 Perguntas frequentes sobre o compressor de vídeo",
-      "H2 Mais ferramentas de vídeo"
+      "H2 Mais ferramentas de vídeo",
+      "H2 Ferramentas"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/de/",
@@ -7681,11 +8413,11 @@
         "@type": "WebApplication",
         "name": "EZ Video Compressor",
         "url": "https://ezvideocompressor.com/pt/",
-        "description": "Compressor de vídeo online e grátis que funciona no seu navegador. Reduza vídeos para qualquer tamanho, como 8 MB para o Discord. Nada é enviado, sem cadastro e sem marca d’água.",
+        "description": "Comprima MP4, MOV, MKV e WebM grátis no navegador. O vídeo fica no seu dispositivo. Escolha um tamanho abaixo do limite de 20 MB do Discord gratuito.",
         "inLanguage": "pt-BR",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge",
+        "browserRequirements": "Requer um navegador compatível com WebCodecs, como Chrome ou Edge.",
         "image": "https://ezvideocompressor.com/og.png",
         "offers": {
           "@type": "Offer",
@@ -7758,7 +8490,7 @@
             "name": "Posso usar este compressor de vídeo para o Discord?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sim. Escolha \"Definir um tamanho\" e digite um tamanho um pouco abaixo do seu limite de upload do Discord, como 19 MB para o limite gratuito de 20 MB, ou 8 MB para limites antigos. O resultado fica no tamanho que você digitou ou um pouco abaixo, então o Discord vai aceitar."
+              "text": "Sim. O limite gratuito do Discord é de 20 MB. Tente uma meta de 18 MB e confira o tamanho do arquivo exportado antes de enviá-lo."
             }
           },
           {
@@ -7824,7 +8556,8 @@
       "H2 Por que criamos",
       "H2 O que ele tem de diferente",
       "H2 Como funciona",
-      "H2 Fale com a gente"
+      "H2 Fale com a gente",
+      "H2 Ferramentas"
     ],
     "links": [
       "#main",
@@ -7838,17 +8571,24 @@
       "/privacy/",
       "/pt/",
       "/pt/about/",
+      "/pt/compress-mov-to-mp4/",
       "/pt/contact/",
+      "/pt/discord-video-compressor/",
+      "/pt/email-video-compressor/",
       "/pt/how-it-works/",
-      "/terms/"
+      "/pt/private-video-compressor/",
+      "/pt/whatsapp-video-compressor/",
+      "/terms/",
+      "https://github.com/Asmit12357",
+      "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
   },
   "/pt/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "pt-BR",
-    "title": "Converter MOV em MP4",
-    "description": "Abra uma gravação do iPhone ou Mac e salve uma cópia H.264 sem enviar o original.",
+    "title": "Converter MOV em MP4 | EZ Video Compressor",
+    "description": "Converta um MOV compatível do iPhone ou Mac em um MP4 H.264 menor. Escolha a qualidade ou o tamanho no navegador, sem enviar o vídeo a um servidor.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/pt/compress-mov-to-mp4/",
     "alternates": [
@@ -7867,8 +8607,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "pt_BR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Converter MOV em MP4",
-      "og:description": "Abra uma gravação do iPhone ou Mac e salve uma cópia H.264 sem enviar o original.",
+      "og:title": "Converter MOV em MP4 | EZ Video Compressor",
+      "og:description": "Converta um MOV compatível do iPhone ou Mac em um MP4 H.264 menor. Escolha a qualidade ou o tamanho no navegador, sem enviar o vídeo a um servidor.",
       "og:url": "https://ezvideocompressor.com/pt/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -7876,8 +8616,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Converter MOV em MP4",
-      "twitter:description": "Abra uma gravação do iPhone ou Mac e salve uma cópia H.264 sem enviar o original.",
+      "twitter:title": "Converter MOV em MP4 | EZ Video Compressor",
+      "twitter:description": "Converta um MOV compatível do iPhone ou Mac em um MP4 H.264 menor. Escolha a qualidade ou o tamanho no navegador, sem enviar o vídeo a um servidor.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
     },
@@ -7900,10 +8640,10 @@
       "H3 O codec faz diferença",
       "H3 Qualidade ou tamanho",
       "H2 Perguntas frequentes",
-      "H2 Mais ferramentas de vídeo"
+      "H2 Mais ferramentas de vídeo",
+      "H2 Ferramentas"
     ],
     "links": [
-      "#",
       "#main",
       "/compress-mov-to-mp4/",
       "/de/compress-mov-to-mp4/",
@@ -7925,6 +8665,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Converter MOV em MP4",
+        "url": "https://ezvideocompressor.com/pt/compress-mov-to-mp4/",
+        "description": "Converta um MOV compatível do iPhone ou Mac em um MP4 H.264 menor. Escolha a qualidade ou o tamanho no navegador, sem enviar o vídeo a um servidor.",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requer um navegador compatível com WebCodecs, como Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -8032,7 +8789,8 @@
     "headings": [
       "H1 Contato",
       "H2 Como relatar um problema",
-      "H2 Antes de escrever"
+      "H2 Antes de escrever",
+      "H2 Ferramentas"
     ],
     "links": [
       "#main",
@@ -8046,9 +8804,15 @@
       "/privacy/",
       "/pt/",
       "/pt/about/",
+      "/pt/compress-mov-to-mp4/",
       "/pt/contact/",
+      "/pt/discord-video-compressor/",
+      "/pt/email-video-compressor/",
       "/pt/how-it-works/",
+      "/pt/private-video-compressor/",
+      "/pt/whatsapp-video-compressor/",
       "/terms/",
+      "https://github.com/Asmit12357",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -8056,7 +8820,7 @@
   "/pt/discord-video-compressor/": {
     "status": 200,
     "lang": "pt-BR",
-    "title": "Compressor de vídeo para Discord",
+    "title": "Compressor de vídeo para Discord | EZ Video Compressor",
     "description": "Escolha o limite da sua conta e baixe um MP4 para enviar na conversa.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/pt/discord-video-compressor/",
@@ -8076,7 +8840,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "pt_BR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compressor de vídeo para Discord",
+      "og:title": "Compressor de vídeo para Discord | EZ Video Compressor",
       "og:description": "Escolha o limite da sua conta e baixe um MP4 para enviar na conversa.",
       "og:url": "https://ezvideocompressor.com/pt/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
@@ -8085,7 +8849,7 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressor de vídeo para Discord",
+      "twitter:title": "Compressor de vídeo para Discord | EZ Video Compressor",
       "twitter:description": "Escolha o limite da sua conta e baixe um MP4 para enviar na conversa.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
@@ -8109,10 +8873,10 @@
       "H3 Deixe uma folga",
       "H3 Se o vídeo for longo",
       "H2 Perguntas frequentes",
-      "H2 Mais ferramentas de vídeo"
+      "H2 Mais ferramentas de vídeo",
+      "H2 Ferramentas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/discord-video-compressor/",
       "/discord-video-compressor/",
@@ -8134,6 +8898,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressor de vídeo para Discord",
+        "url": "https://ezvideocompressor.com/pt/discord-video-compressor/",
+        "description": "Escolha o limite da sua conta e baixe um MP4 para enviar na conversa.",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requer um navegador compatível com WebCodecs, como Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -8195,8 +8976,8 @@
   "/pt/email-video-compressor/": {
     "status": 200,
     "lang": "pt-BR",
-    "title": "Compressor de vídeo para e-mail",
-    "description": "Escolha um tamanho para Gmail, Yahoo, Proton ou Outlook e anexe o MP4 à mensagem.",
+    "title": "Compressor de vídeo para e-mail | EZ Video Compressor",
+    "description": "Comprima vídeos para Gmail, Yahoo, Proton ou Outlook. Escolha um tamanho que deixe espaço para a codificação da mensagem e anexe o MP4 ao e-mail.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/pt/email-video-compressor/",
     "alternates": [
@@ -8215,8 +8996,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "pt_BR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compressor de vídeo para e-mail",
-      "og:description": "Escolha um tamanho para Gmail, Yahoo, Proton ou Outlook e anexe o MP4 à mensagem.",
+      "og:title": "Compressor de vídeo para e-mail | EZ Video Compressor",
+      "og:description": "Comprima vídeos para Gmail, Yahoo, Proton ou Outlook. Escolha um tamanho que deixe espaço para a codificação da mensagem e anexe o MP4 ao e-mail.",
       "og:url": "https://ezvideocompressor.com/pt/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -8224,8 +9005,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressor de vídeo para e-mail",
-      "twitter:description": "Escolha um tamanho para Gmail, Yahoo, Proton ou Outlook e anexe o MP4 à mensagem.",
+      "twitter:title": "Compressor de vídeo para e-mail | EZ Video Compressor",
+      "twitter:description": "Comprima vídeos para Gmail, Yahoo, Proton ou Outlook. Escolha um tamanho que deixe espaço para a codificação da mensagem e anexe o MP4 ao e-mail.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
     },
@@ -8248,10 +9029,10 @@
       "H3 Por que 24 MB podem passar do limite",
       "H3 Quando o limite inclui a mensagem toda",
       "H2 Perguntas frequentes",
-      "H2 Mais ferramentas de vídeo"
+      "H2 Mais ferramentas de vídeo",
+      "H2 Ferramentas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/email-video-compressor/",
       "/email-video-compressor/",
@@ -8273,6 +9054,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressor de vídeo para e-mail",
+        "url": "https://ezvideocompressor.com/pt/email-video-compressor/",
+        "description": "Comprima vídeos para Gmail, Yahoo, Proton ou Outlook. Escolha um tamanho que deixe espaço para a codificação da mensagem e anexe o MP4 ao e-mail.",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requer um navegador compatível com WebCodecs, como Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -8382,7 +9180,8 @@
       "H2 No seu dispositivo",
       "H2 O que as configurações fazem",
       "H2 Como conseguir o menor arquivo",
-      "H2 Limites que vale a pena conhecer"
+      "H2 Limites que vale a pena conhecer",
+      "H2 Ferramentas"
     ],
     "links": [
       "#main",
@@ -8396,8 +9195,13 @@
       "/privacy/",
       "/pt/",
       "/pt/about/",
+      "/pt/compress-mov-to-mp4/",
       "/pt/contact/",
+      "/pt/discord-video-compressor/",
+      "/pt/email-video-compressor/",
       "/pt/how-it-works/",
+      "/pt/private-video-compressor/",
+      "/pt/whatsapp-video-compressor/",
       "/terms/"
     ],
     "structuredData": []
@@ -8405,8 +9209,8 @@
   "/pt/private-video-compressor/": {
     "status": 200,
     "lang": "pt-BR",
-    "title": "Compressor de vídeo privado",
-    "description": "Reduza vídeos da família ou gravações confidenciais de clientes direto no dispositivo.",
+    "title": "Compressor de vídeo privado | EZ Video Compressor",
+    "description": "Reduza vídeos privados no seu dispositivo, sem enviar arquivos para um servidor. Escolha a qualidade ou o tamanho desejado e salve o MP4 no navegador.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/pt/private-video-compressor/",
     "alternates": [
@@ -8425,8 +9229,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "pt_BR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compressor de vídeo privado",
-      "og:description": "Reduza vídeos da família ou gravações confidenciais de clientes direto no dispositivo.",
+      "og:title": "Compressor de vídeo privado | EZ Video Compressor",
+      "og:description": "Reduza vídeos privados no seu dispositivo, sem enviar arquivos para um servidor. Escolha a qualidade ou o tamanho desejado e salve o MP4 no navegador.",
       "og:url": "https://ezvideocompressor.com/pt/private-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -8434,8 +9238,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressor de vídeo privado",
-      "twitter:description": "Reduza vídeos da família ou gravações confidenciais de clientes direto no dispositivo.",
+      "twitter:title": "Compressor de vídeo privado | EZ Video Compressor",
+      "twitter:description": "Reduza vídeos privados no seu dispositivo, sem enviar arquivos para um servidor. Escolha a qualidade ou o tamanho desejado e salve o MP4 no navegador.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
     },
@@ -8458,10 +9262,10 @@
       "H3 Processamento local",
       "H3 Como conferir o tráfego",
       "H2 Perguntas frequentes",
-      "H2 Mais ferramentas de vídeo"
+      "H2 Mais ferramentas de vídeo",
+      "H2 Ferramentas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/private-video-compressor/",
       "/es/private-video-compressor/",
@@ -8483,6 +9287,23 @@
       "/terms/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressor de vídeo privado",
+        "url": "https://ezvideocompressor.com/pt/private-video-compressor/",
+        "description": "Reduza vídeos privados no seu dispositivo, sem enviar arquivos para um servidor. Escolha a qualidade ou o tamanho desejado e salve o MP4 no navegador.",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requer um navegador compatível com WebCodecs, como Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -8544,8 +9365,8 @@
   "/pt/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "pt-BR",
-    "title": "Compressor de vídeo para WhatsApp",
-    "description": "Use 60 MB para uma conversa ou 15 MB para gastar menos dados móveis.",
+    "title": "Compressor de vídeo para WhatsApp | EZ Video Compressor",
+    "description": "Comprima um vídeo para WhatsApp no navegador. Envie o MP4 na conversa ou escolha a opção Documento para preservar a qualidade do arquivo exportado.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/pt/whatsapp-video-compressor/",
     "alternates": [
@@ -8564,8 +9385,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "pt_BR",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compressor de vídeo para WhatsApp",
-      "og:description": "Use 60 MB para uma conversa ou 15 MB para gastar menos dados móveis.",
+      "og:title": "Compressor de vídeo para WhatsApp | EZ Video Compressor",
+      "og:description": "Comprima um vídeo para WhatsApp no navegador. Envie o MP4 na conversa ou escolha a opção Documento para preservar a qualidade do arquivo exportado.",
       "og:url": "https://ezvideocompressor.com/pt/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -8573,8 +9394,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compressor de vídeo para WhatsApp",
-      "twitter:description": "Use 60 MB para uma conversa ou 15 MB para gastar menos dados móveis.",
+      "twitter:title": "Compressor de vídeo para WhatsApp | EZ Video Compressor",
+      "twitter:description": "Comprima um vídeo para WhatsApp no navegador. Envie o MP4 na conversa ou escolha a opção Documento para preservar a qualidade do arquivo exportado.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: um compressor de vídeo online grátis que funciona no seu navegador"
     },
@@ -8597,10 +9418,10 @@
       "H3 Mídia ou documento?",
       "H3 Menos tempo de envio",
       "H2 Perguntas frequentes",
-      "H2 Mais ferramentas de vídeo"
+      "H2 Mais ferramentas de vídeo",
+      "H2 Ferramentas"
     ],
     "links": [
-      "#",
       "#main",
       "/de/whatsapp-video-compressor/",
       "/es/whatsapp-video-compressor/",
@@ -8622,6 +9443,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compressor de vídeo para WhatsApp",
+        "url": "https://ezvideocompressor.com/pt/whatsapp-video-compressor/",
+        "description": "Comprima um vídeo para WhatsApp no navegador. Envie o MP4 na conversa ou escolha a opção Documento para preservar a qualidade do arquivo exportado.",
+        "inLanguage": "pt-BR",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requer um navegador compatível com WebCodecs, como Chrome ou Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -8717,14 +9555,18 @@
       "H2 Limitation of liability",
       "H2 Changes to the site and these terms",
       "H2 Privacy",
-      "H2 Contact"
+      "H2 Contact",
+      "H2 Tools"
     ],
     "links": [
       "#main",
       "/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/",
       "/fr/",
       "/how-it-works/",
@@ -8732,8 +9574,10 @@
       "/ja/",
       "/ko/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/",
       "/terms/",
+      "/whatsapp-video-compressor/",
       "mailto:contact@ezvideocompressor.com"
     ],
     "structuredData": []
@@ -8741,8 +9585,8 @@
   "/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "en",
-    "title": "WhatsApp video compressor",
-    "description": "Aim for a 60 MB chat video or a 15 MB file for a slower connection. Send the finished MP4 from WhatsApp.",
+    "title": "WhatsApp Video Compressor | EZ Video Compressor",
+    "description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/whatsapp-video-compressor/",
     "alternates": [
@@ -8761,8 +9605,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "WhatsApp video compressor",
-      "og:description": "Aim for a 60 MB chat video or a 15 MB file for a slower connection. Send the finished MP4 from WhatsApp.",
+      "og:title": "WhatsApp Video Compressor | EZ Video Compressor",
+      "og:description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
       "og:url": "https://ezvideocompressor.com/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -8770,8 +9614,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "WhatsApp video compressor",
-      "twitter:description": "Aim for a 60 MB chat video or a 15 MB file for a slower connection. Send the finished MP4 from WhatsApp.",
+      "twitter:title": "WhatsApp Video Compressor | EZ Video Compressor",
+      "twitter:description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -8785,7 +9629,7 @@
       "it_IT"
     ],
     "headings": [
-      "H1 WhatsApp video compressor Shrink a video for WhatsApp.",
+      "H1 WhatsApp Video Compressor Shrink a video for WhatsApp.",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
@@ -8793,11 +9637,11 @@
       "H2 What to expect.",
       "H3 Media or Document?",
       "H3 Spend fewer bytes on the upload",
-      "H2 WhatsApp video compressor FAQ",
-      "H2 Compress video for…"
+      "H2 WhatsApp Video Compressor FAQ",
+      "H2 Compress video for…",
+      "H2 Tools"
     ],
     "links": [
-      "#",
       "#main",
       "/",
       "/about/",
@@ -8819,6 +9663,23 @@
       "/whatsapp-video-compressor/"
     ],
     "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "WhatsApp Video Compressor",
+        "url": "https://ezvideocompressor.com/whatsapp-video-compressor/",
+        "description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -8870,7 +9731,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "WhatsApp video compressor",
+            "name": "WhatsApp Video Compressor",
             "item": "https://ezvideocompressor.com/whatsapp-video-compressor/"
           }
         ]
@@ -8904,15 +9765,18 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 This page doesn't exist."
+      "H1 This page doesn't exist.",
+      "H2 Tools"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/",
       "/fr/",
       "/how-it-works/",
@@ -8920,8 +9784,10 @@
       "/ja/",
       "/ko/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/",
-      "/terms/"
+      "/terms/",
+      "/whatsapp-video-compressor/"
     ],
     "structuredData": []
   },
@@ -8952,16 +9818,19 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Something went wrong."
+      "H1 Something went wrong.",
+      "H2 Tools"
     ],
     "links": [
       "",
       "#main",
       "/",
-      "/500/",
       "/about/",
+      "/compress-mov-to-mp4/",
       "/contact/",
       "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
       "/es/",
       "/fr/",
       "/how-it-works/",
@@ -8969,8 +9838,10 @@
       "/ja/",
       "/ko/",
       "/privacy/",
+      "/private-video-compressor/",
       "/pt/",
-      "/terms/"
+      "/terms/",
+      "/whatsapp-video-compressor/"
     ],
     "structuredData": []
   },
@@ -9001,17 +9872,22 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Esta página no existe."
+      "H1 Esta página no existe.",
+      "H2 Herramientas"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/de/",
       "/es/",
       "/es/about/",
+      "/es/compress-mov-to-mp4/",
       "/es/contact/",
+      "/es/discord-video-compressor/",
+      "/es/email-video-compressor/",
       "/es/how-it-works/",
+      "/es/private-video-compressor/",
+      "/es/whatsapp-video-compressor/",
       "/fr/",
       "/it/",
       "/ja/",
@@ -9049,20 +9925,25 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 このページは存在しません。"
+      "H1 このページは存在しません。",
+      "H2 ツール"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/de/",
       "/es/",
       "/fr/",
       "/it/",
       "/ja/",
       "/ja/about/",
+      "/ja/compress-mov-to-mp4/",
       "/ja/contact/",
+      "/ja/discord-video-compressor/",
+      "/ja/email-video-compressor/",
       "/ja/how-it-works/",
+      "/ja/private-video-compressor/",
+      "/ja/whatsapp-video-compressor/",
       "/ko/",
       "/privacy/",
       "/pt/",
@@ -9097,18 +9978,23 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Cette page n’existe pas."
+      "H1 Cette page n’existe pas.",
+      "H2 Outils"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/de/",
       "/es/",
       "/fr/",
       "/fr/about/",
+      "/fr/compress-mov-to-mp4/",
       "/fr/contact/",
+      "/fr/discord-video-compressor/",
+      "/fr/email-video-compressor/",
       "/fr/how-it-works/",
+      "/fr/private-video-compressor/",
+      "/fr/whatsapp-video-compressor/",
       "/it/",
       "/ja/",
       "/ko/",
@@ -9145,16 +10031,21 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Diese Seite gibt es nicht."
+      "H1 Diese Seite gibt es nicht.",
+      "H2 Werkzeuge"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/de/",
       "/de/about/",
+      "/de/compress-mov-to-mp4/",
       "/de/contact/",
+      "/de/discord-video-compressor/",
+      "/de/email-video-compressor/",
       "/de/how-it-works/",
+      "/de/private-video-compressor/",
+      "/de/whatsapp-video-compressor/",
       "/es/",
       "/fr/",
       "/it/",
@@ -9193,12 +10084,12 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Esta página não existe."
+      "H1 Esta página não existe.",
+      "H2 Ferramentas"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/de/",
       "/es/",
       "/fr/",
@@ -9208,8 +10099,13 @@
       "/privacy/",
       "/pt/",
       "/pt/about/",
+      "/pt/compress-mov-to-mp4/",
       "/pt/contact/",
+      "/pt/discord-video-compressor/",
+      "/pt/email-video-compressor/",
       "/pt/how-it-works/",
+      "/pt/private-video-compressor/",
+      "/pt/whatsapp-video-compressor/",
       "/terms/"
     ],
     "structuredData": []
@@ -9241,12 +10137,12 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 없는 페이지예요."
+      "H1 없는 페이지예요.",
+      "H2 도구"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/de/",
       "/es/",
       "/fr/",
@@ -9254,8 +10150,13 @@
       "/ja/",
       "/ko/",
       "/ko/about/",
+      "/ko/compress-mov-to-mp4/",
       "/ko/contact/",
+      "/ko/discord-video-compressor/",
+      "/ko/email-video-compressor/",
       "/ko/how-it-works/",
+      "/ko/private-video-compressor/",
+      "/ko/whatsapp-video-compressor/",
       "/privacy/",
       "/pt/",
       "/terms/"
@@ -9289,19 +10190,24 @@
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Questa pagina non esiste."
+      "H1 Questa pagina non esiste.",
+      "H2 Strumenti"
     ],
     "links": [
       "#main",
       "/",
-      "/404/",
       "/de/",
       "/es/",
       "/fr/",
       "/it/",
       "/it/about/",
+      "/it/compress-mov-to-mp4/",
       "/it/contact/",
+      "/it/discord-video-compressor/",
+      "/it/email-video-compressor/",
       "/it/how-it-works/",
+      "/it/private-video-compressor/",
+      "/it/whatsapp-video-compressor/",
       "/ja/",
       "/ko/",
       "/privacy/",

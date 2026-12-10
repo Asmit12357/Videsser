@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { TRANSLATED_LANGS, TRANSLATED_PAGES, localePath } from '../src/i18n/languages';
 import { CONTACT_EMAIL } from '../src/lib/site';
-import { watch } from './helpers';
+import { fixture, pick, waitReady, watch } from './helpers';
 
 const SITE = 'https://ezvideocompressor.com';
-const ENGLISH = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/'];
+const ENGLISH = [...TRANSLATED_PAGES, '/privacy/', '/terms/'];
 // Plus every translated page in every other language.
 const PAGES = [...ENGLISH, ...TRANSLATED_LANGS.flatMap((lang) => TRANSLATED_PAGES.map((page) => localePath(lang, page)))];
 
@@ -144,7 +144,7 @@ test('the EZ mark sits beside the site name and is the favicon', async ({ page, 
   expect((await ico.body()).subarray(1, 4).toString()).toBe('PNG');
 });
 
-test('the page is light: the video library waits until the page is idle', async ({ page }, testInfo) => {
+test('the page is light: the video library waits until a file is chosen', async ({ page }, testInfo) => {
   const scripts: { url: string; bytes: number }[] = [];
   page.on('response', async (response) => {
     if (response.request().resourceType() === 'script') {
@@ -154,8 +154,11 @@ test('the page is light: the video library waits until the page is idle', async 
   await page.goto('/', { waitUntil: 'load' });
   const atLoad = scripts.filter((s) => !/\/engine\./.test(s.url)).reduce((sum, s) => sum + s.bytes, 0);
   await page.waitForLoadState('networkidle');
+  expect(scripts.filter((s) => /\/engine\./.test(s.url))).toHaveLength(0);
+  await pick(page, fixture('h264-aac-360p.mp4'));
+  await waitReady(page);
   const engine = scripts.filter((s) => /\/engine\./.test(s.url));
-  testInfo.annotations.push({ type: 'measured', description: `page JS ${(atLoad / 1024).toFixed(1)} KB; video library ${(engine[0]?.bytes ?? 0) / 1024 | 0} KB, loaded once when idle` });
+  testInfo.annotations.push({ type: 'measured', description: `page JS ${(atLoad / 1024).toFixed(1)} KB; video library ${(engine[0]?.bytes ?? 0) / 1024 | 0} KB, loaded once after file selection` });
   // The page's own script stays small. The video library (~550 kB) is a separate, later download.
   expect(atLoad).toBeLessThan(60 * 1024);
   expect(engine).toHaveLength(1);

@@ -132,6 +132,7 @@ export function initTool(root: HTMLElement): void {
     detach($<HTMLVideoElement>('preview'));
     if (resultUrl) URL.revokeObjectURL(resultUrl);
     resultUrl = null;
+    $('download').removeAttribute('href');
   }
 
   function releaseFile() {
@@ -480,11 +481,6 @@ export function initTool(root: HTMLElement): void {
     showError(msg('noSupport'), false);
   } else {
     setState('idle', { focus: false });
-    // Fetch the video library once the page is idle, so choosing a file feels instant. If that
-    // fails, it is tried again (and explained) when a file is chosen.
-    const warm = () => void loadEngine().catch(() => {});
-    if ('requestIdleCallback' in window) requestIdleCallback(warm);
-    else setTimeout(warm, 2000);
     void supportsHevcEncode().then((ok) => {
       $('hevcOption').hidden = !ok;
     });

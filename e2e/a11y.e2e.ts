@@ -6,7 +6,7 @@ import { choose, compress, el, encoder, fixture, hookEncoder, openTool, pick, to
 // axe-core finds what a machine can (names, labels, contrast, landmarks, ARIA). The keyboard tests
 // below cover what it can't: that the job can be done without a mouse, and focus is always visible.
 
-const ENGLISH = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/'];
+const ENGLISH = [...TRANSLATED_PAGES, '/privacy/', '/terms/'];
 const PAGES = [
   ...ENGLISH,
   ...TRANSLATED_LANGS.flatMap((lang) => TRANSLATED_PAGES.map((page) => localePath(lang, page))),
@@ -73,7 +73,7 @@ async function tabUntil(page: Page, done: (name: string) => boolean, max = 30): 
     await page.keyboard.press('Tab');
     const name = await page.evaluate(() => {
       const active = document.activeElement as HTMLElement;
-      const label = active.getAttribute('aria-label') ?? active.closest('label')?.textContent ?? active.textContent ?? '';
+      const label = active.getAttribute('aria-label') ?? (active as HTMLInputElement).labels?.[0]?.textContent ?? active.textContent ?? '';
       const type = active.tagName === 'INPUT' ? `[${active.getAttribute('type')}]` : '';
       return `${active.tagName.toLowerCase()}${type} ${label.replace(/\s+/g, ' ').trim()}`;
     });
@@ -161,7 +161,7 @@ test('every control shows where the keyboard focus is', async ({ page }) => {
       };
       // Hidden inputs (the file picker, the tiles) show their ring on the label around them.
       const shown = ring(active) || ring(active.closest('label'));
-      const name = `${active.tagName.toLowerCase()} ${(active.getAttribute('aria-label') ?? active.closest('label')?.textContent ?? active.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40)}`;
+      const name = `${active.tagName.toLowerCase()} ${(active.getAttribute('aria-label') ?? (active as HTMLInputElement).labels?.[0]?.textContent ?? active.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 40)}`;
       return { name, shown, path: [...document.querySelectorAll('*')].indexOf(active) };
     });
     if (!result) break;

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { TRANSLATED_LANGS } from '../src/i18n/languages';
+import { dict } from '../src/i18n';
+import { HTML_LANG, TOOL_SLUGS, TRANSLATED_LANGS, splitPath } from '../src/i18n/languages';
 
 // What search engines and link previews read from each page, compared with a recorded baseline
 // (e2e/__snapshots__/seo.e2e.ts/seo-baseline.json). Any change to a title, description, address,
@@ -56,6 +57,18 @@ test('each indexable page has its own title, description and address, reached wi
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status(), path).toBe(200);
     await page.goto(path);
+    const { lang, page: barePath } = splitPath(path);
+    if (TOOL_SLUGS.some(slug => barePath === `/${slug}/`)) {
+      const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
+      expect(schemas.map(schema => schema['@type']).sort()).toEqual(['BreadcrumbList', 'FAQPage', 'WebApplication']);
+      expect(schemas.find(schema => schema['@type'] === 'WebApplication')).toMatchObject({
+        url: SITE + path,
+        inLanguage: HTML_LANG[lang],
+        description: await page.locator('meta[name="description"]').getAttribute('content'),
+        browserRequirements: dict(lang).home.browserRequirements,
+      });
+      expect(await page.title()).toMatch(/ \| EZ Video Compressor$/);
+    }
     await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', SITE + path);
     for (const key of ['title', 'description'] as const) {
       const value = key === 'title' ? await page.title() : (await page.locator('meta[name="description"]').getAttribute('content'))!;

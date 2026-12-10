@@ -86,7 +86,8 @@
           "q": "Quem pode ver o vídeo?",
           "a": "O processamento é local. Você anexa o resultado por conta própria. H.264 facilita a reprodução para quem recebe."
         }
-      ]
+      ],
+      "description": "Comprima vídeos para Gmail, Yahoo, Proton ou Outlook. Escolha um tamanho que deixe espaço para a codificação da mensagem e anexe o MP4 ao e-mail."
     },
     "whatsapp-video-compressor": {
       "title": "Compressor de vídeo para WhatsApp",
@@ -123,7 +124,8 @@
           "q": "Funciona no celular?",
           "a": "O navegador precisa ler o formato de origem e codificar com WebCodecs. Mantenha a aba aberta."
         }
-      ]
+      ],
+      "description": "Comprima um vídeo para WhatsApp no navegador. Envie o MP4 na conversa ou escolha a opção Documento para preservar a qualidade do arquivo exportado."
     },
     "compress-mov-to-mp4": {
       "title": "Converter MOV em MP4",
@@ -159,7 +161,8 @@
           "q": "Preciso enviar o MOV inteiro?",
           "a": "Não. O navegador lê o arquivo localmente. A memória disponível pode limitar vídeos longos."
         }
-      ]
+      ],
+      "description": "Converta um MOV compatível do iPhone ou Mac em um MP4 H.264 menor. Escolha a qualidade ou o tamanho no navegador, sem enviar o vídeo a um servidor."
     },
     "private-video-compressor": {
       "title": "Compressor de vídeo privado",
@@ -193,7 +196,8 @@
           "q": "Qual o tamanho máximo?",
           "a": "Não há cota de upload. Memória, armazenamento e duração do vídeo determinam o que o dispositivo consegue processar."
         }
-      ]
+      ],
+      "description": "Reduza vídeos privados no seu dispositivo, sem enviar arquivos para um servidor. Escolha a qualidade ou o tamanho desejado e salve o MP4 no navegador."
     }
   }
 }

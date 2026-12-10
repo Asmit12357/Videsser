@@ -14,7 +14,7 @@ const limit = (page: Page, name: string) => page.getByRole('radio', { name: new 
 
 test('the Discord page has its exact title and links to the general compressor', async ({ page }) => {
   await page.goto(PAGE);
-  expect(await page.title()).toBe('discord video compressor');
+  expect(await page.title()).toBe('Discord Video Compressor | EZ Video Compressor');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Discord video compressor Make it fit on Discord.');
   await expect(page.getByRole('link', { name: 'Open the video compressor' })).toHaveAttribute('href', '/');
   await expect(page.locator('main').getByRole('link', { name: 'video compressor', exact: true })).toHaveAttribute('href', '/');
@@ -86,7 +86,7 @@ test('the home page links to the Discord page', async ({ page }) => {
   // The words around the link keep their spaces.
   await expect(link.locator('xpath=..')).toHaveText('Sending to Discord? Our Discord video compressor has one-click sizes for free and Nitro Basic accounts.');
   await link.click();
-  await expect(page).toHaveTitle('discord video compressor');
+  await expect(page).toHaveTitle('Discord Video Compressor | EZ Video Compressor');
   // The resolution menu is gone, so the FAQ no longer tells people to pick one.
   await page.goto('/');
   await expect(page.getByText(/720p|480p/)).toHaveCount(0);

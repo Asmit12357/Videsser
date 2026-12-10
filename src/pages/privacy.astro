@@ -1,18 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { CONTACT_EMAIL, LEGAL_UPDATED } from '../lib/site';
+import { CONTACT_EMAIL, PRIVACY_UPDATED } from '../lib/site';
 ---
 
 <Layout
   title="Privacy Policy | EZ Video Compressor"
-  description="EZ Video Compressor's privacy policy. Videos are compressed on your own device and never uploaded, and the site has no accounts or tracking."
+  description="Learn how EZ Video Compressor processes videos on your device, keeps files private, and measures pageviews without analytics or advertising cookies."
 >
   <article class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
     <h1 class="text-5xl font-bold sm:text-6xl">Privacy policy</h1>
     <p class="mt-6 text-xl text-muted">
       Your videos never leave your device. EZ Video Compressor is built so that we can't see them, even if we wanted to.
     </p>
-    <p class="mt-4 text-sm text-muted">Last updated {LEGAL_UPDATED}</p>
+    <p class="mt-4 text-sm text-muted">Last updated {PRIVACY_UPDATED}</p>
 
     <div class="mt-14 flex flex-col gap-10 [&_h2]:text-3xl [&_h2]:font-bold [&_p]:mt-3 [&_p]:text-muted [&_p]:max-w-prose">
       <section>
@@ -29,8 +29,8 @@ import { CONTACT_EMAIL, LEGAL_UPDATED } from '../lib/site';
         <h2>What we collect</h2>
         <p>
           There are no accounts and no sign-up. The site has no database, and we don't ask for your name, email address
-          or payment details. We don't use analytics, advertising or tracking cookies, and the page loads nothing from
-          other companies' servers.
+          or payment details. We use cookieless Cloudflare Web Analytics to measure aggregate pageviews.
+          The site sets no analytics or advertising cookies.
         </p>
       </section>
 
@@ -64,7 +64,7 @@ import { CONTACT_EMAIL, LEGAL_UPDATED } from '../lib/site';
       <section>
         <h2>Children</h2>
         <p>
-          The site doesn't collect personal information from anyone, including children. If a child has emailed us and
+          If a child has emailed us and
           you'd like that message deleted, contact us and we'll remove it.
         </p>
       </section>

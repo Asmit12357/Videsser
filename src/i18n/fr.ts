@@ -10,6 +10,8 @@ export default {
     privacy: 'Confidentialité',
     darkMode: 'Mode sombre',
     language: 'Langue',
+    tools: 'Outils',
+    operator: '{name} est le développeur indépendant qui crée et maintient EZ Video Compressor.',
     footerNote: 'Les vidéos sont compressées sur votre appareil et jamais envoyées en ligne.',
     footerHowItWorks: 'Comment ça marche',
     footerAbout: 'À propos',
@@ -124,9 +126,8 @@ export default {
   home: {
     title: 'Compresseur vidéo gratuit en ligne, sans inscription ni filigrane',
     description:
-      'Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Votre vidéo ne quitte jamais votre appareil. Réduisez vos MP4, MOV, MKV et WebM à la taille voulue, comme 8 Mo pour Discord.',
-    schemaDescription:
-      'Compresseur vidéo gratuit en ligne qui fonctionne dans votre navigateur. Réduisez vos vidéos à la taille voulue, par exemple 8 Mo pour Discord. Rien n’est envoyé en ligne, sans inscription ni filigrane.',
+      'Compressez vos MP4, MOV, MKV et WebM gratuitement dans votre navigateur, sans envoi de fichier. Visez moins de 20 Mo pour un compte Discord gratuit.',
+    browserRequirements: 'Nécessite un navigateur compatible avec WebCodecs, comme Chrome ou Edge.',
     heroAria: 'Compresser une vidéo',
     heroLabel: 'Compresseur vidéo gratuit en ligne',
     heroTitle: 'Grosses vidéos, petits fichiers.',
@@ -177,8 +178,8 @@ export default {
       {
         title: 'Un compresseur vidéo pour Discord',
         body: [
-          'Discord limite la taille des fichiers que vous pouvez envoyer sans Nitro. Depuis août 2026, la limite gratuite est de 20 Mo par fichier. Avant, elle était de 10 Mo, et pendant des années de 8 Mo, ce qui explique pourquoi tant de guides parlent encore de compresser une vidéo en 8 Mo. Quand un extrait est trop lourd, Discord le refuse et vous propose de passer à une offre payante.',
-          'Pour l’utiliser comme compresseur vidéo pour Discord, choisissez « Viser une taille » et indiquez la taille voulue. Environ 19 Mo vous laisse une marge sous la limite gratuite actuelle. Indiquez 8 Mo si vous voulez un fichier qui respecte aussi les anciennes limites ou les règles propres à un serveur. Le compresseur calcule le débit à partir de la durée de votre vidéo, et le résultat arrive à la taille demandée ou un peu en dessous.',
+          'Avec un compte Discord gratuit, la limite est de 20 Mo par fichier. Si votre vidéo dépasse cette taille, compressez-la avant de l’envoyer.',
+          'Choisissez « Viser une taille ». Essayez 18 Mo pour garder une marge sous la limite gratuite, ou une taille plus petite pour un envoi plus rapide.',
           'La même méthode marche pour tout site qui limite les envois : pièces jointes d’e-mail, formulaires, messageries et plateformes de cours.',
           'Vous l’envoyez sur Discord ? Notre [compresseur vidéo pour Discord](/discord-video-compressor/) propose des tailles en un clic pour les comptes gratuits et Nitro Basic.',
         ],
@@ -237,7 +238,7 @@ export default {
       },
       {
         q: 'Puis-je utiliser ce compresseur vidéo pour Discord ?',
-        a: 'Oui. Choisissez « Viser une taille » et indiquez une taille juste sous votre limite d’envoi Discord, par exemple 19 Mo pour la limite gratuite de 20 Mo, ou 8 Mo pour les anciennes limites. Le résultat arrive à la taille indiquée ou un peu en dessous, donc Discord l’acceptera.',
+        a: 'Oui. Pour un compte gratuit limité à 20 Mo, visez environ 18 Mo. Vérifiez la taille du fichier obtenu avant de le joindre à votre message.',
       },
       {
         q: 'Compresser une vidéo réduit-il la qualité ?',

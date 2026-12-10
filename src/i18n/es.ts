@@ -10,6 +10,8 @@ export default {
     privacy: 'Privacidad',
     darkMode: 'Modo oscuro',
     language: 'Idioma',
+    tools: 'Herramientas',
+    operator: '{name} es el desarrollador independiente de EZ Video Compressor.',
     footerNote: 'Los videos se comprimen en tu dispositivo y nunca se suben.',
     footerHowItWorks: 'Cómo funciona',
     footerAbout: 'Quiénes somos',
@@ -124,9 +126,8 @@ export default {
   home: {
     title: 'Compresor de video gratis online, sin registro ni marca de agua',
     description:
-      'Compresor de video online y gratis que funciona en tu navegador: tu video nunca sale de tu dispositivo. Reduce MP4, MOV, MKV y WebM al tamaño que quieras, como 8 MB para Discord.',
-    schemaDescription:
-      'Compresor de video online y gratis que funciona en tu navegador. Reduce videos al tamaño que quieras, como 8 MB para Discord. No se sube nada, sin registro ni marca de agua.',
+      'Comprime MP4, MOV, MKV y WebM gratis en tu navegador. Tu video se queda en tu dispositivo. Elige un tamaño inferior al límite gratuito de Discord de 20 MB.',
+    browserRequirements: 'Requiere un navegador compatible con WebCodecs, como Chrome o Edge.',
     heroAria: 'Comprimir un video',
     heroLabel: 'Compresor de video online gratis',
     heroTitle: 'Videos grandes, archivos pequeños.',
@@ -177,8 +178,8 @@ export default {
       {
         title: 'Un compresor de video para Discord',
         body: [
-          'Discord limita el tamaño de los archivos que puedes enviar sin Nitro. Desde agosto de 2026 el límite gratuito es de 20 MB por archivo. Antes era de 10 MB y durante años fue de 8 MB, por eso tantas guías siguen hablando de comprimir videos a 8 MB. Cuando un clip es demasiado grande, Discord lo rechaza y te sugiere mejorar tu cuenta.',
-          'Para usarlo como compresor de video para Discord, elige «Fijar un tamaño» y escribe el tamaño que necesitas. Unos 19 MB te dejan con margen por debajo del límite gratuito actual. Escribe 8 MB si quieres un archivo que también entre en límites antiguos o en las reglas propias de un servidor. El compresor calcula la tasa de bits a partir de la duración de tu video, y el resultado queda en el tamaño que pediste o un poco por debajo.',
+          'Discord permite enviar archivos de hasta 20 MB con una cuenta gratuita. Si tu video supera el límite, comprímelo antes de adjuntarlo.',
+          'Elige «Fijar un tamaño» y prueba con 18 MB para dejar margen. Puedes elegir un tamaño menor si quieres que el video se envíe más rápido.',
           'Lo mismo sirve para cualquier sitio con límite de subida, como adjuntos de correo, formularios, apps de chat y plataformas de cursos.',
           '¿Lo vas a enviar por Discord? Nuestro [compresor de video para Discord](/discord-video-compressor/) tiene tamaños de un clic para cuentas gratuitas y Nitro Basic.',
         ],
@@ -237,7 +238,7 @@ export default {
       },
       {
         q: '¿Puedo usar este compresor de video para Discord?',
-        a: 'Sí. Elige «Fijar un tamaño» y escribe un tamaño un poco por debajo de tu límite de subida de Discord, como 19 MB para el límite gratuito de 20 MB, u 8 MB para límites antiguos. El resultado queda en el tamaño que escribiste o un poco por debajo, así que Discord lo aceptará.',
+        a: 'Sí. El límite gratuito de Discord es de 20 MB. Prueba con un objetivo de 18 MB y comprueba el tamaño del archivo antes de enviarlo.',
       },
       {
         q: '¿Comprimir un video reduce la calidad?',

@@ -14,6 +14,8 @@ const en = {
     privacy: 'Privacy',
     darkMode: 'Dark mode',
     language: 'Language',
+    tools: 'Tools',
+    operator: '{name} is the independent developer behind EZ Video Compressor.',
     footerNote: 'Videos are compressed on your device and never uploaded.',
     footerHowItWorks: 'How it works',
     footerAbout: 'About us',
@@ -76,9 +78,8 @@ const en = {
   home: {
     title: 'Video Compressor: Free Online, No Sign-up, No Watermark',
     description:
-      'Free online video compressor that runs in your browser: your video never leaves your device. Shrink MP4, MOV, MKV and WebM to any size, like 8MB for Discord.',
-    schemaDescription:
-      'Free online video compressor that runs in your browser. Shrink videos to any size, such as 8 MB for Discord. Nothing is uploaded, and there is no sign-up or watermark.',
+      'Compress MP4, MOV, MKV and WebM for free in your browser. Your video stays on your device. Choose a target below Discord’s 20 MB free upload limit.',
+    browserRequirements: 'Requires a browser with WebCodecs, such as Chrome or Edge.',
     heroAria: 'Compress a video',
     heroLabel: 'Free online video compressor',
     heroTitle: 'Make big videos small.',
@@ -129,8 +130,8 @@ const en = {
       {
         title: 'A video compressor for Discord',
         body: [
-          'Discord limits how big a file you can send without Nitro. Since August 2026 the free limit is 20 MB per file. Before that it was 10 MB, and for years it was 8 MB, which is why so many guides still talk about an 8MB video compressor. When a clip is too big, Discord refuses it and suggests upgrading.',
-          'To use this as a Discord video compressor, choose “Hit a file size” and type the size you need. About 19 MB keeps you safely under the current free limit. Type 8 MB if you want a file that also fits older limits or a server’s own rules. The compressor works out the bitrate from the length of your video, and the result lands at or a little under the size you asked for.',
+          'Discord’s free upload limit is 20 MB per file. If a clip is larger, make a smaller copy before attaching it.',
+          'Choose “Hit a file size” and enter a target below the limit. Try 18 MB for a free account, or use a smaller target if you want a faster upload.',
           'The same approach works for any site with an upload cap, such as email attachments, forms, chat apps and course portals.',
           'Sending to Discord? Our [Discord video compressor](/discord-video-compressor/) has one-click sizes for free and Nitro Basic accounts.',
         ],
@@ -189,7 +190,7 @@ const en = {
       },
       {
         q: 'Can I use this video compressor for Discord?',
-        a: 'Yes. Choose "Hit a file size" and type a size just under your Discord upload limit, such as 19 MB for the 20 MB free limit, or 8 MB to fit older limits. The result lands at or a little under the size you typed, so Discord will accept it.',
+        a: 'Yes. Choose a target below Discord’s 20 MB free upload limit. Try 18 MB to leave room for variation, then check the exported file size before sending.',
       },
       {
         q: 'Does compressing a video reduce quality?',

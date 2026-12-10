@@ -308,8 +308,6 @@ test.describe('keeping the screen awake', () => {
 test('a video never leaves the device, and nothing about it is stored', async ({ page }, testInfo) => {
   const log = await watch(page);
   await openTool(page);
-  // The video library loads by itself once the page is idle. After that, nothing else should load.
-  await expect.poll(() => log.requests.some((url) => /\/_astro\/engine\./.test(url))).toBe(true);
   await page.waitForLoadState('networkidle');
   const before = log.requests.length;
 
@@ -319,7 +317,8 @@ test('a video never leaves the device, and nothing about it is stored', async ({
   await download(page, testInfo);
 
   const after = log.requests.slice(before).filter((url) => !url.startsWith('blob:') && !url.endsWith('/favicon.svg'));
-  expect(after).toEqual([]);
+  expect(after).toHaveLength(1);
+  expect(new URL(after[0]).pathname).toMatch(/^\/_astro\/engine\.[^/]+\.js$/);
   expect(log.sent).toEqual([]);
   expect(log.external).toEqual([]);
   const stored = await page.evaluate(async () => ({

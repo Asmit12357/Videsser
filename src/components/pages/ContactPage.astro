@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { rich } from '../../i18n/rich';
 import Sections from './Sections.astro';
 import { dict } from '../../i18n';
 import type { Lang } from '../../i18n/languages';
@@ -10,7 +11,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { contact: t } = dict(lang);
+const { layout, contact: t } = dict(lang);
 const [beforeEmail, afterEmail] = t.orWrite.split('{email}');
 ---
 
@@ -24,6 +25,7 @@ const [beforeEmail, afterEmail] = t.orWrite.split('{email}');
       <p class="text-muted">{beforeEmail}<span class="font-semibold text-fg">{CONTACT_EMAIL}</span>{afterEmail}</p>
     </div>
 
+    <p class="mt-4 text-muted" set:html={rich(layout.operator.replace('{name}', '[Asmit Singh Yadav](https://github.com/Asmit12357)'), lang)} />
     <Sections lang={lang} sections={t.sections} />
   </article>
 </Layout>

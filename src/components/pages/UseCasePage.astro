@@ -22,9 +22,11 @@ const page = local && copy ? {
       })),
 } : base;
 const title = local?.title ?? tools.find(tool => tool.slug === slug)!.title;
+const description = 'description' in page ? page.description : page.intro;
+const seoTitle = title + ' | EZ Video Compressor';
 const { faqs } = page;
 ---
-<Layout hero lang={lang} title={title} description={page.intro} schema={useCaseSchema(Astro.site!, Astro.url.pathname, title, faqs, lang, copy?.home)}>
+<Layout hero lang={lang} title={seoTitle} description={description} schema={useCaseSchema(Astro.site!, Astro.url.pathname, title, description, faqs, lang, copy?.home)}>
   <section slot="hero" aria-label={title} class="mx-auto max-w-6xl px-5 pt-8 pb-0 sm:px-8 sm:pt-14">
     <h1 class="max-w-5xl font-extrabold">
       <span class="mb-4 block font-display text-lg font-semibold tracking-normal text-butter sm:text-xl">{title}</span>{' '}

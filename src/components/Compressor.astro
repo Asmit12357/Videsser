@@ -148,7 +148,8 @@ const units = messages.units.split(' ');
         <label for="target-size" class="font-medium">{t.aimFor}</label>
         <div class="flex max-w-xs gap-2">
           <input id="target-size" data-el="targetValue" type="number" inputmode="decimal" min="0" step="any" value={startMB} class="field" />
-          <select data-el="targetUnit" class="field w-24" aria-label={t.unit}>
+          <label class="sr-only" for="target-unit">{t.unit}</label>
+          <select id="target-unit" data-el="targetUnit" class="field w-24">
             <option value="MB" selected>{units[2]}</option>
             <option value="GB">{units[3]}</option>
           </select>
@@ -179,7 +180,8 @@ const units = messages.units.split(' ');
               <input type="checkbox" data-el="crfOn" class="accent-cobalt" />
               {t.setQuality}
             </label>
-            <input data-el="crf" type="range" min="18" max="40" value="28" disabled class="-my-3 py-3 accent-cobalt disabled:opacity-40" aria-label={t.qualityLevel} />
+            <label for="quality-level" class="text-sm font-medium">{t.qualityLevel}</label>
+            <input id="quality-level" data-el="crf" type="range" min="18" max="40" value="28" disabled class="-my-3 py-3 accent-cobalt disabled:opacity-40" />
             <p class="text-sm text-muted tabular" data-el="crfHint">{messages.crfHint}</p>
           </div>
           <div class="flex flex-col gap-2">
@@ -263,7 +265,7 @@ const units = messages.units.split(' ');
     <p class="text-sm text-muted" data-el="doneNote" hidden></p>
 
     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-      <a data-el="download" class="btn-primary text-lg" href="#" download>{messages.download}</a>
+      <a data-el="download" class="btn-primary text-lg" download>{messages.download}</a>
       <button type="button" class="btn-quiet" data-action="adjust">{t.changeSettings}</button>
       <button type="button" class="btn-quiet" data-action="another">{t.compressAnother}</button>
     </div>

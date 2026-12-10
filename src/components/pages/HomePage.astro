@@ -3,7 +3,8 @@ import MoreTools from '../MoreTools.astro';
 import Layout from '../../layouts/Layout.astro';
 import Compressor from '../Compressor.astro';
 import { dict } from '../../i18n';
-import { HTML_LANG, localePath, type Lang } from '../../i18n/languages';
+import { webAppSchema } from '../../lib/useCases';
+import { localePath, type Lang } from '../../i18n/languages';
 import { rich } from '../../i18n/rich';
 
 interface Props {
@@ -28,19 +29,7 @@ const schema = [
         },
       ]
     : []),
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: 'EZ Video Compressor',
-    url,
-    description: t.schemaDescription,
-    ...(lang === 'en' ? {} : { inLanguage: HTML_LANG[lang] }),
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Any',
-    browserRequirements: 'Requires a browser with WebCodecs, such as Chrome or Edge',
-    image: 'https://ezvideocompressor.com/og.png',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  },
+  webAppSchema(url, 'EZ Video Compressor', t.description, lang),
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

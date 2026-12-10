@@ -1,16 +1,32 @@
-import { localePath, type Lang, type ToolSlug } from '../i18n/languages';
+import { dict } from '../i18n';
+import { HTML_LANG, localePath, type Lang, type ToolSlug } from '../i18n/languages';
 
 export const tools = [
   { slug: 'discord-video-compressor', title: 'Discord video compressor', label: 'Discord' },
-  { slug: 'email-video-compressor', title: 'Email video compressor', label: 'Email' },
-  { slug: 'whatsapp-video-compressor', title: 'WhatsApp video compressor', label: 'WhatsApp' },
+  { slug: 'email-video-compressor', title: 'Email Video Compressor', label: 'Email' },
+  { slug: 'whatsapp-video-compressor', title: 'WhatsApp Video Compressor', label: 'WhatsApp' },
   { slug: 'compress-mov-to-mp4', title: 'Compress MOV to MP4', label: 'MOV to MP4' },
-  { slug: 'private-video-compressor', title: 'Private video compressor', label: 'Private compression' },
+  { slug: 'private-video-compressor', title: 'Private Video Compressor', label: 'Private compression' },
 ] satisfies { slug: ToolSlug; title: string; label: string }[];
 
 type FAQ = { q: string; a: string };
-export function useCaseSchema(site: URL, path: string, title: string, faqs: FAQ[], lang: Lang = 'en', home = 'Home') {
+export function webAppSchema(url: string, name: string, description: string, lang: Lang) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name, url, description,
+    inLanguage: HTML_LANG[lang],
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: dict(lang).home.browserRequirements,
+    image: new URL('/og.png', url).href,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
+}
+
+export function useCaseSchema(site: URL, path: string, title: string, description: string, faqs: FAQ[], lang: Lang = 'en', home = 'Home') {
   return [
+    webAppSchema(new URL(path, site).href, title, description, lang),
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) =>
       ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement:
@@ -19,6 +35,7 @@ export function useCaseSchema(site: URL, path: string, title: string, faqs: FAQ[
 }
 
 interface UseCase {
+  description: string;
   headline: string;
   intro: string;
   limits?: { label: string; limit?: string; aimMB: number }[];
@@ -29,6 +46,7 @@ interface UseCase {
 }
 export const pages: Record<string, UseCase> = {
   'email-video-compressor': {
+    description: 'Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.',
     headline: 'Fit a video in your email.',
     intro: 'Choose a size for Gmail, Yahoo, Proton or Outlook. Download the MP4 and attach it to your message.',
     limits: [{ label: 'Gmail / Yahoo / Proton', limit: '25 MB', aimMB: 20 }, { label: 'Outlook', limit: '20 MB', aimMB: 16 }],
@@ -45,6 +63,7 @@ export const pages: Record<string, UseCase> = {
     ],
   },
   'whatsapp-video-compressor': {
+    description: 'Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.',
     headline: 'Shrink a video for WhatsApp.',
     intro: 'Aim for a 60 MB chat video or a 15 MB file for a slower connection. Send the finished MP4 from WhatsApp.',
     limits: [{ label: 'Chat video (standard)', aimMB: 60 }, { label: 'Fast send / slower data', aimMB: 15 }],
@@ -61,6 +80,7 @@ export const pages: Record<string, UseCase> = {
     ],
   },
   'compress-mov-to-mp4': {
+    description: 'Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.',
     headline: 'Turn your MOV into a smaller MP4.',
     intro: 'Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.',
     balanced: true, limits: [{ label: 'Under 20 MB', aimMB: 18 }],
@@ -77,6 +97,7 @@ export const pages: Record<string, UseCase> = {
     ],
   },
   'private-video-compressor': {
+    description: 'Compress private videos on your own device without uploading them. Choose a quality preset or target file size, then download the smaller MP4.',
     headline: 'Compress video without uploading.',
     intro: 'Make a smaller copy of client footage or a family video on your own device. There is no upload queue or cloud copy.',
     steps: ['Open the page and choose a local file.', 'Pick a quality or set a target file size.', 'Download the result and close the tab when finished.'],
