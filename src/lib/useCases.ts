@@ -74,9 +74,9 @@ export const pages: Record<string, UseCase> = {
     ],
     faqs: [
       { q: 'Which target should I use for chat?', a: 'Try 60 MB for a standard chat video. Choose 15 MB if upload time matters more than detail. Check the actual output size before sending.' },
-      { q: 'Will compressing a video make it fit my Status?', a: 'A smaller file still has the same duration. If Status asks you to shorten it, trim the clip or post separate segments.' },
+      { q: 'Will compressing a video make it fit my Status?', a: 'WhatsApp Status allows up to 90 seconds. A smaller file still has the same duration, so trim a longer clip or post separate segments.' },
       { q: 'How do I keep WhatsApp from recompressing my MP4?', a: 'Attach the downloaded file as a Document. Sending through the photo and video picker lets WhatsApp process it as media.' },
-      { q: 'Can I use this on a phone?', a: 'Use a browser with working WebCodecs support for your clip and output codec. Keep the tab open. A shorter clip is easier on mobile memory.' },
+      { q: 'Can I use this on a phone?', a: 'WebCodecs VideoEncoder works best in current desktop and Android Chrome, Edge and Brave. Safari and Firefox support is limited or varies by version and codec. The app checks browser support automatically. Keep the tab open; shorter clips use less mobile memory.' },
     ],
   },
   'compress-mov-to-mp4': {
@@ -108,7 +108,7 @@ export const pages: Record<string, UseCase> = {
     faqs: [
       { q: 'Is confidential footage stored in the cloud?', a: 'This compressor creates no server copy. Save the output to a local folder if you also want to avoid your device’s own cloud sync.' },
       { q: 'Can I compress offline?', a: 'Load the page and its encoder first. The encoder loads on demand, so opening the page alone may not fetch everything. Keep the tab open when testing offline.' },
-      { q: 'Which browsers can encode video locally?', a: 'Chrome and Edge are good starting points. Safari support depends on the browser version, hardware and codecs involved. WebCodecs availability alone does not guarantee a particular file will work.' },
+      { q: 'Which browsers can encode video locally?', a: 'WebCodecs VideoEncoder works best in current desktop and Android Chrome, Edge and Brave. Safari and Firefox support is limited or varies by version and codec. The app checks browser support automatically; support alone does not guarantee a particular file will work.' },
       { q: 'What is the largest file I can compress?', a: 'There is no server upload allowance. Available memory and storage, clip duration and browser limits determine how large a file your device can process.' },
     ],
   },

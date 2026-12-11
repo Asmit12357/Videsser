@@ -60,7 +60,7 @@ test('each indexable page has its own title, description and address, reached wi
     const { lang, page: barePath } = splitPath(path);
     if (TOOL_SLUGS.some(slug => barePath === `/${slug}/`)) {
       const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
-      expect(schemas.map(schema => schema['@type']).sort()).toEqual(['BreadcrumbList', 'FAQPage', 'WebApplication']);
+      expect(schemas.map(schema => schema['@type']).sort()).toEqual(['BreadcrumbList', 'FAQPage', 'Organization', 'WebApplication']);
       expect(schemas.find(schema => schema['@type'] === 'WebApplication')).toMatchObject({
         url: SITE + path,
         inLanguage: HTML_LANG[lang],

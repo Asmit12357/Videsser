@@ -35,7 +35,7 @@
       "faqs": [
         {
           "q": "Quale limite devo seguire?",
-          "a": "Quello dell’account che invia il file. Se Discord mostra un valore diverso, imposta una dimensione inferiore."
+          "a": "Vale il limite più alto tra il tuo piano personale e il livello Boost del server in cui invii il file; i limiti non si sommano. Se Discord mostra un altro limite, scegli una dimensione inferiore."
         },
         {
           "q": "Il file è già abbastanza piccolo?",

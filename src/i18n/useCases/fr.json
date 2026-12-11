@@ -35,7 +35,7 @@
       "faqs": [
         {
           "q": "Quelle limite s’applique ?",
-          "a": "Celle de la personne qui envoie le fichier. Si Discord affiche une autre valeur, choisissez une cible inférieure."
+          "a": "La limite la plus élevée entre votre abonnement personnel et le niveau de Boost du serveur où vous envoyez le fichier s’applique ; elles ne se cumulent pas. Si Discord affiche une autre limite, choisissez une cible inférieure."
         },
         {
           "q": "Et si le fichier passe déjà ?",

@@ -35,7 +35,7 @@
       "faqs": [
         {
           "q": "Qual limite vale?",
-          "a": "O da conta de quem envia. Se o Discord mostrar outro valor, escolha um tamanho abaixo dele."
+          "a": "Vale o limite maior entre o teu plano pessoal e o nível de Boost do servidor onde envias o ficheiro; os limites não se somam. Se o Discord mostrar outro limite, escolhe um tamanho inferior."
         },
         {
           "q": "E se o vídeo já couber?",

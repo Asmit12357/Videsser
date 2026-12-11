@@ -53,6 +53,16 @@ const footerNav = [
   { href: '/privacy/', label: t.footerPrivacy },
   { href: '/terms/', label: t.footerTerms },
 ];
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'EZ Video Compressor',
+  url: 'https://ezvideocompressor.com/',
+  logo: 'https://ezvideocompressor.com/apple-touch-icon.png',
+  sameAs: ['https://github.com/Asmit12357'],
+  founder: { '@type': 'Person', name: 'Asmit Singh Yadav', url: 'https://github.com/Asmit12357' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'contact@ezvideocompressor.com' },
+};
 ---
 
 <!doctype html>
@@ -89,6 +99,7 @@ const footerNav = [
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
 
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
     {schema.map((item) => <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>

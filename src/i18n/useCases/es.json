@@ -35,7 +35,7 @@
       "faqs": [
         {
           "q": "¿Qué límite cuenta?",
-          "a": "El de la cuenta que envía el archivo. Si Discord indica otro límite, introduce un tamaño menor."
+          "a": "Se aplica el límite más alto entre tu plan personal y el nivel de Boost del servidor donde envías el archivo; no se suman. Si Discord indica otro límite, elige un tamaño inferior."
         },
         {
           "q": "¿Y si el video ya cabe?",

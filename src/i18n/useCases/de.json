@@ -35,7 +35,7 @@
       "faqs": [
         {
           "q": "Welches Limit gilt?",
-          "a": "Das des Absenders. Zeigt Discord ein anderes Limit an, wähle eine entsprechend kleinere Zielgröße."
+          "a": "Es gilt das höhere Limit deines persönlichen Abos oder der Boost-Stufe des Servers, auf dem du die Datei sendest; die Limits addieren sich nicht. Zeigt Discord ein anderes Limit an, wähle eine kleinere Zielgröße."
         },
         {
           "q": "Das Video passt schon. Was nun?",
