@@ -20,10 +20,10 @@ const [beforeEmail, afterEmail] = t.orWrite.split('{email}');
     <h1 class="text-5xl font-bold sm:text-6xl">{t.h1}</h1>
     <p class="mt-6 text-xl text-muted">{t.intro}</p>
 
-    <div class="mt-10 flex flex-col items-start gap-3">
+    <!--email_off--><div class="mt-10 flex flex-col items-start gap-3">
       <a href={`mailto:${CONTACT_EMAIL}`} class="btn-primary text-lg">{t.emailUs}</a>
       <p class="text-muted">{beforeEmail}<span class="font-semibold text-fg">{CONTACT_EMAIL}</span>{afterEmail}</p>
-    </div>
+    </div><!--/email_off-->
 
     <p class="mt-4 text-muted" set:html={rich(layout.operator.replace('{name}', '[Asmit Singh Yadav](https://github.com/Asmit12357)'), lang)} />
     <Sections lang={lang} sections={t.sections} />

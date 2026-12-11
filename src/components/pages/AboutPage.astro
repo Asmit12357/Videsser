@@ -20,7 +20,7 @@ const { layout, about: t } = dict(lang);
     <p class="mt-6 text-xl text-muted">{t.intro}</p>
     <Sections lang={lang} sections={t.sections} />
     <p class="mt-4 text-muted" set:html={rich(layout.operator.replace('{name}', '[Asmit Singh Yadav](https://github.com/Asmit12357)'), lang)} />
-    <a href={`mailto:${CONTACT_EMAIL}`} class={LINK_CLASS}>{CONTACT_EMAIL}</a>
+    <!--email_off--><a href={`mailto:${CONTACT_EMAIL}`} class={LINK_CLASS}>{CONTACT_EMAIL}</a><!--/email_off-->
     <a href={localePath(lang, '/')} class="btn-primary mt-14 text-lg">{t.cta}</a>
   </article>
 </Layout>
