@@ -5,11 +5,17 @@ import { localePath, type Lang } from '../i18n/languages';
 interface Props { lang?: Lang; compact?: boolean }
 const { lang = 'en', compact = false } = Astro.props;
 const copy = toolCopy(lang);
-import { tools } from '../lib/useCases';
+import { englishOnlyTools, tools } from '../lib/useCases';
 ---
 <nav aria-label={compact ? dict(lang).layout.tools : copy?.more ?? 'More video tools'} class:list={['mx-auto w-full max-w-6xl px-5 sm:px-8', compact ? 'pb-6 text-sm' : 'pb-16']}>
   <h2 class:list={['font-display font-semibold', !compact && 'text-2xl']}>{compact ? dict(lang).layout.tools : copy?.more ?? 'Compress video for…'}</h2>
   <ul class:list={['flex flex-wrap gap-x-6 gap-y-3', compact ? 'mt-2' : 'mt-4']}>
     {tools.map(tool => <li><a class:list={['font-semibold text-cobalt underline underline-offset-4 dark:text-butter', compact && 'inline-flex min-h-11 min-w-11 items-center']} aria-current={Astro.url.pathname === localePath(lang, '/' + tool.slug + '/') ? 'page' : undefined} href={localePath(lang, '/' + tool.slug + '/')}>{copy?.cases[tool.slug].title ?? tool.label}</a></li>)}
+    {lang === 'en' && englishOnlyTools.map(({ slug, label }) => (
+      <li>
+        <a class:list={['font-semibold text-cobalt underline underline-offset-4 dark:text-butter', compact && 'inline-flex min-h-11 min-w-11 items-center']}
+          aria-current={Astro.url.pathname === '/' + slug + '/' ? 'page' : undefined} href={'/' + slug + '/'}>{label}</a>
+      </li>
+    ))}
   </ul>
 </nav>

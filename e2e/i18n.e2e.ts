@@ -36,7 +36,7 @@ for (const lang of LANGS) {
 }
 
 test('English-only pages and error pages have no language copies', async ({ request }) => {
-  for (const path of ['/privacy/', '/terms/', '/404.html', '/es/404.html']) {
+  for (const path of ['/privacy/', '/terms/', '/compress-mp4/', '/compress-video-to-10mb/', '/compress-video-to-25mb/', '/404.html', '/es/404.html']) {
     expect(alternatesIn(await (await request.get(path)).text()), path).toEqual([]);
   }
 });

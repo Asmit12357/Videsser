@@ -68,6 +68,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",
@@ -268,6 +271,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/about/",
       "/discord-video-compressor/",
@@ -373,6 +379,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/compress-mov-to-mp4/",
       "/discord-video-compressor/",
@@ -485,6 +494,534 @@
       }
     ]
   },
+  "/compress-mp4/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Compress MP4 Free Online, No Upload | EZ Video Compressor",
+    "description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/compress-mp4/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Compress MP4 Free Online, No Upload | EZ Video Compressor",
+      "og:description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+      "og:url": "https://ezvideocompressor.com/compress-mp4/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compress MP4 Free Online, No Upload | EZ Video Compressor",
+      "twitter:description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Compress MP4 Free Online, No Upload Make your MP4 smaller.",
+      "H2 How to use it",
+      "H3 Open your clip",
+      "H3 Choose a setting",
+      "H3 Save your video",
+      "H2 What to expect.",
+      "H3 Why is my MP4 so large?",
+      "H3 Keep text readable",
+      "H2 Compress MP4 Free Online, No Upload FAQ",
+      "H2 Compress video for…",
+      "H2 Tools"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about/",
+      "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
+      "/contact/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy/",
+      "/private-video-compressor/",
+      "/pt/",
+      "/terms/",
+      "/whatsapp-video-compressor/"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/",
+        "logo": "https://ezvideocompressor.com/apple-touch-icon.png",
+        "sameAs": [
+          "https://github.com/Asmit12357"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Asmit Singh Yadav",
+          "url": "https://github.com/Asmit12357"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "contact@ezvideocompressor.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compress MP4 Free Online, No Upload",
+        "url": "https://ezvideocompressor.com/compress-mp4/",
+        "description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I compress MP4 without uploading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. WebCodecs processes the video in your browser on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my file stay in MP4 format?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The compressor saves a new MP4 and leaves your original alone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why choose H.264?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most phones, browsers and video players can play H.264 in an MP4 file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I shrink an MP4 without losing quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Re-encoding can remove detail. Start with the original and compare the preview before sharing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why won’t my MP4 open?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MP4 is a container. Your browser needs a decoder for the video inside it. Try another device if the codec is unsupported."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the free version add a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can download the compressed MP4 without a watermark or an account."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compress MP4 Free Online, No Upload",
+            "item": "https://ezvideocompressor.com/compress-mp4/"
+          }
+        ]
+      }
+    ]
+  },
+  "/compress-video-to-10mb/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Compress Video to 10 MB Free | EZ Video Compressor",
+    "description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/compress-video-to-10mb/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Compress Video to 10 MB Free | EZ Video Compressor",
+      "og:description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+      "og:url": "https://ezvideocompressor.com/compress-video-to-10mb/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compress Video to 10 MB Free | EZ Video Compressor",
+      "twitter:description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Compress Video to 10 MB Free Fit a 10 MB limit.",
+      "H2 How to use it",
+      "H3 Open your clip",
+      "H3 Choose a setting",
+      "H3 Save your video",
+      "H2 What to expect.",
+      "H3 Check the upload rules",
+      "H3 Give each second more space",
+      "H2 Compress Video to 10 MB Free FAQ",
+      "H2 Compress video for…",
+      "H2 Tools"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about/",
+      "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
+      "/contact/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy/",
+      "/private-video-compressor/",
+      "/pt/",
+      "/terms/",
+      "/whatsapp-video-compressor/"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/",
+        "logo": "https://ezvideocompressor.com/apple-touch-icon.png",
+        "sameAs": [
+          "https://github.com/Asmit12357"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Asmit Singh Yadav",
+          "url": "https://github.com/Asmit12357"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "contact@ezvideocompressor.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compress Video to 10 MB Free",
+        "url": "https://ezvideocompressor.com/compress-video-to-10mb/",
+        "description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why target 9.5 MB for a 10 MB limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The encoder estimates the final size. A 0.5 MB margin helps absorb small variations."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get exactly 10 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The final size varies with the footage. Check the download and lower the target if necessary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long can a 10 MB video be?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no fixed duration. A short clip has more room for detail than a long recording with the same file size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I keep 1080p at 10 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Automatic size targeting usually scales down to 360p or less. Use a larger budget if fine detail matters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the target is too small?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check the minimum size shown for your clip. Trim it in an editor or split it if the portal allows multiple files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I compress a 9 MB video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If it already meets the upload and format requirements, use the original to avoid losing detail."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compress Video to 10 MB Free",
+            "item": "https://ezvideocompressor.com/compress-video-to-10mb/"
+          }
+        ]
+      }
+    ]
+  },
+  "/compress-video-to-25mb/": {
+    "status": 200,
+    "lang": "en",
+    "title": "Compress Video to 25 MB Free | EZ Video Compressor",
+    "description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+    "robots": "index, follow, max-image-preview:large",
+    "canonical": "https://ezvideocompressor.com/compress-video-to-25mb/",
+    "alternates": [],
+    "social": {
+      "og:type": "website",
+      "og:site_name": "EZ Video Compressor",
+      "og:locale": "en_US",
+      "og:title": "Compress Video to 25 MB Free | EZ Video Compressor",
+      "og:description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+      "og:url": "https://ezvideocompressor.com/compress-video-to-25mb/",
+      "og:image": "https://ezvideocompressor.com/og.png",
+      "og:image:type": "image/png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Compress Video to 25 MB Free | EZ Video Compressor",
+      "twitter:description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+      "twitter:image": "https://ezvideocompressor.com/og.png",
+      "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
+    },
+    "ogLocaleAlternates": [],
+    "headings": [
+      "H1 Compress Video to 25 MB Free Fit a 25 MB limit.",
+      "H2 How to use it",
+      "H3 Open your clip",
+      "H3 Choose a setting",
+      "H3 Save your video",
+      "H2 What to expect.",
+      "H3 Check what the limit covers",
+      "H3 Allow for a stricter recipient",
+      "H2 Compress Video to 25 MB Free FAQ",
+      "H2 Compress video for…",
+      "H2 Tools"
+    ],
+    "links": [
+      "#main",
+      "/",
+      "/about/",
+      "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
+      "/contact/",
+      "/de/",
+      "/discord-video-compressor/",
+      "/email-video-compressor/",
+      "/es/",
+      "/fr/",
+      "/how-it-works/",
+      "/it/",
+      "/ja/",
+      "/ko/",
+      "/privacy/",
+      "/private-video-compressor/",
+      "/pt/",
+      "/terms/",
+      "/whatsapp-video-compressor/"
+    ],
+    "structuredData": [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "EZ Video Compressor",
+        "url": "https://ezvideocompressor.com/",
+        "logo": "https://ezvideocompressor.com/apple-touch-icon.png",
+        "sameAs": [
+          "https://github.com/Asmit12357"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Asmit Singh Yadav",
+          "url": "https://github.com/Asmit12357"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "contact@ezvideocompressor.com"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compress Video to 25 MB Free",
+        "url": "https://ezvideocompressor.com/compress-video-to-25mb/",
+        "description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+        "inLanguage": "en",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires a browser with WebCodecs, such as Chrome or Edge.",
+        "image": "https://ezvideocompressor.com/og.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why aim for 24 MB instead of 25 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The extra megabyte gives the encoder room to vary while aiming below the upload cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I attach a 24 MB video to an email?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on how the limit is counted. Base64 turns 24 MB into about 32 MB before message headers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is 18 MB guaranteed to fit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Other attachments and server rules can reduce the space available. Try 15 MB if the message bounces."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fit two clips in one email?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the available space between them. For an 18 MB total target, try 9 MB per clip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the video get shorter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compression keeps the duration. Trim the original first if you want to remove sections."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the compressor send my video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It processes the video locally. You choose where to send the downloaded MP4."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ezvideocompressor.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compress Video to 25 MB Free",
+            "item": "https://ezvideocompressor.com/compress-video-to-25mb/"
+          }
+        ]
+      }
+    ]
+  },
   "/contact/": {
     "status": 200,
     "lang": "en",
@@ -542,6 +1079,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/contact/",
       "/discord-video-compressor/",
@@ -2031,6 +2571,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/discord-video-compressor/",
       "/discord-video-compressor/",
@@ -2248,6 +2791,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/email-video-compressor/",
       "/discord-video-compressor/",
@@ -5177,6 +5723,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/how-it-works/",
       "/discord-video-compressor/",
@@ -9398,6 +9947,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",
@@ -9502,6 +10054,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/private-video-compressor/",
       "/discord-video-compressor/",
@@ -11038,6 +11593,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",
@@ -11143,6 +11701,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/whatsapp-video-compressor/",
       "/discord-video-compressor/",
@@ -11290,6 +11851,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",
@@ -11365,6 +11929,9 @@
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
+      "/compress-mp4/",
+      "/compress-video-to-10mb/",
+      "/compress-video-to-25mb/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",

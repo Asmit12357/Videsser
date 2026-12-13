@@ -2,14 +2,14 @@
 import Layout from '../../layouts/Layout.astro';
 import Compressor from '../Compressor.astro';
 import MoreTools from '../MoreTools.astro';
-import { pages, tools, useCaseSchema } from '../../lib/useCases';
+import { englishOnlyTools, type EnglishToolSlug, pages, tools, useCaseSchema } from '../../lib/useCases';
 import { dict } from '../../i18n';
 import { toolCopy } from '../../i18n/useCases';
 import type { Lang, ToolSlug } from '../../i18n/languages';
-interface Props { slug: ToolSlug; lang?: Lang }
+type Props = { slug: ToolSlug; lang?: Lang } | { slug: EnglishToolSlug; lang?: 'en' };
 const { slug, lang = 'en' } = Astro.props;
 const copy = toolCopy(lang);
-const local = copy?.cases[slug];
+const local = copy && slug in copy.cases ? copy.cases[slug as ToolSlug] : undefined;
 const base = pages[slug];
 const page = local && copy ? {
   ...local, steps: copy.steps,
@@ -21,10 +21,11 @@ const page = local && copy ? {
         limit: lang === 'fr' ? item.limit?.replace('MB', 'Mo') : item.limit,
       })),
 } : base;
-const title = local?.title ?? tools.find(tool => tool.slug === slug)!.title;
+const title = local?.title ?? [...tools, ...englishOnlyTools].find(tool => tool.slug === slug)!.title;
 const description = 'description' in page ? page.description : page.intro;
 const seoTitle = title + ' | EZ Video Compressor';
 const { faqs } = page;
+const reference = lang === 'en' ? base?.reference : undefined;
 ---
 <Layout hero lang={lang} title={seoTitle} description={description} schema={useCaseSchema(Astro.site!, Astro.url.pathname, title, description, faqs, lang, copy?.home)}>
   <section slot="hero" aria-label={title} class="mx-auto max-w-6xl px-5 pt-8 pb-0 sm:px-8 sm:pt-14">
@@ -36,7 +37,7 @@ const { faqs } = page;
       {page.intro}
     </p>
     <div class="relative z-10 mt-10 -mb-28 sm:-mb-24">
-      <Compressor lang={lang} limits={page.limits} balancedMP4={page.balanced} />
+      <Compressor lang={lang} limits={page.limits} balancedMP4={page.balanced} targetNote={lang === 'en' ? base?.targetNote : undefined} />
     </div>
   </section>
 
@@ -79,6 +80,25 @@ const { faqs } = page;
       </section>
     )}
 
+    {reference && (
+      <table class="w-full border-collapse text-left text-sm sm:text-base">
+        <caption class="mb-5 text-left font-display text-2xl font-semibold">{reference.caption}</caption>
+        <thead>
+          <tr class="border-b-2 border-cobalt dark:border-butter">
+            {reference.columns.map(column => <th scope="col" class="py-3 pr-3">{column}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {reference.rows.map(([label, value, detail]) => (
+            <tr class="border-b border-line">
+              <th scope="row" class="py-3 pr-3 font-medium">{label}</th>
+              <td class="py-3 pr-3">{value}</td>
+              <td class="py-3">{detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
     <section aria-labelledby="steps-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
       <h2 id="steps-title" class="text-4xl font-bold sm:text-5xl">{copy ? dict(lang).layout.howItWorks : 'How to use it'}</h2>
       <ol class="flex flex-col">

@@ -4,7 +4,7 @@ import { CONTACT_EMAIL } from '../src/lib/site';
 import { fixture, pick, waitReady, watch } from './helpers';
 
 const SITE = 'https://ezvideocompressor.com';
-const ENGLISH = [...TRANSLATED_PAGES, '/privacy/', '/terms/'];
+const ENGLISH = [...TRANSLATED_PAGES, '/privacy/', '/terms/', '/compress-mp4/', '/compress-video-to-10mb/', '/compress-video-to-25mb/'];
 // Plus every translated page in every other language.
 const PAGES = [...ENGLISH, ...TRANSLATED_LANGS.flatMap((lang) => TRANSLATED_PAGES.map((page) => localePath(lang, page)))];
 

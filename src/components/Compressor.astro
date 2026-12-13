@@ -10,11 +10,12 @@ interface Props {
    * first one. Each aims a little under its limit, so a result that lands slightly over still fits.
    */
   limits?: { label: string; limit?: string; aimMB: number }[];
+  targetNote?: string;
   balancedMP4?: boolean;
   lang?: Lang;
 }
 
-const { limits, balancedMP4 = false, lang = DEFAULT_LANG } = Astro.props;
+const { limits, targetNote, balancedMP4 = false, lang = DEFAULT_LANG } = Astro.props;
 const { tool: t, messages } = dict(lang);
 const presets = Object.entries(PRESETS).map(([id, preset]) => [id, { ...preset, ...t.presets[id as PresetId] }] as const);
 const [orBefore, orFile, orAfter] = marked(t.orChoose);
@@ -147,13 +148,14 @@ const units = messages.units.split(' ');
         }
         <label for="target-size" class="font-medium">{t.aimFor}</label>
         <div class="flex max-w-xs gap-2">
-          <input id="target-size" data-el="targetValue" type="number" inputmode="decimal" min="0" step="any" value={startMB} class="field" />
+          <input id="target-size" aria-describedby={targetNote ? 'target-note' : undefined} data-el="targetValue" type="number" inputmode="decimal" min="0" step="any" value={startMB} class="field" />
           <label class="sr-only" for="target-unit">{t.unit}</label>
           <select id="target-unit" data-el="targetUnit" class="field w-24">
             <option value="MB" selected>{units[2]}</option>
             <option value="GB">{units[3]}</option>
           </select>
         </div>
+        {targetNote && <p id="target-note" class="max-w-prose text-sm text-muted">{targetNote}</p>}
         <p class="text-sm text-muted tabular" data-el="targetHint"></p>
       </div>
     </fieldset>

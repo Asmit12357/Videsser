@@ -9,6 +9,13 @@ export const tools = [
   { slug: 'private-video-compressor', title: 'Private Video Compressor', label: 'Private compression' },
 ] satisfies { slug: ToolSlug; title: string; label: string }[];
 
+export const englishOnlyTools = [
+  { slug: 'compress-mp4', title: 'Compress MP4 Free Online, No Upload', label: 'Compress MP4' },
+  { slug: 'compress-video-to-10mb', title: 'Compress Video to 10 MB Free', label: 'Compress to 10 MB' },
+  { slug: 'compress-video-to-25mb', title: 'Compress Video to 25 MB Free', label: 'Compress to 25 MB' },
+] as const;
+export type EnglishToolSlug = typeof englishOnlyTools[number]['slug'];
+
 type FAQ = { q: string; a: string };
 export function webAppSchema(url: string, name: string, description: string, lang: Lang) {
   return {
@@ -40,11 +47,102 @@ interface UseCase {
   intro: string;
   limits?: { label: string; limit?: string; aimMB: number }[];
   balanced?: boolean;
+  targetNote?: string;
+  reference?: {
+    caption: string;
+    columns: [string, string, string];
+    rows: [string, string, string][];
+  };
   steps: [string, string, string];
   guidance: [string, string][];
   faqs: FAQ[];
 }
 export const pages: Record<string, UseCase> = {
+  'compress-mp4': {
+    description: 'Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.',
+    headline: 'Make your MP4 smaller.',
+    intro: 'Start with Balanced MP4 for everyday clips. Choose a file size instead if you have an upload limit.',
+    balanced: true,
+    steps: ['Choose the original MP4 on your device.', 'Keep H.264 for broad playback support and choose a quality setting.', 'Preview a busy scene before downloading the smaller MP4.'],
+    reference: {
+      caption: 'How bitrate affects the size of a one-minute MP4',
+      columns: ['Total bitrate', 'Approximate size', 'Example'],
+      rows: [
+        ['1 Mbps', '7.5 MB', 'A simple talking head clip'],
+        ['4 Mbps', '30 MB', 'A detailed screen recording'],
+        ['8 Mbps', '60 MB', 'A fast-moving sports clip'],
+      ],
+    },
+    guidance: [
+      ['Why is my MP4 so large?', 'Multiply the average audio and video bitrate in megabits per second by the duration in seconds, then divide by eight to estimate megabytes. At 4 Mbps, a five-minute video takes about 150 MB.'],
+      ['Keep text readable', 'Balanced usually reduces the picture to 360p. For small captions or slide decks, try Best quality and compare the same frame at full size.'],
+    ],
+    faqs: [
+      { q: 'Can I compress MP4 without uploading it?', a: 'Yes. WebCodecs processes the video in your browser on your device.' },
+      { q: 'Will my file stay in MP4 format?', a: 'Yes. The compressor saves a new MP4 and leaves your original alone.' },
+      { q: 'Why choose H.264?', a: 'Most phones, browsers and video players can play H.264 in an MP4 file.' },
+      { q: 'Can I shrink an MP4 without losing quality?', a: 'Re-encoding can remove detail. Start with the original and compare the preview before sharing.' },
+      { q: 'Why won’t my MP4 open?', a: 'MP4 is a container. Your browser needs a decoder for the video inside it. Try another device if the codec is unsupported.' },
+      { q: 'Does the free version add a watermark?', a: 'No. You can download the compressed MP4 without a watermark or an account.' },
+    ],
+  },
+  'compress-video-to-10mb': {
+    description: 'Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.',
+    headline: 'Fit a 10 MB limit.',
+    intro: 'The compressor aims for 9.5 MB to leave a little room under a strict 10 MB cap. Check the final size before submitting.',
+    limits: [{ label: 'Web form', limit: '10 MB', aimMB: 9.5 }],
+    steps: ['Choose your clip from your device.', 'Keep the 9.5 MB target or enter a smaller size.', 'Download the MP4 and check its size before attaching it.'],
+    reference: {
+      caption: 'Estimated resolution at 9.5 MB for a widescreen clip at 30 fps with audio',
+      columns: ['Duration', 'Likely resolution', 'What to check'],
+      rows: [
+        ['30 seconds', '360p', 'Look for detail in faces and movement.'],
+        ['2 minutes', '360p', 'Check captions and fast pans.'],
+        ['4 minutes', '240p or lower', 'Small text can be hard to read.'],
+      ],
+    },
+    guidance: [
+      ['Check the upload rules', 'Web forms, application portals and older chat or learning systems may cap files at 10 MB. Check whether the limit covers a single video or all attachments together.'],
+      ['Give each second more space', 'A longer clip spreads the same number of bytes over more frames. Trim pauses before compressing if you need to keep a demonstration readable.'],
+    ],
+    faqs: [
+      { q: 'Why target 9.5 MB for a 10 MB limit?', a: 'The encoder estimates the final size. A 0.5 MB margin helps absorb small variations.' },
+      { q: 'Can I get exactly 10 MB?', a: 'The final size varies with the footage. Check the download and lower the target if necessary.' },
+      { q: 'How long can a 10 MB video be?', a: 'There is no fixed duration. A short clip has more room for detail than a long recording with the same file size.' },
+      { q: 'Can I keep 1080p at 10 MB?', a: 'Automatic size targeting usually scales down to 360p or less. Use a larger budget if fine detail matters.' },
+      { q: 'What if the target is too small?', a: 'Check the minimum size shown for your clip. Trim it in an editor or split it if the portal allows multiple files.' },
+      { q: 'Should I compress a 9 MB video?', a: 'If it already meets the upload and format requirements, use the original to avoid losing detail.' },
+    ],
+  },
+  'compress-video-to-25mb': {
+    description: 'Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.',
+    headline: 'Fit a 25 MB limit.',
+    intro: 'Choose 24 MB for a direct upload or 18 MB if your email provider counts the encoded message.',
+    limits: [{ label: 'Direct upload', limit: '25 MB', aimMB: 24 }, { label: 'Email attachment', aimMB: 18 }],
+    targetNote: 'For Gmail, Yahoo or Proton Mail, aim for about 18 MB if the 25 MB cap includes the whole message. MIME/Base64 encoding adds about 33%.',
+    steps: ['Choose your original video.', 'Select Direct upload or Email attachment.', 'Check the exported MP4 size and attach it to your form or email.'],
+    reference: {
+      caption: 'Choosing a video size for a 25 MB cap',
+      columns: ['Destination', 'Target', 'Room to spare'],
+      rows: [
+        ['Direct upload', '24 MB', 'About 1 MB for variation in the export.'],
+        ['Email', '18 MB', 'About 24 MB after Base64, before headers and line breaks.'],
+        ['Email with other files', '15 MB', 'About 20 MB after Base64, leaving more room for attachments.'],
+      ],
+    },
+    guidance: [
+      ['Check what the limit covers', 'A form may measure the MP4 alone. A mail server can measure the entire encoded message, including signatures, images and other files.'],
+      ['Allow for a stricter recipient', 'If the recipient has a smaller mailbox limit, lower the target before sending. For a long recording, sharing a link may preserve more detail.'],
+    ],
+    faqs: [
+      { q: 'Why aim for 24 MB instead of 25 MB?', a: 'The extra megabyte gives the encoder room to vary while aiming below the upload cap.' },
+      { q: 'Can I attach a 24 MB video to an email?', a: 'It depends on how the limit is counted. Base64 turns 24 MB into about 32 MB before message headers.' },
+      { q: 'Is 18 MB guaranteed to fit?', a: 'No. Other attachments and server rules can reduce the space available. Try 15 MB if the message bounces.' },
+      { q: 'How do I fit two clips in one email?', a: 'Divide the available space between them. For an 18 MB total target, try 9 MB per clip.' },
+      { q: 'Will the video get shorter?', a: 'Compression keeps the duration. Trim the original first if you want to remove sections.' },
+      { q: 'Does the compressor send my video?', a: 'No. It processes the video locally. You choose where to send the downloaded MP4.' },
+    ],
+  },
   'email-video-compressor': {
     description: 'Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.',
     headline: 'Fit a video in your email.',

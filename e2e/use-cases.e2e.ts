@@ -3,6 +3,9 @@ import { compress, download, fixture, pick, waitReady } from './helpers';
 import { probe } from './media';
 
 const cases = [
+  { slug: 'compress-mp4', sizes: [], mode: 'preset' },
+  { slug: 'compress-video-to-10mb', sizes: [9.5], mode: 'target' },
+  { slug: 'compress-video-to-25mb', sizes: [24, 18], mode: 'target' },
   { slug: 'email-video-compressor', sizes: [20, 16], mode: 'target' },
   { slug: 'whatsapp-video-compressor', sizes: [60, 15], mode: 'target' },
   { slug: 'compress-mov-to-mp4', sizes: [18], mode: 'preset' },

@@ -6,7 +6,7 @@ import { choose, compress, el, encoder, fixture, hookEncoder, openTool, pick, to
 // axe-core finds what a machine can (names, labels, contrast, landmarks, ARIA). The keyboard tests
 // below cover what it can't: that the job can be done without a mouse, and focus is always visible.
 
-const ENGLISH = [...TRANSLATED_PAGES, '/privacy/', '/terms/'];
+const ENGLISH = [...TRANSLATED_PAGES, '/privacy/', '/terms/', '/compress-mp4/', '/compress-video-to-10mb/', '/compress-video-to-25mb/'];
 const PAGES = [
   ...ENGLISH,
   ...TRANSLATED_LANGS.flatMap((lang) => TRANSLATED_PAGES.map((page) => localePath(lang, page))),

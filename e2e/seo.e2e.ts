@@ -58,7 +58,8 @@ test('each indexable page has its own title, description and address, reached wi
     expect(response.status(), path).toBe(200);
     await page.goto(path);
     const { lang, page: barePath } = splitPath(path);
-    if (TOOL_SLUGS.some(slug => barePath === `/${slug}/`)) {
+    const englishOnly = ['/compress-mp4/', '/compress-video-to-10mb/', '/compress-video-to-25mb/'].includes(path);
+    if (englishOnly || TOOL_SLUGS.some(slug => barePath === `/${slug}/`)) {
       const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
       expect(schemas.map(schema => schema['@type']).sort()).toEqual(['BreadcrumbList', 'FAQPage', 'Organization', 'WebApplication']);
       expect(schemas.find(schema => schema['@type'] === 'WebApplication')).toMatchObject({
@@ -67,6 +68,13 @@ test('each indexable page has its own title, description and address, reached wi
         description: await page.locator('meta[name="description"]').getAttribute('content'),
         browserRequirements: dict(lang).home.browserRequirements,
       });
+      if (englishOnly) {
+        const faq = schemas.find(schema => schema['@type'] === 'FAQPage');
+        expect(faq.mainEntity).toHaveLength(6);
+        for (const question of faq.mainEntity) {
+          expect(question.acceptedAnswer.text).not.toMatch(/<[^>]+>/);
+        }
+      }
       expect(await page.title()).toMatch(/ \| EZ Video Compressor$/);
     }
     await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', SITE + path);
