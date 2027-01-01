@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import EmailBudget from '../EmailBudget.astro';
 import Compressor from '../Compressor.astro';
 import MoreTools from '../MoreTools.astro';
 import { englishOnlyTools, type EnglishToolSlug, pages, tools, useCaseSchema } from '../../lib/useCases';
@@ -16,6 +17,9 @@ const page = local && copy ? {
   balanced: base?.balanced,
   limits: (slug === 'discord-video-compressor'
     ? [{ aimMB: 18, limit: '20 MB' }, { aimMB: 45, limit: '50 MB' }]
+    // Preserve translated presets until their accompanying guidance is localized.
+    : slug === 'email-video-compressor'
+    ? [{ aimMB: 20, limit: '25 MB' }, { aimMB: 16, limit: '20 MB' }]
     : base.limits)?.map((item, i) => ({
         ...item, label: local.labels[i],
         limit: lang === 'fr' ? item.limit?.replace('MB', 'Mo') : item.limit,
@@ -23,7 +27,9 @@ const page = local && copy ? {
 } : base;
 const title = local?.title ?? [...tools, ...englishOnlyTools].find(tool => tool.slug === slug)!.title;
 const description = 'description' in page ? page.description : page.intro;
-const seoTitle = title + ' | EZ Video Compressor';
+const seoTitle = lang === 'en' && slug === 'email-video-compressor'
+  ? 'Compress Video for Email – Gmail & Outlook | EZ Video Compressor'
+  : title + ' | EZ Video Compressor';
 const { faqs } = page;
 const reference = lang === 'en' ? base?.reference : undefined;
 ---
@@ -35,6 +41,9 @@ const reference = lang === 'en' ? base?.reference : undefined;
     </h1>
     <p class="mt-6 max-w-xl text-xl text-white/90">
       {page.intro}
+      {lang === 'en' && slug === 'email-video-compressor' && (
+        <a href="#attachment-calculator" class="mt-4 block font-semibold text-butter underline">Calculate my attachment size</a>
+      )}
     </p>
     <div class="relative z-10 mt-10 -mb-28 sm:-mb-24">
       <Compressor lang={lang} limits={page.limits} balancedMP4={page.balanced} targetNote={lang === 'en' ? base?.targetNote : undefined} />
@@ -60,23 +69,11 @@ const reference = lang === 'en' ? base?.reference : undefined;
       </section>
     )}
 
-    {lang === 'en' && slug === 'email-video-compressor' && (
-      <section aria-labelledby="email-limits-title">
-        <h2 id="email-limits-title" class="text-4xl font-bold sm:text-5xl">Email attachment limits</h2>
-        <div class="mt-6 overflow-x-auto">
-          <table class="w-full min-w-[30rem] border-collapse text-left">
-            <caption class="mb-3 text-left text-sm text-muted">Common provider limits for video attachments</caption>
-            <thead><tr class="border-b-2 border-cobalt dark:border-butter"><th scope="col" class="py-3 pr-6">Provider</th><th scope="col" class="py-3">Attachment limit</th></tr></thead>
-            <tbody>
-              <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-medium">Gmail</th><td class="py-3">25 MB send; 50 MB receive</td></tr>
-              <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-medium">Outlook.com / Hotmail</th><td class="py-3">20 MB</td></tr>
-              <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-medium">Yahoo Mail</th><td class="py-3">25 MB send</td></tr>
-              <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-medium">Proton Mail</th><td class="py-3">25 MB</td></tr>
-              <tr class="border-b border-line"><th scope="row" class="py-3 pr-6 font-medium">Apple iCloud Mail</th><td class="py-3">20 MB</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="mt-4 max-w-prose text-muted">MIME/Base64 encoding adds about 33% overhead, so targeting around 15–18 MB is safer for a 25 MB cap.</p>
+    {lang === 'en' && slug === 'email-video-compressor' && <EmailBudget />}
+    {slug === 'compress-video-to-25mb' && (
+      <section aria-labelledby="email-target">
+        <h2 id="email-target" class="text-4xl font-bold sm:text-5xl">Sending more than one attachment?</h2>
+        <p class="mt-4 max-w-prose text-muted">Use the <a class="font-semibold text-cobalt underline dark:text-butter" href="/email-video-compressor/#attachment-calculator">email attachment size calculator</a> to allow for photos, PDFs and message encoding before you choose a target.</p>
       </section>
     )}
 

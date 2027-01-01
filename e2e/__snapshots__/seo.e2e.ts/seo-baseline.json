@@ -850,7 +850,7 @@
     "status": 200,
     "lang": "en",
     "title": "Compress Video to 25 MB Free | EZ Video Compressor",
-    "description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+    "description": "Compress a video under 25 MB for a form or email. Choose a direct upload or email target and download an MP4. Free, no upload or watermark.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/compress-video-to-25mb/",
     "alternates": [],
@@ -859,7 +859,7 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:title": "Compress Video to 25 MB Free | EZ Video Compressor",
-      "og:description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+      "og:description": "Compress a video under 25 MB for a form or email. Choose a direct upload or email target and download an MP4. Free, no upload or watermark.",
       "og:url": "https://ezvideocompressor.com/compress-video-to-25mb/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -868,20 +868,21 @@
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
       "twitter:title": "Compress Video to 25 MB Free | EZ Video Compressor",
-      "twitter:description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+      "twitter:description": "Compress a video under 25 MB for a form or email. Choose a direct upload or email target and download an MP4. Free, no upload or watermark.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
     "ogLocaleAlternates": [],
     "headings": [
       "H1 Compress Video to 25 MB Free Fit a 25 MB limit.",
+      "H2 Sending more than one attachment?",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
       "H3 Save your video",
       "H2 What to expect.",
       "H3 Check what the limit covers",
-      "H3 Allow for a stricter recipient",
+      "H3 Keep text readable",
       "H2 Compress Video to 25 MB Free FAQ",
       "H2 Compress video for…",
       "H2 Tools"
@@ -898,6 +899,7 @@
       "/de/",
       "/discord-video-compressor/",
       "/email-video-compressor/",
+      "/email-video-compressor/#attachment-calculator",
       "/es/",
       "/fr/",
       "/how-it-works/",
@@ -936,7 +938,7 @@
         "@type": "WebApplication",
         "name": "Compress Video to 25 MB Free",
         "url": "https://ezvideocompressor.com/compress-video-to-25mb/",
-        "description": "Compress video to 25 MB in your browser. Target 24 MB for direct uploads or 18 MB for email attachments. Free, with no watermark.",
+        "description": "Compress a video under 25 MB for a form or email. Choose a direct upload or email target and download an MP4. Free, no upload or watermark.",
         "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -954,26 +956,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why aim for 24 MB instead of 25 MB?",
+            "name": "Why might a 24 MB video exceed a 25 MB limit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The extra megabyte gives the encoder room to vary while aiming below the upload cap."
+              "text": "A 24 MB target here means 25,165,824 bytes. A form that allows 25,000,000 bytes can reject it. Start with the 22 MB preset instead."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I attach a 24 MB video to an email?",
+            "name": "Can I attach a 25 MB video to an email?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It depends on how the limit is counted. Base64 turns 24 MB into about 32 MB before message headers."
+              "text": "A server with a 25 MB limit for the entire message may reject it. A 25 MB file takes about 34 MB once Base64 encoding and line breaks are included."
             }
           },
           {
             "@type": "Question",
-            "name": "Is 18 MB guaranteed to fit?",
+            "name": "Is the final file guaranteed to be under 25 MB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Other attachments and server rules can reduce the space available. Try 15 MB if the message bounces."
+              "text": "No. Check the downloaded size and lower the target if necessary. Video length, motion and audio affect the result."
             }
           },
           {
@@ -981,7 +983,7 @@
             "name": "How do I fit two clips in one email?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Divide the available space between them. For an 18 MB total target, try 9 MB per clip."
+              "text": "For a 25 MB message with no other attachments, try 8 MB per video. Adjust the split if one clip is much longer."
             }
           },
           {
@@ -2729,8 +2731,8 @@
   "/email-video-compressor/": {
     "status": 200,
     "lang": "en",
-    "title": "Email Video Compressor | EZ Video Compressor",
-    "description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
+    "title": "Compress Video for Email – Gmail & Outlook | EZ Video Compressor",
+    "description": "Compress video for email in your browser. Estimate a size for Gmail or Outlook, account for other attachments and download an MP4 without uploading it.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/email-video-compressor/",
     "alternates": [
@@ -2749,8 +2751,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "Email Video Compressor | EZ Video Compressor",
-      "og:description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
+      "og:title": "Compress Video for Email – Gmail & Outlook | EZ Video Compressor",
+      "og:description": "Compress video for email in your browser. Estimate a size for Gmail or Outlook, account for other attachments and download an MP4 without uploading it.",
       "og:url": "https://ezvideocompressor.com/email-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -2758,8 +2760,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Email Video Compressor | EZ Video Compressor",
-      "twitter:description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
+      "twitter:title": "Compress Video for Email – Gmail & Outlook | EZ Video Compressor",
+      "twitter:description": "Compress video for email in your browser. Estimate a size for Gmail or Outlook, account for other attachments and download an MP4 without uploading it.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -2773,20 +2775,22 @@
       "it_IT"
     ],
     "headings": [
-      "H1 Email Video Compressor Fit a video in your email.",
-      "H2 Email attachment limits",
+      "H1 Email Video Compressor Make your video fit.",
+      "H2 Email attachment size calculator",
+      "H3 How the estimate works",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
       "H3 Save your video",
       "H2 What to expect.",
-      "H3 Leave room for the message",
-      "H3 Keep the attachment playable",
+      "H3 When Gmail inserts a Drive link",
+      "H3 When Outlook rejects an attachment",
       "H2 Email Video Compressor FAQ",
       "H2 Compress video for…",
       "H2 Tools"
     ],
     "links": [
+      "#attachment-calculator",
       "#main",
       "/",
       "/about/",
@@ -2808,7 +2812,9 @@
       "/private-video-compressor/",
       "/pt/email-video-compressor/",
       "/terms/",
-      "/whatsapp-video-compressor/"
+      "/whatsapp-video-compressor/",
+      "https://support.microsoft.com/en-us/office/send-large-files-with-outlook-8c698842-b462-4a4c-8d53-5c5dd04f77ef",
+      "https://www.rfc-editor.org/rfc/rfc2045#section-6.8"
     ],
     "structuredData": [
       {
@@ -2836,7 +2842,7 @@
         "@type": "WebApplication",
         "name": "Email Video Compressor",
         "url": "https://ezvideocompressor.com/email-video-compressor/",
-        "description": "Compress a video for email in your browser. Pick a target for Gmail, Yahoo, Proton or Outlook and leave room for message encoding before attaching the MP4.",
+        "description": "Compress video for email in your browser. Estimate a size for Gmail or Outlook, account for other attachments and download an MP4 without uploading it.",
         "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -2854,26 +2860,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why did Gmail insert a Drive link?",
+            "name": "How small should a video be for email?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Gmail switches to Drive when attachments exceed its allowance. Check the combined size of everything attached, then try a smaller MP4."
+              "text": "If the entire message must fit within 25 MB, start with a 16 MB target. For a 20 MB message, try 13 MB. Lower the target if you attach other files."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does Outlook reject a video under 20 MB?",
+            "name": "Why is my video bigger after I attach it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The message, encoding and other attachments can count toward the limit. Work accounts and receiving servers can also enforce a lower cap."
+              "text": "Mail software commonly converts binary files to Base64 text. That adds about a third to the file size before line breaks, message text and headers."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the 20 MB pick guarantee delivery through Yahoo or Proton?",
+            "name": "What if I need to send two videos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It targets the video file size. If either mail server measures the encoded message, use Another size and leave more room."
+              "text": "Divide the suggested target between the clips. With a 16 MB total, two similar clips can use 8 MB each."
             }
           },
           {

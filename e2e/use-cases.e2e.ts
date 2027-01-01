@@ -5,8 +5,8 @@ import { probe } from './media';
 const cases = [
   { slug: 'compress-mp4', sizes: [], mode: 'preset' },
   { slug: 'compress-video-to-10mb', sizes: [9.5], mode: 'target' },
-  { slug: 'compress-video-to-25mb', sizes: [24, 18], mode: 'target' },
-  { slug: 'email-video-compressor', sizes: [20, 16], mode: 'target' },
+  { slug: 'compress-video-to-25mb', sizes: [22, 16], mode: 'target' },
+  { slug: 'email-video-compressor', sizes: [16, 13], mode: 'target' },
   { slug: 'whatsapp-video-compressor', sizes: [60, 15], mode: 'target' },
   { slug: 'compress-mov-to-mp4', sizes: [18], mode: 'preset' },
   { slug: 'private-video-compressor', sizes: [], mode: 'preset' },
@@ -38,3 +38,49 @@ for (const { slug, sizes, mode } of cases) {
     expect((await probe(out.path)).video?.codec).toBe('avc');
   });
 }
+
+test('email estimates match the examples and carry through to the compressor', async ({ page }) => {
+  await page.goto('/email-video-compressor/');
+  const limit = page.locator('#message-limit');
+  const other = page.locator('#other-files');
+  const result = page.locator('#budget-result');
+  const apply = page.locator('#apply-budget');
+  for (const row of await page.locator('#attachment-calculator tbody tr').all()) {
+    const [cap, files, target] = (await row.locator('th,td').allTextContents()).map(text => parseFloat(text) || 0);
+    await limit.fill(String(cap));
+    await other.fill(String(files));
+    await expect(result).toHaveText(`Suggested video target: ${target} MB`);
+    const encodedBytes = (target * 1024 ** 2 + files * 1_000_000) * (4 / 3) * (78 / 76);
+    expect(encodedBytes + 1_000_000).toBeLessThan(cap * 1_000_000);
+  }
+  await limit.fill('25');
+  for (const invalid of ['-1', '', '25', '100']) {
+    await other.fill(invalid);
+    await expect(apply).toBeDisabled();
+  }
+  await other.fill('2');
+  await apply.click();
+  await pick(page, fixture('1080p.mp4'));
+  await waitReady(page);
+  await expect(page.locator('#target-size')).toHaveValue('14');
+  await expect(page.locator('input[name="limit"]:checked')).toHaveValue('');
+  await page.locator('#target-unit').selectOption('GB');
+  await other.fill('0');
+  await apply.click();
+  await expect(page.locator('#target-unit')).toHaveValue('MB');
+  await expect(page.locator('#target-size')).toHaveValue('16');
+  await expect(page.locator('input[name="limit"]:checked')).toHaveValue('16');
+});
+
+test('the email calculator fits narrow screens and can be reached from the upload guide', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 750 });
+  await page.goto('/compress-video-to-25mb/');
+  await page.locator('a[href="/email-video-compressor/#attachment-calculator"]').click();
+  await expect(page.locator('#attachment-calculator')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('#message-limit').fill('20');
+  await page.locator('#other-files').fill('0.5');
+  await page.locator('#apply-budget').click();
+  await expect(page.locator('#target-size')).toHaveValue('12');
+  await expect(page.locator('#tool input[type="file"]')).toBeFocused();
+});

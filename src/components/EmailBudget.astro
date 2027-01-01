@@ -1,0 +1,89 @@
+<section id="attachment-calculator" aria-labelledby="budget-heading" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+  <div class="min-w-0">
+    <h2 id="budget-heading" class="text-4xl font-bold sm:text-5xl">Email attachment size calculator</h2>
+    <p class="mt-4 max-w-prose text-muted">What size video can you email? Start with the smaller of your sending limit and the recipient’s limit. A 2 MB PDF can bring a 16 MB video target down to 14 MB.</p>
+    <p class="mt-4 max-w-prose text-muted">Sending the video through a form instead? <a class="font-semibold text-cobalt underline dark:text-butter" href="/compress-video-to-25mb/">Compress a video for a 25 MB upload</a>.</p>
+  </div>
+  <div class="min-w-0">
+    <div id="budget-controls" hidden>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="font-medium">Message limit (MB)
+          <input class="field" id="message-limit" type="number" inputmode="decimal" value="25" min="1" step="any" required />
+        </label>
+        <label class="font-medium">Other attachments (MB)
+          <input class="field" id="other-files" type="number" inputmode="decimal" value="0" min="0" step="any" required />
+        </label>
+      </div>
+      <p class="mt-6 font-display text-2xl font-semibold tabular" id="budget-result" role="status"></p>
+      <button type="button" class="btn-primary mt-4" id="apply-budget">Use this target</button>
+    </div>
+    <div class="mt-6 overflow-x-auto" role="region" aria-label="Example attachment sizes" tabindex="0">
+      <table class="w-full min-w-[30rem] border-collapse text-left">
+        <caption class="mb-3 text-left text-sm text-muted">Video targets for common email limits</caption>
+        <thead>
+          <tr class="border-b-2 border-cobalt dark:border-butter">
+            <th scope="col" class="py-3 pr-6">Message limit</th>
+            <th scope="col" class="py-3 pr-6">Other files</th>
+            <th scope="col" class="py-3">Video target</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[[25, 0, 16], [25, 2, 14], [20, 0, 13], [10, 0, 6]].map(([limit, other, target]) => (
+            <tr class="border-b border-line">
+              <th scope="row" class="py-3 pr-6 font-medium">{limit} MB</th>
+              <td class="py-3 pr-6">{other ? other + ' MB' : 'None'}</td>
+              <td class="py-3">{target} MB</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="mt-6 font-display text-xl font-semibold">How the estimate works</h3>
+    <p class="mt-2 max-w-prose text-muted">Enter the total size of your other files before attaching them. We reserve 1 MB for text and headers and allow for <a class="font-semibold text-cobalt underline dark:text-butter" href="https://www.rfc-editor.org/rfc/rfc2045#section-6.8">Base64 encoding and line breaks</a>. The estimate treats each input MB as one million bytes and rounds down to a whole target in the compressor’s units of 1,048,576 bytes.</p>
+    <p class="mt-4 max-w-prose text-muted">Your provider may count only the attachments or the whole email. Check your account limit and the final MP4 size. <a class="font-semibold text-cobalt underline dark:text-butter" href="https://support.microsoft.com/en-us/office/send-large-files-with-outlook-8c698842-b462-4a4c-8d53-5c5dd04f77ef">Microsoft’s Outlook guide</a> explains why limits vary by account.</p>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const limit = document.getElementById('message-limit');
+    const files = document.getElementById('other-files');
+    const apply = document.getElementById('apply-budget');
+    const result = document.getElementById('budget-result');
+    const tool = document.getElementById('tool');
+
+    function calculate() {
+      const valid = limit.checkValidity() && files.checkValidity();
+      // Four Base64 characters per three bytes, plus CRLF after each 76 characters.
+      const rawMB = (limit.valueAsNumber - 1) * (3 / 4) * (76 / 78) - files.valueAsNumber;
+      const target = Math.floor(rawMB * 1_000_000 / 1024 ** 2);
+      apply.disabled = !valid || !Number.isSafeInteger(target) || target < 1;
+      result.textContent = !valid || !Number.isSafeInteger(target)
+        ? 'Enter a limit of at least 1 MB and a nonnegative size for other files.'
+        : target < 1
+          ? 'Less than 1 MB remains. Remove attachments or share a link.'
+          : `Suggested video target: ${target} MB`;
+      return target;
+    }
+
+    for (const field of [limit, files]) field.addEventListener('input', calculate);
+    apply.addEventListener('click', () => {
+      const target = calculate();
+      if (apply.disabled) return;
+      if (!['idle', 'ready'].includes(tool.dataset.state)) {
+        result.textContent = 'Finish the current export or return to the video settings first.';
+        return;
+      }
+      const size = tool.querySelector('#target-size');
+      tool.querySelector('input[name="mode"][value="target"]').click();
+      tool.querySelector('#target-unit').value = 'MB';
+      size.value = String(target);
+      size.dispatchEvent(new Event('input', { bubbles: true }));
+      result.textContent = `Video target set to ${target} MB.`;
+      const focus = tool.dataset.state === 'idle' ? tool.querySelector('input[type="file"]') : size;
+      focus.focus({ preventScroll: true });
+      tool.scrollIntoView({ block: 'start' });
+    });
+    calculate();
+    document.getElementById('budget-controls').hidden = false;
+  })();
+</script>
