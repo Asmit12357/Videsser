@@ -14,8 +14,8 @@ const limit = (page: Page, name: string) => page.getByRole('radio', { name: new 
 
 test('the Discord page has its exact title and links to the general compressor', async ({ page }) => {
   await page.goto(PAGE);
-  expect(await page.title()).toBe('Discord Video Compressor | EZ Video Compressor');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Discord video compressor Make it fit on Discord.');
+  expect(await page.title()).toBe('Discord Video Compressor for 20 MB & 50 MB | EZ Video Compressor');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Discord video compressor Fit your upload limit.');
   await expect(page.getByRole('link', { name: 'Open the video compressor' })).toHaveAttribute('href', '/');
   await expect(page.locator('main').getByRole('link', { name: 'video compressor', exact: true })).toHaveAttribute('href', '/');
 });
@@ -86,7 +86,7 @@ test('the home page links to the Discord page', async ({ page }) => {
   // The words around the link keep their spaces.
   await expect(link.locator('xpath=..')).toHaveText('Sending to Discord? Our Discord video compressor has one-click sizes for free and Nitro Basic accounts.');
   await link.click();
-  await expect(page).toHaveTitle('Discord Video Compressor | EZ Video Compressor');
+  await expect(page).toHaveTitle('Discord Video Compressor for 20 MB & 50 MB | EZ Video Compressor');
   // The resolution menu is gone, so the FAQ no longer tells people to pick one.
   await page.goto('/');
   await expect(page.getByText(/720p|480p/)).toHaveCount(0);
@@ -100,4 +100,21 @@ test('the home page compressor has no Discord quick picks and still opens on a q
   await expect(page.locator('input[name="limit"]')).toHaveCount(0);
   await page.getByText('Hit a file size', { exact: true }).click();
   await expect(page.getByLabel('Aim for about')).toHaveValue('25');
+});
+
+test('the Discord duration guide compares both target sizes on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto(PAGE);
+  await page.locator('a[href="#discord-duration"]').click();
+  const guide = page.locator('#discord-duration');
+  await expect(guide).toBeInViewport();
+  const rows = guide.locator('tbody tr');
+  await expect(rows).toHaveCount(5);
+  for (const [i, seconds] of [30, 60, 120, 300, 600].entries()) {
+    const rates = [18, 45].map(mb => Math.floor((mb * 1024 ** 2 * 8 * 0.92) / seconds / 1000 - 96));
+    await expect(rows.nth(i).locator('td')).toHaveText(rates.map(rate => rate.toLocaleString('en-US') + ' kbps'));
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await guide.getByRole('link', { name: '10 MB video compressor' }).click();
+  await expect(page).toHaveURL(/\/compress-video-to-10mb\/$/);
 });

@@ -84,3 +84,26 @@ test('the email calculator fits narrow screens and can be reached from the uploa
   await expect(page.locator('#target-size')).toHaveValue('12');
   await expect(page.locator('#tool input[type="file"]')).toBeFocused();
 });
+
+test('WhatsApp upload time estimates handle slow, fast and invalid connections', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto('/whatsapp-video-compressor/');
+  await page.locator('a[href="#whatsapp-time"]').click();
+  const speed = page.locator('#upload-speed');
+  await expect(speed).toBeInViewport();
+  const times = page.locator('[data-time-mb]');
+  await expect(times).toHaveText(['4 min 12 sec', '1 min 3 sec']);
+  await speed.fill('10');
+  await expect(times).toHaveText(['51 sec', '13 sec']);
+  for (const invalid of ['', '0', '-1']) {
+    await speed.fill(invalid);
+    await expect(page.locator('#speed-error')).toBeVisible();
+    await expect(times).toHaveText(['—', '—']);
+  }
+  await speed.fill('0.5');
+  await expect(page.locator('#speed-error')).toBeHidden();
+  await expect(times).toHaveText(['16 min 47 sec', '4 min 12 sec']);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.locator('#whatsapp-time a[href="#tool"]').click();
+  await expect(page.locator('#tool')).toBeInViewport();
+});

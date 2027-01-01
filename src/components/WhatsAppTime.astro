@@ -1,0 +1,53 @@
+---
+import { pages } from '../lib/useCases';
+
+const targets = pages['whatsapp-video-compressor'].limits!;
+---
+<section id="whatsapp-time" aria-labelledby="time-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+  <div class="min-w-0">
+    <h2 id="time-title" class="text-4xl font-bold sm:text-5xl">How long will my WhatsApp video take to send?</h2>
+    <p class="mt-4 max-w-prose text-muted">At 2 Mbps, a video at the 15 MB target takes about a minute to upload. At 60 MB, allow about four minutes. This assumes a steady connection.</p>
+  </div>
+  <div class="min-w-0">
+    <div id="time-controls" hidden>
+      <label class="font-medium">Upload speed (Mbps)
+        <input id="upload-speed" type="number" class="field" value="2" min="0.01" step="any" inputmode="decimal" required />
+      </label>
+      <p class="mt-4 text-sm text-muted">Use the upload speed from your connection test. This calculator does not run a speed test or send your video.</p>
+      <div role="status" aria-atomic="true" class="mt-6 grid gap-5 sm:grid-cols-2">
+        {targets.map(({ aimMB, label }) => (
+          <div class="rounded-2xl border border-line px-4 py-3">
+            <p class="font-medium">{label} · {aimMB} MB</p>
+            <p class="mt-2 font-display text-2xl font-semibold tabular" data-time-mb={aimMB}></p>
+          </div>
+        ))}
+      </div>
+      <p id="speed-error" class="mt-2 text-danger" role="alert" hidden>Enter an upload speed of at least 0.01 Mbps.</p>
+    </div>
+    <p class="mt-4 max-w-prose text-muted">We divide the target size in bits by the upload speed. Actual file size, network congestion and WhatsApp processing can change the time. For a quick send, choose Faster upload in the <a class="font-semibold text-cobalt underline dark:text-butter" href="#tool">compressor</a>.</p>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const speed = document.getElementById('upload-speed');
+    const error = document.getElementById('speed-error');
+    const cards = document.querySelectorAll('[data-time-mb]');
+    function update() {
+      const valid = speed.checkValidity();
+      error.hidden = valid;
+      speed.setAttribute('aria-invalid', String(!valid));
+      for (const card of cards) {
+        if (!valid) {
+          card.textContent = '—';
+          continue;
+        }
+        const seconds = Math.ceil(Number(card.dataset.timeMb) * 1024 ** 2 * 8 / (speed.valueAsNumber * 1e6));
+        const minutes = Math.floor(seconds / 60);
+        card.textContent = minutes ? `${minutes} min ${seconds % 60} sec` : `${seconds} sec`;
+      }
+    }
+    speed.addEventListener('input', update);
+    update();
+    document.getElementById('time-controls').hidden = false;
+  })();
+</script>

@@ -2507,8 +2507,8 @@
   "/discord-video-compressor/": {
     "status": 200,
     "lang": "en",
-    "title": "Discord Video Compressor | EZ Video Compressor",
-    "description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
+    "title": "Discord Video Compressor for 20 MB & 50 MB | EZ Video Compressor",
+    "description": "Compress video for Discord under 20 MB or 50 MB. Compare clip lengths, choose a target and save an H.264 MP4 in your browser. No watermark or sign-up.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/discord-video-compressor/",
     "alternates": [
@@ -2527,8 +2527,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "Discord Video Compressor | EZ Video Compressor",
-      "og:description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
+      "og:title": "Discord Video Compressor for 20 MB & 50 MB | EZ Video Compressor",
+      "og:description": "Compress video for Discord under 20 MB or 50 MB. Compare clip lengths, choose a target and save an H.264 MP4 in your browser. No watermark or sign-up.",
       "og:url": "https://ezvideocompressor.com/discord-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -2536,8 +2536,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Discord Video Compressor | EZ Video Compressor",
-      "twitter:description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
+      "twitter:title": "Discord Video Compressor for 20 MB & 50 MB | EZ Video Compressor",
+      "twitter:description": "Compress video for Discord under 20 MB or 50 MB. Compare clip lengths, choose a target and save an H.264 MP4 in your browser. No watermark or sign-up.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -2551,24 +2551,25 @@
       "it_IT"
     ],
     "headings": [
-      "H1 Discord video compressor Make it fit on Discord.",
+      "H1 Discord video compressor Fit your upload limit.",
       "H2 What is Discord’s file size limit?",
-      "H2 Three steps to a video Discord will take.",
+      "H2 How to compress a video for Discord",
       "H3 Add your video",
       "H3 Pick your Discord limit",
       "H3 Download and send",
-      "H2 Discord’s upload limits.",
+      "H2 How long can a 20 MB Discord video be?",
       "H2 What to expect.",
       "H3 Close to the size, usually a little under",
       "H3 A smaller picture, made quickly",
       "H3 Long videos need more room",
-      "H3 An MP4 that Discord plays",
+      "H3 Which format should I use for Discord?",
       "H2 Discord video compressor FAQ",
       "H2 Not for Discord?",
       "H2 Compress video for…",
       "H2 Tools"
     ],
     "links": [
+      "#discord-duration",
       "#main",
       "/",
       "/about/",
@@ -2590,7 +2591,8 @@
       "/private-video-compressor/",
       "/pt/discord-video-compressor/",
       "/terms/",
-      "/whatsapp-video-compressor/"
+      "/whatsapp-video-compressor/",
+      "https://support.discord.com/hc/en-us/articles/25444343291031-File-Attachments-FAQ"
     ],
     "structuredData": [
       {
@@ -2618,7 +2620,7 @@
         "@type": "WebApplication",
         "name": "Discord Video Compressor",
         "url": "https://ezvideocompressor.com/discord-video-compressor/",
-        "description": "Compress a video to fit Discord's 20 MB free limit or Nitro Basic's 50 MB in your browser. Your video stays on your device. No sign-up, no watermark.",
+        "description": "Compress video for Discord under 20 MB or 50 MB. Compare clip lengths, choose a target and save an H.264 MP4 in your browser. No watermark or sign-up.",
         "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -2639,7 +2641,7 @@
             "name": "What is Discord’s file size limit?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "As of December 2026, free accounts can upload 20 MB per file (raised from 10 MB in August 2026), Nitro Basic 50 MB, and Nitro up to 1 GB. A Boost Level 2 server allows 50 MB for all members in that server; Level 3 allows 100 MB. The higher of your personal tier or the server’s Boost level applies, and the limits do not stack."
+              "text": "Discord lists 20 MB per file for free accounts, 50 MB for Nitro Basic and up to 1 GB for Nitro. Check the limit in your chat before choosing a target. A boosted server may allow larger files."
             }
           },
           {
@@ -2679,7 +2681,7 @@
             "name": "How long can a video be and still fit under 20 MB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It depends on the video. Short clips fit easily. For long ones, the tool shows the smallest size it can make for that length before you start, so you know straight away if it won’t fit."
+              "text": "At the 18 MB target with 96 kbps audio, two minutes leaves about 1,061 kbps for video. Five minutes leaves about 367 kbps. For gameplay, trimming a long clip usually keeps movement clearer than squeezing the whole recording into the same file."
             }
           },
           {
@@ -11645,8 +11647,8 @@
   "/whatsapp-video-compressor/": {
     "status": 200,
     "lang": "en",
-    "title": "WhatsApp Video Compressor | EZ Video Compressor",
-    "description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
+    "title": "Compress Video for WhatsApp Free | EZ Video Compressor",
+    "description": "Compress video for WhatsApp on your phone or computer. Compare upload times for 15 MB and 60 MB MP4s and see when to send a video as a document.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/whatsapp-video-compressor/",
     "alternates": [
@@ -11665,8 +11667,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "WhatsApp Video Compressor | EZ Video Compressor",
-      "og:description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
+      "og:title": "Compress Video for WhatsApp Free | EZ Video Compressor",
+      "og:description": "Compress video for WhatsApp on your phone or computer. Compare upload times for 15 MB and 60 MB MP4s and see when to send a video as a document.",
       "og:url": "https://ezvideocompressor.com/whatsapp-video-compressor/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -11674,8 +11676,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "WhatsApp Video Compressor | EZ Video Compressor",
-      "twitter:description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
+      "twitter:title": "Compress Video for WhatsApp Free | EZ Video Compressor",
+      "twitter:description": "Compress video for WhatsApp on your phone or computer. Compare upload times for 15 MB and 60 MB MP4s and see when to send a video as a document.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -11689,21 +11691,24 @@
       "it_IT"
     ],
     "headings": [
-      "H1 WhatsApp Video Compressor Shrink a video for WhatsApp.",
-      "H2 WhatsApp Media vs. Document",
+      "H1 WhatsApp Video Compressor Send a smaller video.",
+      "H2 How long will my WhatsApp video take to send?",
+      "H2 Should I send a WhatsApp video as media or a document?",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
       "H3 Save your video",
       "H2 What to expect.",
-      "H3 Media or Document?",
-      "H3 Spend fewer bytes on the upload",
+      "H3 Keep the original when detail matters",
+      "H3 Why a smaller video can still fail",
       "H2 WhatsApp Video Compressor FAQ",
       "H2 Compress video for…",
       "H2 Tools"
     ],
     "links": [
       "#main",
+      "#tool",
+      "#whatsapp-time",
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
@@ -11724,7 +11729,8 @@
       "/private-video-compressor/",
       "/pt/whatsapp-video-compressor/",
       "/terms/",
-      "/whatsapp-video-compressor/"
+      "/whatsapp-video-compressor/",
+      "https://blog.whatsapp.com/reactions-2gb-file-sharing-512-groups"
     ],
     "structuredData": [
       {
@@ -11752,7 +11758,7 @@
         "@type": "WebApplication",
         "name": "WhatsApp Video Compressor",
         "url": "https://ezvideocompressor.com/whatsapp-video-compressor/",
-        "description": "Compress a video for WhatsApp in your browser. Choose a smaller MP4 for chat or send it as a Document to preserve the file you exported.",
+        "description": "Compress video for WhatsApp on your phone or computer. Compare upload times for 15 MB and 60 MB MP4s and see when to send a video as a document.",
         "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -11770,34 +11776,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which target should I use for chat?",
+            "name": "How do I send a large video on WhatsApp without losing quality?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Try 60 MB for a standard chat video. Choose 15 MB if upload time matters more than detail. Check the actual output size before sending."
+              "text": "If the original fits the document limit, open the chat, tap the attachment or plus button, choose Document and select the original file. Compressing the video first can remove detail."
             }
           },
           {
             "@type": "Question",
-            "name": "Will compressing a video make it fit my Status?",
+            "name": "How small should I make a video for WhatsApp?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "WhatsApp Status allows up to 90 seconds. A smaller file still has the same duration, so trim a longer clip or post separate segments."
+              "text": "Try 15 MB if you need a faster upload. Use 60 MB for a longer clip when your chat allows it. These are suggested targets. Check the actual file size before sending."
             }
           },
           {
             "@type": "Question",
-            "name": "How do I keep WhatsApp from recompressing my MP4?",
+            "name": "Will compression make a video short enough for WhatsApp Status?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Attach the downloaded file as a Document. Sending through the photo and video picker lets WhatsApp process it as media."
+              "text": "No. The MP4 keeps the duration of the original. Trim the video to the length shown in your Status editor."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use this on a phone?",
+            "name": "Can I compress a video on my phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "WebCodecs VideoEncoder works best in current desktop and Android Chrome, Edge and Brave. Safari and Firefox support is limited or varies by version and codec. The app checks browser support automatically. Keep the tab open; shorter clips use less mobile memory."
+              "text": "Yes, if the browser supports your video and the required encoding tools. Keep this tab open. If the browser reports an unsupported codec, try a recent version of Chrome or Edge on a computer."
             }
           }
         ]
