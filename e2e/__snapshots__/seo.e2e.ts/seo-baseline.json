@@ -691,8 +691,8 @@
   "/compress-video-to-10mb/": {
     "status": 200,
     "lang": "en",
-    "title": "Compress Video to 10 MB Free | EZ Video Compressor",
-    "description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+    "title": "Compress Video to Under 10 MB | EZ Video Compressor",
+    "description": "Compress a video to under 10 MB for free in your browser. Save an MP4 and check its exact size against a 10,000,000-byte upload limit. No watermark or sign-up.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/compress-video-to-10mb/",
     "alternates": [],
@@ -700,8 +700,8 @@
       "og:type": "website",
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
-      "og:title": "Compress Video to 10 MB Free | EZ Video Compressor",
-      "og:description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+      "og:title": "Compress Video to Under 10 MB | EZ Video Compressor",
+      "og:description": "Compress a video to under 10 MB for free in your browser. Save an MP4 and check its exact size against a 10,000,000-byte upload limit. No watermark or sign-up.",
       "og:url": "https://ezvideocompressor.com/compress-video-to-10mb/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -709,27 +709,31 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compress Video to 10 MB Free | EZ Video Compressor",
-      "twitter:description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+      "twitter:title": "Compress Video to Under 10 MB | EZ Video Compressor",
+      "twitter:description": "Compress a video to under 10 MB for free in your browser. Save an MP4 and check its exact size against a 10,000,000-byte upload limit. No watermark or sign-up.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Compress Video to 10 MB Free Fit a 10 MB limit.",
+      "H1 Compress Video to Under 10 MB Fit your upload limit.",
+      "H2 Is my file under 10 MB?",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
       "H3 Save your video",
       "H2 What to expect.",
-      "H3 Check the upload rules",
-      "H3 Give each second more space",
-      "H2 Compress Video to 10 MB Free FAQ",
+      "H3 What changed in the test videos?",
+      "H3 When the form also needs a PDF",
+      "H3 Keep a screen recording readable",
+      "H2 Compress Video to Under 10 MB FAQ",
       "H2 Compress video for…",
       "H2 Tools"
     ],
     "links": [
       "#main",
+      "#size-check",
+      "#tool",
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
@@ -779,9 +783,9 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Compress Video to 10 MB Free",
+        "name": "Compress Video to Under 10 MB",
         "url": "https://ezvideocompressor.com/compress-video-to-10mb/",
-        "description": "Compress video to under 10 MB online for free. Target 9.5 MB for upload limits on forms and portals. No upload, sign-up or watermark.",
+        "description": "Compress a video to under 10 MB for free in your browser. Save an MP4 and check its exact size against a 10,000,000-byte upload limit. No watermark or sign-up.",
         "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -799,18 +803,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why target 9.5 MB for a 10 MB limit?",
+            "name": "How do I reduce a video to under 10 MB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The encoder estimates the final size. A 0.5 MB margin helps absorb small variations."
+              "text": "Choose the original clip, keep the 9.5 MB preset and compress it. Check the downloaded MP4 against the limit. If it reaches 10,000,000 bytes or more, set the target to 9 MB and try again with the original clip."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I get exactly 10 MB?",
+            "name": "Why does a form reject a file that says 10 MB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The final size varies with the footage. Check the download and lower the target if necessary."
+              "text": "A device may round the size down to 10 MB. Some devices also count 1,048,576 bytes per MB. A file marked 10 MB that way is 485,760 bytes over a 10,000,000-byte limit. If the file is already small enough, check the allowed format and duration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the target 9.5 MB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This compressor counts 1,048,576 bytes per MB, so the 9.5 MB setting means 9,961,472 bytes. The encoder leaves extra room when calculating the bitrate, but the final size varies with the recording."
             }
           },
           {
@@ -818,7 +830,7 @@
             "name": "How long can a 10 MB video be?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no fixed duration. A short clip has more room for detail than a long recording with the same file size."
+              "text": "There is no fixed duration. A two-minute video has about half as many bytes per second as a one-minute video at the same size. Check fine details such as captions in the preview."
             }
           },
           {
@@ -826,15 +838,7 @@
             "name": "Can I keep 1080p at 10 MB?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Automatic size targeting usually scales down to 360p or less. Use a larger budget if fine detail matters."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if the target is too small?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Check the minimum size shown for your clip. Trim it in an editor or split it if the portal allows multiple files."
+              "text": "The file size preset usually reduces resolution to 360p or less. If the portal requires 1080p, try a shorter recording with Best quality and check both the resolution and file size."
             }
           },
           {
@@ -842,7 +846,7 @@
             "name": "Should I compress a 9 MB video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "If it already meets the upload and format requirements, use the original to avoid losing detail."
+              "text": "If the original passes the size check and meets the form’s other requirements, submit it as it is to preserve detail."
             }
           }
         ]
@@ -860,7 +864,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Compress Video to 10 MB Free",
+            "name": "Compress Video to Under 10 MB",
             "item": "https://ezvideocompressor.com/compress-video-to-10mb/"
           }
         ]

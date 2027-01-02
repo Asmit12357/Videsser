@@ -111,7 +111,8 @@ test('WhatsApp upload time estimates handle slow, fast and invalid connections',
   await expect(page.locator('#tool')).toBeInViewport();
 });
 
-for (const cap of [5, 8, 50]) {
+const checkedSizes = [5, 8, 10, 50];
+for (const cap of checkedSizes) {
   test('compress-video-to-' + cap + 'mb checks byte boundaries locally on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 760 });
     await page.goto('/compress-video-to-' + cap + 'mb/');
@@ -143,6 +144,24 @@ for (const cap of [5, 8, 50]) {
   });
 }
 
+test('the 10 MB checker leaves the selected video and target intact', async ({ page }) => {
+  await page.goto('/compress-video-to-10mb/');
+  await pick(page, fixture('1080p.mp4'));
+  await waitReady(page);
+  const target = page.locator('#target-size');
+  await expect(target).toHaveValue('9.5');
+  await expect(target).toHaveAccessibleDescription(/strict 10 MB limit/);
+  await page.locator('label.tile', { hasText: 'Another size' }).click();
+  await target.fill('7');
+  await page.getByLabel('Check a saved video').setInputFiles(fixture('h264-aac-360p.mp4'));
+  await expect(page.locator('#size-result')).toContainText('under the limit');
+  await page.getByRole('link', { name: 'Back to the compressor' }).click();
+  await expect(page.locator('#tool')).toBeInViewport();
+  await expect(page.locator('#tool')).toHaveAttribute('data-state', 'ready');
+  await expect(page.locator('#tool [data-el="fileName"]')).toHaveText('1080p.mp4');
+  await expect(target).toHaveValue('7');
+});
+
 test('size pages link to all five sizes without JavaScript', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
   for (const cap of [5, 8, 10, 25, 50]) {
@@ -152,7 +171,7 @@ test('size pages link to all five sizes without JavaScript', async ({ browser, b
       await expect(nav.getByRole('link', { name: 'Compress to ' + size + ' MB', exact: true }))
         .toHaveAttribute('href', '/compress-video-to-' + size + 'mb/');
     }
-    if ([5, 8, 50].includes(cap)) {
+    if (checkedSizes.includes(cap)) {
       await expect(page.locator('#check-controls')).toBeHidden();
       await expect(page.locator('#size-check')).toBeVisible();
       await expect(page.locator('tbody tr')).not.toHaveCount(0);
