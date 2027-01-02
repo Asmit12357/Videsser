@@ -4,6 +4,9 @@ import { probe } from './media';
 
 const cases = [
   { slug: 'compress-mp4', sizes: [], mode: 'preset' },
+  { slug: 'compress-video-to-5mb', sizes: [4.5], mode: 'target' },
+  { slug: 'compress-video-to-8mb', sizes: [7], mode: 'target' },
+  { slug: 'compress-video-to-50mb', sizes: [45], mode: 'target' },
   { slug: 'compress-video-to-10mb', sizes: [9.5], mode: 'target' },
   { slug: 'compress-video-to-25mb', sizes: [22, 16], mode: 'target' },
   { slug: 'email-video-compressor', sizes: [16, 13], mode: 'target' },
@@ -106,4 +109,54 @@ test('WhatsApp upload time estimates handle slow, fast and invalid connections',
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.locator('#whatsapp-time a[href="#tool"]').click();
   await expect(page.locator('#tool')).toBeInViewport();
+});
+
+for (const cap of [5, 8, 50]) {
+  test('compress-video-to-' + cap + 'mb checks byte boundaries locally on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 760 });
+    await page.goto('/compress-video-to-' + cap + 'mb/');
+    await page.getByRole('link', { name: 'Check my file size' }).click();
+    await expect(page.locator('#size-check')).toBeInViewport();
+    const file = page.getByLabel('Check a saved video');
+    const result = page.locator('#size-result');
+    const limit = cap * 1_000_000;
+    const requests: string[] = [];
+    page.on('request', request => requests.push(request.url()));
+    for (const [bytes, expected] of [
+      [limit - 1, '1 byte under the limit'],
+      [limit, 'Exactly at the limit'],
+      [limit + 1, '1 byte over the limit'],
+      [0, 'This file is empty'],
+    ] as const) {
+      await file.evaluate((input: HTMLInputElement, length) => {
+        const files = new DataTransfer();
+        files.items.add(new File([new Uint8Array(length)], 'clip.mp4', { type: 'video/mp4' }));
+        input.files = files.files;
+        input.dispatchEvent(new Event('change'));
+      }, bytes);
+      await expect(result).toContainText(expected);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    }
+    await file.setInputFiles([]);
+    await expect(result).toBeEmpty();
+    expect(requests).toEqual([]);
+  });
+}
+
+test('size pages link to all five sizes without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  for (const cap of [5, 8, 10, 25, 50]) {
+    await page.goto('/compress-video-to-' + cap + 'mb/');
+    const nav = page.getByRole('navigation', { name: 'More video tools' });
+    for (const size of [5, 8, 10, 25, 50]) {
+      await expect(nav.getByRole('link', { name: 'Compress to ' + size + ' MB', exact: true }))
+        .toHaveAttribute('href', '/compress-video-to-' + size + 'mb/');
+    }
+    if ([5, 8, 50].includes(cap)) {
+      await expect(page.locator('#check-controls')).toBeHidden();
+      await expect(page.locator('#size-check')).toBeVisible();
+      await expect(page.locator('tbody tr')).not.toHaveCount(0);
+    }
+  }
+  await page.close();
 });

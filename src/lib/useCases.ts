@@ -1,3 +1,5 @@
+import { planOutput } from './plan';
+import { AUDIO_KBPS, DEFAULT_SETTINGS, planTargetBitrate } from './settings';
 import { dict } from '../i18n';
 import { HTML_LANG, localePath, type Lang, type ToolSlug } from '../i18n/languages';
 
@@ -11,9 +13,16 @@ export const tools = [
 
 export const englishOnlyTools = [
   { slug: 'compress-mp4', title: 'Compress MP4 Free Online, No Upload', label: 'Compress MP4' },
+  { slug: 'compress-video-to-5mb', title: 'Compress Video to 5 MB Free', label: 'Compress to 5 MB', cap: 5 },
+  { slug: 'compress-video-to-8mb', title: 'Compress Video to 8 MB Free', label: 'Compress to 8 MB', cap: 8 },
   { slug: 'compress-video-to-10mb', title: 'Compress Video to 10 MB Free', label: 'Compress to 10 MB' },
   { slug: 'compress-video-to-25mb', title: 'Compress Video to 25 MB Free', label: 'Compress to 25 MB' },
+  { slug: 'compress-video-to-50mb', title: 'Compress Video to 50 MB Free', label: 'Compress to 50 MB', cap: 50 },
 ] as const;
+// Keep the shared navigation stable. Show the full list on size-specific pages only.
+export const featuredTools = englishOnlyTools.filter(({ slug }) =>
+  ['compress-mp4', 'compress-video-to-10mb', 'compress-video-to-25mb'].includes(slug)
+);
 export type EnglishToolSlug = typeof englishOnlyTools[number]['slug'];
 
 type FAQ = { q: string; a: string };
@@ -84,6 +93,109 @@ export const pages: Record<string, UseCase> = {
       { q: 'Can I shrink an MP4 without losing quality?', a: 'Re-encoding can remove detail. Start with the original and compare the preview before sharing.' },
       { q: 'Why won’t my MP4 open?', a: 'MP4 is a container. Your browser needs a decoder for the video inside it. Try another device if the codec is unsupported.' },
       { q: 'Does the free version add a watermark?', a: 'No. You can download the compressed MP4 without a watermark or an account.' },
+    ],
+  },
+  'compress-video-to-5mb': {
+    description: 'Compress a video to under 5 MB for an application form. Make an MP4 in your browser for free and check the download against a strict 5,000,000-byte limit.',
+    headline: 'Fit your clip under 5 MB.',
+    intro: 'Submitting a video introduction? Start with the 4.5 MB target, then check the exact size of the MP4 before attaching it. Your video stays on this device.',
+    limits: [{ label: 'Application form', limit: '5 MB', aimMB: 4.5 }],
+    targetNote: 'The 4.5 MB setting aims for 4,718,592 bytes. Leave room for the encoder to vary.',
+    steps: [
+      'Check the form for a time limit and accepted formats. Choose the shortest take that answers the prompt.',
+      'Keep the 4.5 MB target and H.264 for an MP4. Keep sound on if the reviewer needs to hear you.',
+      'Download the file and use the size checker above. Play the last few seconds to make sure your answer is complete.',
+    ],
+    reference: {
+      caption: 'Which files fit a strict 5 MB form?',
+      columns: ['File size', 'Under 5 MB?', 'Next step'],
+      rows: [
+        ['4,900,000 bytes', 'Yes', 'Check the format and duration.'],
+        ['5,000,000 bytes', 'Exactly at cap', 'Reduce it if the form says “under”.'],
+        ['5,242,880 bytes', 'No', 'Try the 4.5 MB setting.'],
+      ],
+    },
+    guidance: [
+      ['A file can say 5 MB and still be too big', 'Some devices count 1,048,576 bytes per MB. A file shown as 5 MB that way is 242,880 bytes over a decimal 5 MB limit. Check the byte count before recording another take.'],
+      ['Keep speech clear in a small file', 'For a one-minute introduction, set the phone down and use a plain background. Trim the moments when you reach for the camera in your editor. Less movement leaves more room for detail in your face.'],
+    ],
+    faqs: [
+      { q: 'How do I compress a video to less than 5 MB?', a: 'Select your clip and keep the 4.5 MB setting. Compress, download and check the result. If it is still too large, choose Another size and try 4 MB from the original.' },
+      { q: 'What if the 5 MB limit includes my résumé?', a: 'Subtract the other files first. A 1,000,000-byte PDF leaves 4,000,000 bytes for video. Try a 3.5 MB target and check the combined total.' },
+      { q: 'Can a two-minute introduction fit?', a: 'The 4.5 MB target allows about 193 kbps for picture with 96 kbps audio over two minutes. Check facial detail and shorten the clip if you can.' },
+      { q: 'Does this tool trim my video?', a: 'It keeps the duration. Cut unwanted footage in your phone or desktop editor before compressing.' },
+      { q: 'Why did a form reject a file under 5 MB?', a: 'Check whether the form requires a particular codec, extension, duration or total size across attachments. Renaming a file does not change its format.' },
+      { q: 'Should I compress an MP4 that already fits?', a: 'Keep the original if the form accepts it. Encoding again can soften the picture.' },
+    ],
+  },
+  'compress-video-to-8mb': {
+    description: 'Compress video to under 8 MB free in your browser. Compare sound on and off for short clips, export an MP4 and check the exact file size without uploading.',
+    headline: 'Share a clip under 8 MB.',
+    intro: 'Choose a 7 MB target for a short screen recording or chat attachment. If the clip explains itself, removing sound can leave more room for the picture.',
+    limits: [{ label: 'Chat attachment', limit: '8 MB', aimMB: 7 }],
+    targetNote: 'The 7 MB setting leaves space below 8,000,000 bytes. Check the saved MP4 before sending.',
+    steps: [
+      'Open your screen recording. If only one action matters, trim the recording to that step in your editor first.',
+      'Keep the 7 MB target. For a silent demo, open More options and choose Remove the sound.',
+      'Download the MP4. Check that the cursor and error message are visible at the size your recipient will see.',
+    ],
+    reference: {
+      caption: 'Estimated video bitrate at the 7 MB target with 96 kbps audio or no sound',
+      columns: ['Length', 'With audio', 'Muted'],
+      rows: [30, 60, 120, 300, 360].map(seconds => {
+        const rate = (audio: number) => {
+          const plan = planTargetBitrate(7 * 1024 ** 2, seconds, audio);
+          return plan.feasible ? plan.videoKbps.toLocaleString('en-US') + ' kbps' : 'Trim first';
+        };
+        return [seconds + ' sec', rate(AUDIO_KBPS), rate(0)];
+      }),
+    },
+    guidance: [
+      ['Decide whether to keep the sound', 'Keep narration when it explains a bug. For a silent walkthrough with an unused microphone track, removing it frees up to 96 kbps for the picture at this target. A video with no audio track already has that space.'],
+      ['Make small text legible', 'Record just the app window and zoom in on the error before recording. Pause briefly on the message so a viewer can stop there and read it.'],
+    ],
+    faqs: [
+      { q: 'How do I make an 8 MB MP4 for chat?', a: 'Use the 7 MB quick pick and H.264. Download the file and check that it is below 8,000,000 bytes before attaching it.' },
+      { q: 'Is 8 MB the current Discord limit?', a: 'Check your upload dialog. Many accounts allow more than 8 MB. Use the largest size your destination accepts when detail matters.' },
+      { q: 'Why can a muted clip be about the same size?', a: 'In target mode the compressor can use the freed audio budget for video. Choose a smaller target if you also need fewer bytes.' },
+      { q: 'How long can a video under 8 MB be?', a: 'At the 7 MB target, five minutes with 96 kbps audio leaves only about 84 kbps for video. A shorter recording usually makes a much clearer demo.' },
+      { q: 'Will muting change the original recording?', a: 'No. The downloaded copy has no sound when you select Remove the sound. Keep the source file if you might need the narration later.' },
+      { q: 'Can I use this for a phone recording?', a: 'Yes, if the browser can decode the recording and encode the output. Keep the tab open until the download is ready.' },
+    ],
+  },
+  'compress-video-to-50mb': {
+    description: 'Compress a large video to under 50 MB free, without uploading it. See how duration affects resolution, save an MP4 and check the file against a 50 MB cap.',
+    headline: 'Get under 50 MB.',
+    intro: 'Start at 45 MB for a presentation, lecture or longer recording. Compare the estimates below before deciding whether to send the whole video or a shorter excerpt.',
+    limits: [{ label: 'Large attachment', limit: '50 MB', aimMB: 45 }],
+    targetNote: 'The 45 MB setting aims for about 47.2 million bytes. Verify the download against the 50 MB cap.',
+    steps: [
+      'Choose the original recording. Keep your device plugged in for a long export and leave the browser tab open.',
+      'Use the 45 MB target. Keep narration for a lecture and compare the duration estimates with your recording.',
+      'Download the MP4, check the byte count and play a slide with small labels. If text is hard to read, try a shorter excerpt.',
+    ],
+    reference: {
+      caption: 'Automatic settings at a 45 MB target for a 300 MB, 1080p recording at 30 fps with 96 kbps audio',
+      columns: ['Length', 'Picture', 'Video bitrate'],
+      rows: [2, 5, 10, 15, 30].map(minutes => {
+        const plan = planOutput({ ...DEFAULT_SETTINGS, mode: 'target', targetBytes: 45 * 1024 ** 2 }, {
+          bytes: 300_000_000, durationSec: minutes * 60, width: 1920, height: 1080, fps: 30,
+          hasAudio: true, audioBps: AUDIO_KBPS * 1000, videoBps: null,
+        });
+        return [minutes + ' min', plan.height + 'p', (plan.videoBps / 1000).toLocaleString('en-US') + ' kbps'];
+      }),
+    },
+    guidance: [
+      ['Check slides before sending a lecture', 'Automatic sizing favors speed. A recording longer than ten minutes starts at up to 240p and can shrink further. Send the original slide deck alongside the video if the platform allows it.'],
+      ['Split by subject when the limit is per file', 'If two separate uploads are allowed, cut at a chapter break in your editor and compress each part from the original. If the cap covers the entire submission, splitting alone will not help.'],
+    ],
+    faqs: [
+      { q: 'Can I compress a 100 MB or 500 MB video to 50 MB?', a: 'Try the 45 MB preset. Duration determines how much data is available per second. A short high-bitrate original is easier to shrink than a long lecture.' },
+      { q: 'Can a 30-minute video fit under 50 MB?', a: 'The 45 MB target leaves about 96 kbps for video with 96 kbps audio over 30 minutes. Speech may carry the lesson, but small text will be hard to read.' },
+      { q: 'Will the output stay at 1080p?', a: 'Automatic sizing reduces resolution. If viewers must read fine detail, share a link to the original or export a shorter segment at a higher resolution.' },
+      { q: 'Why did I get a file much smaller than 45 MB?', a: 'A still slide or simple scene can take fewer bits to encode. The target is an estimate. Review the result before deciding to change settings.' },
+      { q: 'How long will a 50 MB upload take?', a: 'At a steady 5 Mbps, 50 million bytes take about 80 seconds to send. Allow extra time for network overhead and processing.' },
+      { q: 'What if my download exceeds 50 MB?', a: 'Choose Another size and try 42 MB from the original. If the tool shows a higher minimum, shorten the recording or share it by link.' },
     ],
   },
   'compress-video-to-10mb': {

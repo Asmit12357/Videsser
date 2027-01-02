@@ -1,0 +1,49 @@
+---
+interface Props { cap: number }
+const { cap } = Astro.props;
+const bytes = cap * 1_000_000;
+---
+<section aria-labelledby="size-check" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+  <div>
+    <h2 id="size-check" class="text-4xl font-bold sm:text-5xl">Is my file under {cap} MB?</h2>
+    <p class="mt-4 max-w-prose text-muted">For a strict {cap} MB limit, look for fewer than {bytes.toLocaleString('en-US')} bytes in the file properties. Rounding can hide a few extra bytes.</p>
+  </div>
+  <div class="min-w-0" id="check-controls" hidden>
+    <label class="font-medium">Check a saved video
+      <input id="size-file" class="field" type="file" accept="video/*" data-bytes={bytes} aria-describedby="check-help" />
+    </label>
+    <p id="check-help" class="mt-4 text-sm text-muted">Choose your original or downloaded MP4. This check uses only its size on your device. It does not upload the file or check format rules.</p>
+    <p role="status" id="size-result" class="mt-4 font-semibold" aria-atomic="true"></p>
+    <a class="mt-4 inline-flex min-h-11 items-center font-semibold text-cobalt underline dark:text-butter" href="#tool">Back to the compressor</a>
+  </div>
+</section>
+<style is:inline>
+  #size-file::file-selector-button {
+    margin-inline-end: 0.75rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+<script is:inline>
+  (() => {
+    const input = document.getElementById('size-file');
+    const result = document.getElementById('size-result');
+    const limit = Number(input.dataset.bytes);
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      if (!file || !file.size) {
+        result.textContent = file ? 'This file is empty. Choose another video.' : '';
+        return;
+      }
+      const difference = limit - file.size;
+      const gap = Math.abs(difference).toLocaleString('en-US');
+      const unit = Math.abs(difference) === 1 ? 'byte' : 'bytes';
+      const verdict = difference === 0
+        ? 'Exactly at the limit. Choose a smaller target for a strict cutoff.'
+        : gap + ' ' + unit + (difference > 0 ? ' under the limit.' : ' over the limit. Try a smaller target.');
+      result.textContent = file.size.toLocaleString('en-US') + (file.size === 1 ? ' byte. ' : ' bytes. ') + verdict;
+    });
+    document.getElementById('check-controls').hidden = false;
+  })();
+</script>

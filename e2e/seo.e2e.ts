@@ -1,3 +1,4 @@
+import { englishToolPaths } from './english-tools';
 import { expect, test } from '@playwright/test';
 import { dict } from '../src/i18n';
 import { HTML_LANG, TOOL_SLUGS, TRANSLATED_LANGS, splitPath } from '../src/i18n/languages';
@@ -58,7 +59,7 @@ test('each indexable page has its own title, description and address, reached wi
     expect(response.status(), path).toBe(200);
     await page.goto(path);
     const { lang, page: barePath } = splitPath(path);
-    const englishOnly = ['/compress-mp4/', '/compress-video-to-10mb/', '/compress-video-to-25mb/'].includes(path);
+    const englishOnly = englishToolPaths.includes(path);
     if (englishOnly || TOOL_SLUGS.some(slug => barePath === `/${slug}/`)) {
       const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(text => JSON.parse(text));
       expect(schemas.map(schema => schema['@type']).sort()).toEqual(['BreadcrumbList', 'FAQPage', 'Organization', 'WebApplication']);

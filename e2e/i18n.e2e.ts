@@ -1,3 +1,4 @@
+import { englishToolPaths } from './english-tools';
 import { expect, test, type Page } from '@playwright/test';
 import { dict } from '../src/i18n';
 import { HREFLANG, HTML_LANG, LANGS, LANGUAGE_NAMES, OG_LOCALE, TRANSLATED_LANGS, TRANSLATED_PAGES, localePath, type Lang } from '../src/i18n/languages';
@@ -36,7 +37,7 @@ for (const lang of LANGS) {
 }
 
 test('English-only pages and error pages have no language copies', async ({ request }) => {
-  for (const path of ['/privacy/', '/terms/', '/compress-mp4/', '/compress-video-to-10mb/', '/compress-video-to-25mb/', '/404.html', '/es/404.html']) {
+  for (const path of ['/privacy/', '/terms/', ...englishToolPaths, '/404.html', '/es/404.html']) {
     expect(alternatesIn(await (await request.get(path)).text()), path).toEqual([]);
   }
 });

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import FileSizeCheck from '../FileSizeCheck.astro';
 import WhatsAppTime from '../WhatsAppTime.astro';
 import EmailBudget from '../EmailBudget.astro';
 import Compressor from '../Compressor.astro';
@@ -26,7 +27,9 @@ const page = local && copy ? {
         limit: lang === 'fr' ? item.limit?.replace('MB', 'Mo') : item.limit,
       })),
 } : base;
-const title = local?.title ?? [...tools, ...englishOnlyTools].find(tool => tool.slug === slug)!.title;
+const tool = [...tools, ...englishOnlyTools].find(tool => tool.slug === slug)!;
+const title = local?.title ?? tool.title;
+const cap = 'cap' in tool ? tool.cap : undefined;
 const description = 'description' in page ? page.description : page.intro;
 const seoTitle = lang === 'en' && slug === 'email-video-compressor'
   ? 'Compress Video for Email – Gmail & Outlook | EZ Video Compressor'
@@ -44,6 +47,7 @@ const reference = lang === 'en' ? base?.reference : undefined;
     </h1>
     <p class="mt-6 max-w-xl text-xl text-white/90">
       {page.intro}
+      {cap && <a href="#size-check" class="mt-4 block font-semibold text-butter underline">Check my file size</a>}
       {lang === 'en' && slug === 'whatsapp-video-compressor' && (
         <a href="#whatsapp-time" class="mt-4 block font-semibold text-butter underline">Compare upload times</a>
       )}
@@ -86,6 +90,7 @@ const reference = lang === 'en' ? base?.reference : undefined;
       </section>
     )}
 
+    {cap && <FileSizeCheck cap={cap} />}
     {reference && (
       <table class="w-full border-collapse text-left text-sm sm:text-base">
         <caption class="mb-5 text-left font-display text-2xl font-semibold">{reference.caption}</caption>
@@ -159,5 +164,5 @@ const reference = lang === 'en' ? base?.reference : undefined;
     </section>
 
   </div>
-  <MoreTools lang={lang} />
+  <MoreTools lang={lang} allSizes={slug.startsWith('compress-video-to-')} />
 </Layout>
