@@ -57,6 +57,7 @@ const schema = [
   </section>
 
   <div class="mx-auto flex max-w-6xl flex-col gap-28 px-5 pt-44 pb-28 sm:px-8 sm:pt-40">
+    <slot name="after-compressor" />
     <section aria-labelledby="steps-title" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
       <h2 id="steps-title" class="text-4xl font-bold sm:text-5xl">{t.stepsTitle}</h2>
       <ol class="flex flex-col">

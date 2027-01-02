@@ -76,19 +76,19 @@ const en = {
   messages: MESSAGES_EN,
 
   home: {
-    title: 'Video Compressor: Free Online, No Sign-up, No Watermark',
+    title: 'Free Online Video Compressor – No Upload, No Watermark',
     description:
-      'Compress MP4, MOV, MKV and WebM for free in your browser. Your video stays on your device. Choose a target below Discord’s 20 MB free upload limit.',
+      'Compress MP4, MOV, MKV and WebM videos in your browser for free. Choose a target file size for a form, email or Discord. No video upload, sign-up or watermark.',
     browserRequirements: 'Requires a browser with WebCodecs, such as Chrome or Edge.',
     heroAria: 'Compress a video',
     heroLabel: 'Free online video compressor',
     heroTitle: 'Make big videos small.',
     heroIntro:
-      'Compress video right in your browser, for Discord, email or anywhere with a size limit. Nothing you upload is stored, and there is no sign-up or watermark.',
+      'Shrink a video without uploading it. Pick a quality or set a target file size and save an MP4 on your device. No sign-up or watermark.',
     stepsTitle: 'Three steps. No account.',
     steps: [
       { title: 'Add your video', body: 'Drop it in, paste it, or choose a file. It opens right here in your browser.' },
-      { title: 'Choose how small', body: 'Pick a quality, or tell us the file size you need.' },
+      { title: 'Choose how small', body: 'Pick a quality or choose “Hit a file size” and set a target below your upload limit.' },
       { title: 'Download it', body: 'Check the preview and the new size, then save the smaller video.' },
     ],
     whyTitle: 'Made for people who just want a smaller file.',
@@ -147,14 +147,14 @@ const en = {
       {
         title: 'Formats and devices',
         body: [
-          'You can add MP4, MOV, MKV and WebM files, which covers video from iPhones, Android phones, screen recorders, cameras and most downloads. The compressed file is always an MP4 with H.264 video, which plays almost everywhere: Windows, Mac, iPhone, Android, Discord, WhatsApp and social media. If your device can make H.265 video, you will also see that option for even smaller files, though some players can’t open H.265. Older formats such as AVI, WMV and FLV are not supported yet.',
+          'You can add MP4, MOV, MKV and WebM files, which covers video from iPhones, Android phones, screen recorders, cameras and most downloads. The default output is an MP4 with H.264 video for broad playback support. If your device can make H.265 video, you will also see that option for even smaller files, though some players can’t open H.265. Older formats such as AVI, WMV and FLV are not supported yet.',
           'The compressor uses WebCodecs, a feature of modern browsers, and works best in Chrome and Edge. If your browser can’t compress video, the page tells you so up front instead of failing halfway.',
         ],
       },
       {
         title: 'Why use EZ Video Compressor',
         body: [
-          'When you just need a smaller file, a video compressor shouldn’t ask for an account, an upload or a subscription. EZ Video Compressor is a free video compressor online that keeps your video private, lets you aim for an exact size, and gives you a clean MP4 with no watermark. Drop a video in at the top of this page to try it.',
+          'You can make a smaller MP4 without uploading footage to a server. If the original already fits and plays on the receiving device, keep it to avoid losing detail.',
         ],
       },
     ],
@@ -169,8 +169,8 @@ const en = {
         a: 'It lowers the amount of data used for each second of video, and can also lower the resolution or frame rate. That turns a large file into a smaller one that is quicker to upload, send by email or chat, and store on your phone or computer.',
       },
       {
-        q: 'What is the best free video compressor?',
-        a: 'The best one is the one that gets your file small enough without spoiling it, and without catches. EZ Video Compressor is free, adds no watermark, needs no account, sets no size limit and never uploads your video, because it compresses on your own device. You can aim for an exact file size, which most free tools can’t do.',
+        q: 'How do I compress a video to a specific file size?',
+        a: 'Add your video, choose “Hit a file size” and enter a target in MB. For example, try 9.5 MB for a 10 MB limit. The result can vary, so check the download. If it is too large, lower the target and compress the original again.',
       },
       {
         q: 'How do I use this video compressor, step by step?',

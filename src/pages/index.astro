@@ -1,5 +1,66 @@
 ---
 import HomePage from '../components/pages/HomePage.astro';
+import { englishOnlyTools, pages } from '../lib/useCases';
+
+// The first preset on each size page is its direct upload target.
+const limits = englishOnlyTools.flatMap(({ slug }) => {
+  if (!slug.startsWith('compress-video-to-')) return [];
+  const preset = pages[slug].limits?.[0];
+  return preset?.limit ? [{ slug, limit: preset.limit, target: preset.aimMB }] : [];
+});
 ---
 
-<HomePage lang="en" />
+<HomePage lang="en">
+  <nav slot="after-compressor" id="upload-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title" class="text-4xl font-bold sm:text-5xl">Choose your upload limit</h2>
+    <p class="mt-4 text-muted">Pick a limit to open a compressor with a preset target. Already added a video? Choose “Hit a file size” above and enter the suggested target.</p>
+    <ul class="mt-6">
+      {limits.map(({ slug, limit, target }) => (
+        <li>
+          <a href={'/' + slug + '/'}>
+            <span class="font-display text-2xl font-bold text-cobalt dark:text-butter"><span class="sr-only">Compress video under </span>{limit}</span>
+            <span class="text-sm text-muted">Aim for {target} MB</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12h16m-7-7 7 7-7 7" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-sm text-muted">Check the final size before sending. For a limit on the whole message, use the <a class="font-semibold text-cobalt underline dark:text-butter" href="/email-video-compressor/#attachment-calculator">email attachment calculator</a>.</p>
+    <style is:inline>
+      #upload-limits ul {
+        display: grid;
+        gap: .75rem;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      #upload-limits li a {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--card);
+      }
+      #upload-limits li a:is(:hover, :focus-visible) {
+        border-color: var(--focus);
+      }
+      #upload-limits li a > span:last-of-type { grid-column: 1 / -1; }
+      #upload-limits svg {
+        grid-area: 1 / 2;
+        color: var(--focus);
+      }
+      @media (max-width: 50rem) {
+        #upload-limits ul { grid-template-columns: 1fr; }
+        #upload-limits li a {
+          grid-template-columns: 1fr auto auto;
+          column-gap: .75rem;
+          padding: .75rem 1rem;
+        }
+        #upload-limits li a > span:last-of-type { grid-column: 2; }
+        #upload-limits svg { grid-area: 1 / 3; }
+      }
+    </style>
+  </nav>
+</HomePage>
