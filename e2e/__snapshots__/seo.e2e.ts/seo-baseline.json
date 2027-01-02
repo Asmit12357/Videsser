@@ -318,8 +318,8 @@
   "/compress-mov-to-mp4/": {
     "status": 200,
     "lang": "en",
-    "title": "Compress MOV to MP4 | EZ Video Compressor",
-    "description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
+    "title": "Compress iPhone MOV to MP4 Online | EZ Video Compressor",
+    "description": "Convert and compress iPhone or Mac MOV videos to MP4 without uploading. Check H.264 and HEVC support, choose a smaller file size and save a local copy.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/compress-mov-to-mp4/",
     "alternates": [
@@ -338,8 +338,8 @@
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
       "og:locale:alternate": "it_IT",
-      "og:title": "Compress MOV to MP4 | EZ Video Compressor",
-      "og:description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
+      "og:title": "Compress iPhone MOV to MP4 Online | EZ Video Compressor",
+      "og:description": "Convert and compress iPhone or Mac MOV videos to MP4 without uploading. Check H.264 and HEVC support, choose a smaller file size and save a local copy.",
       "og:url": "https://ezvideocompressor.com/compress-mov-to-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -347,8 +347,8 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compress MOV to MP4 | EZ Video Compressor",
-      "twitter:description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
+      "twitter:title": "Compress iPhone MOV to MP4 Online | EZ Video Compressor",
+      "twitter:description": "Convert and compress iPhone or Mac MOV videos to MP4 without uploading. Check H.264 and HEVC support, choose a smaller file size and save a local copy.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
@@ -362,20 +362,26 @@
       "it_IT"
     ],
     "headings": [
-      "H1 Compress MOV to MP4 Turn your MOV into a smaller MP4.",
+      "H1 Compress iPhone MOV to MP4 Online Shrink a MOV for sharing.",
+      "H2 Can this browser convert my MOV?",
+      "H3 What if my iPhone video won’t open?",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
       "H3 Save your video",
       "H2 What to expect.",
+      "H3 What changed in the conversion?",
       "H3 MOV is a container",
       "H3 Convert the footage, not the filename",
-      "H2 Compress MOV to MP4 FAQ",
+      "H2 Compress iPhone MOV to MP4 Online FAQ",
       "H2 Compress video for…",
       "H2 Tools"
     ],
     "links": [
       "#main",
+      "#mov-help",
+      "#mov-support",
+      "#tool",
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
@@ -396,7 +402,8 @@
       "/private-video-compressor/",
       "/pt/compress-mov-to-mp4/",
       "/terms/",
-      "/whatsapp-video-compressor/"
+      "/whatsapp-video-compressor/",
+      "https://support.apple.com/en-us/116944"
     ],
     "structuredData": [
       {
@@ -422,9 +429,9 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Compress MOV to MP4",
+        "name": "Compress iPhone MOV to MP4 Online",
         "url": "https://ezvideocompressor.com/compress-mov-to-mp4/",
-        "description": "Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.",
+        "description": "Convert and compress iPhone or Mac MOV videos to MP4 without uploading. Check H.264 and HEVC support, choose a smaller file size and save a local copy.",
         "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -453,7 +460,7 @@
             "name": "Which setting keeps more detail?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Start with Balanced MP4. Use the size target if an upload limit matters more. Encoding again can lose detail, so keep your original."
+              "text": "Choose Best quality for more detail. Use the size target if an upload limit matters more. Encoding again can lose detail, so keep your original."
             }
           },
           {
@@ -487,7 +494,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Compress MOV to MP4",
+            "name": "Compress iPhone MOV to MP4 Online",
             "item": "https://ezvideocompressor.com/compress-mov-to-mp4/"
           }
         ]
@@ -497,8 +504,8 @@
   "/compress-mp4/": {
     "status": 200,
     "lang": "en",
-    "title": "Compress MP4 Free Online, No Upload | EZ Video Compressor",
-    "description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+    "title": "Compress MP4 Online Free, No Upload | EZ Video Compressor",
+    "description": "Reduce MP4 file size in your browser for free. Choose a target for your upload limit or compare video quality settings. No upload, account or watermark.",
     "robots": "index, follow, max-image-preview:large",
     "canonical": "https://ezvideocompressor.com/compress-mp4/",
     "alternates": [],
@@ -506,8 +513,8 @@
       "og:type": "website",
       "og:site_name": "EZ Video Compressor",
       "og:locale": "en_US",
-      "og:title": "Compress MP4 Free Online, No Upload | EZ Video Compressor",
-      "og:description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+      "og:title": "Compress MP4 Online Free, No Upload | EZ Video Compressor",
+      "og:description": "Reduce MP4 file size in your browser for free. Choose a target for your upload limit or compare video quality settings. No upload, account or watermark.",
       "og:url": "https://ezvideocompressor.com/compress-mp4/",
       "og:image": "https://ezvideocompressor.com/og.png",
       "og:image:type": "image/png",
@@ -515,33 +522,39 @@
       "og:image:height": "630",
       "og:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser",
       "twitter:card": "summary_large_image",
-      "twitter:title": "Compress MP4 Free Online, No Upload | EZ Video Compressor",
-      "twitter:description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+      "twitter:title": "Compress MP4 Online Free, No Upload | EZ Video Compressor",
+      "twitter:description": "Reduce MP4 file size in your browser for free. Choose a target for your upload limit or compare video quality settings. No upload, account or watermark.",
       "twitter:image": "https://ezvideocompressor.com/og.png",
       "twitter:image:alt": "EZ Video Compressor: a free online video compressor that runs in your browser"
     },
     "ogLocaleAlternates": [],
     "headings": [
-      "H1 Compress MP4 Free Online, No Upload Make your MP4 smaller.",
+      "H1 Compress MP4 Online Free, No Upload Make your MP4 smaller.",
+      "H2 What MP4 size should I aim for?",
       "H2 How to use it",
       "H3 Open your clip",
       "H3 Choose a setting",
       "H3 Save your video",
       "H2 What to expect.",
+      "H3 Which MP4 setting should I choose?",
       "H3 Why is my MP4 so large?",
       "H3 Keep text readable",
-      "H2 Compress MP4 Free Online, No Upload FAQ",
+      "H2 Compress MP4 Online Free, No Upload FAQ",
       "H2 Compress video for…",
       "H2 Tools"
     ],
     "links": [
       "#main",
+      "#mp4-target",
       "/",
       "/about/",
       "/compress-mov-to-mp4/",
       "/compress-mp4/",
       "/compress-video-to-10mb/",
       "/compress-video-to-25mb/",
+      "/compress-video-to-50mb/",
+      "/compress-video-to-5mb/",
+      "/compress-video-to-8mb/",
       "/contact/",
       "/de/",
       "/discord-video-compressor/",
@@ -582,9 +595,9 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Compress MP4 Free Online, No Upload",
+        "name": "Compress MP4 Online Free, No Upload",
         "url": "https://ezvideocompressor.com/compress-mp4/",
-        "description": "Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.",
+        "description": "Reduce MP4 file size in your browser for free. Choose a target for your upload limit or compare video quality settings. No upload, account or watermark.",
         "inLanguage": "en",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
@@ -610,10 +623,10 @@
           },
           {
             "@type": "Question",
-            "name": "Will my file stay in MP4 format?",
+            "name": "Can I compress an MP4 to a specific size?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The compressor saves a new MP4 and leaves your original alone."
+              "text": "Yes. Enter your upload limit in the target finder and choose Use this target. The encoder estimates the output size. If it runs over, lower the target and try again from the original."
             }
           },
           {
@@ -663,7 +676,7 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Compress MP4 Free Online, No Upload",
+            "name": "Compress MP4 Online Free, No Upload",
             "item": "https://ezvideocompressor.com/compress-mp4/"
           }
         ]

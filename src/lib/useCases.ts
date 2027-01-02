@@ -7,12 +7,12 @@ export const tools = [
   { slug: 'discord-video-compressor', title: 'Discord video compressor', label: 'Discord' },
   { slug: 'email-video-compressor', title: 'Email Video Compressor', label: 'Email' },
   { slug: 'whatsapp-video-compressor', title: 'WhatsApp Video Compressor', label: 'WhatsApp' },
-  { slug: 'compress-mov-to-mp4', title: 'Compress MOV to MP4', label: 'MOV to MP4' },
+  { slug: 'compress-mov-to-mp4', title: 'Compress iPhone MOV to MP4 Online', label: 'MOV to MP4' },
   { slug: 'private-video-compressor', title: 'Private Video Compressor', label: 'Private compression' },
 ] satisfies { slug: ToolSlug; title: string; label: string }[];
 
 export const englishOnlyTools = [
-  { slug: 'compress-mp4', title: 'Compress MP4 Free Online, No Upload', label: 'Compress MP4' },
+  { slug: 'compress-mp4', title: 'Compress MP4 Online Free, No Upload', label: 'Compress MP4' },
   { slug: 'compress-video-to-5mb', title: 'Compress Video to 5 MB Free', label: 'Compress to 5 MB', cap: 5 },
   { slug: 'compress-video-to-8mb', title: 'Compress Video to 8 MB Free', label: 'Compress to 8 MB', cap: 8 },
   { slug: 'compress-video-to-10mb', title: 'Compress Video to 10 MB Free', label: 'Compress to 10 MB' },
@@ -68,27 +68,28 @@ interface UseCase {
 }
 export const pages: Record<string, UseCase> = {
   'compress-mp4': {
-    description: 'Compress MP4 videos for free with WebCodecs in your browser. Reduce file size without uploading your video. No sign-up or watermark.',
+    description: 'Reduce MP4 file size in your browser for free. Choose a target for your upload limit or compare video quality settings. No upload, account or watermark.',
     headline: 'Make your MP4 smaller.',
-    intro: 'Start with Balanced MP4 for everyday clips. Choose a file size instead if you have an upload limit.',
+    intro: 'Compress an MP4 on your device. Keep more detail for a presentation, make a smaller copy for chat or set a target for a form.',
     balanced: true,
-    steps: ['Choose the original MP4 on your device.', 'Keep H.264 for broad playback support and choose a quality setting.', 'Preview a busy scene before downloading the smaller MP4.'],
+    steps: ['Choose the original MP4 on your device.', 'Choose a quality preset or use Hit a file size for a specific limit. Keep H.264 for broad playback support.', 'Download the MP4 and compare a busy scene with the original. Check the file size before attaching it.'],
     reference: {
-      caption: 'How bitrate affects the size of a one-minute MP4',
-      columns: ['Total bitrate', 'Approximate size', 'Example'],
+      caption: 'MP4 quality comparison for the same two-second test clip in Chromium',
+      columns: ['Setting', 'Picture', 'File size'],
       rows: [
-        ['1 Mbps', '7.5 MB', 'A simple talking head clip'],
-        ['4 Mbps', '30 MB', 'A detailed screen recording'],
-        ['8 Mbps', '60 MB', 'A fast-moving sports clip'],
+        ['Original', '1080p', '1.56 MB'],
+        ['Balanced MP4', '360p', '132 KB'],
+        ['Best quality', '1080p', '1.42 MB'],
       ],
     },
     guidance: [
+      ['Which MP4 setting should I choose?', 'In the test above, Balanced MP4 reduced the file by about 92% and lowered the resolution. Best quality kept the 1080p dimensions and saved about 9%. These are decimal sizes for a synthetic animation. Your recording and browser will give different results.'],
       ['Why is my MP4 so large?', 'Multiply the average audio and video bitrate in megabits per second by the duration in seconds, then divide by eight to estimate megabytes. At 4 Mbps, a five-minute video takes about 150 MB.'],
       ['Keep text readable', 'Balanced usually reduces the picture to 360p. For small captions or slide decks, try Best quality and compare the same frame at full size.'],
     ],
     faqs: [
       { q: 'Can I compress MP4 without uploading it?', a: 'Yes. WebCodecs processes the video in your browser on your device.' },
-      { q: 'Will my file stay in MP4 format?', a: 'Yes. The compressor saves a new MP4 and leaves your original alone.' },
+      { q: 'Can I compress an MP4 to a specific size?', a: 'Yes. Enter your upload limit in the target finder and choose Use this target. The encoder estimates the output size. If it runs over, lower the target and try again from the original.' },
       { q: 'Why choose H.264?', a: 'Most phones, browsers and video players can play H.264 in an MP4 file.' },
       { q: 'Can I shrink an MP4 without losing quality?', a: 'Re-encoding can remove detail. Start with the original and compare the preview before sharing.' },
       { q: 'Why won’t my MP4 open?', a: 'MP4 is a container. Your browser needs a decoder for the video inside it. Try another device if the codec is unsupported.' },
@@ -292,18 +293,28 @@ export const pages: Record<string, UseCase> = {
     ],
   },
   'compress-mov-to-mp4': {
-    description: 'Convert a supported iPhone or Mac MOV to a smaller H.264 MP4 in your browser. Choose a quality preset or target size and keep the original on your device.',
-    headline: 'Turn your MOV into a smaller MP4.',
-    intro: 'Open an iPhone or Mac recording and export an H.264 MP4. The original stays on your device.',
+    description: 'Convert and compress iPhone or Mac MOV videos to MP4 without uploading. Check H.264 and HEVC support, choose a smaller file size and save a local copy.',
+    headline: 'Shrink a MOV for sharing.',
+    intro: 'Open a supported MOV from your iPhone or Mac and save an H.264 MP4 for sharing. Your browser processes the recording on this device.',
     balanced: true, limits: [{ label: 'Under 20 MB', aimMB: 18 }],
     steps: ['Choose a MOV your browser can decode.', 'Leave Balanced MP4 selected, or switch to file size for Under 20 MB or Another size.', 'Download the MP4 and test it on the device that will play it.'],
+    reference: {
+      caption: 'MOV to MP4 conversion test with a two-second 360p clip in Chromium',
+      columns: ['Setting', 'Format', 'File size'],
+      rows: [
+        ['Original', 'MOV', '416 KB'],
+        ['Balanced MP4', 'MP4', '160 KB'],
+        ['Best quality', 'MP4', '211 KB'],
+      ],
+    },
     guidance: [
+      ['What changed in the conversion?', 'Both exports kept the 360p dimensions, H.264 video and AAC audio. Re-encoding reduced the file size. These examples use decimal sizes from a synthetic clip. Converting efficient HEVC footage to H.264 can make the MP4 larger. If that happens, try Hit a file size with a target below the original size.'],
       ['MOV is a container', 'High resolution, high frame rates and high-bitrate formats such as ProRes can make Apple recordings large. MOV can also contain HEVC. A Windows or Android player needs the right decoder to play the video inside.'],
       ['Convert the footage, not the filename', 'Renaming .mov to .mp4 does not change the codec or reduce the size. The compressor decodes supported footage and encodes a new MP4 locally. H.264 is a good choice for sharing across devices.'],
     ],
     faqs: [
       { q: 'Can I convert every iPhone MOV?', a: 'Only if this browser and device can decode the source codec. If an HEVC or ProRes clip fails to open, try a compatible device or a desktop converter.' },
-      { q: 'Which setting keeps more detail?', a: 'Start with Balanced MP4. Use the size target if an upload limit matters more. Encoding again can lose detail, so keep your original.' },
+      { q: 'Which setting keeps more detail?', a: 'Choose Best quality for more detail. Use the size target if an upload limit matters more. Encoding again can lose detail, so keep your original.' },
       { q: 'Why use H.264 instead of H.265?', a: 'H.264 MP4 works in more players. H.265 can save space but the recipient may need an extra decoder.' },
       { q: 'Does a large MOV need to upload first?', a: 'No. Your browser reads the local file. Device memory, disk space and codec support still limit which recordings will finish.' },
     ],

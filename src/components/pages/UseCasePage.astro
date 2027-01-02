@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Mp4Target from '../Mp4Target.astro';
+import MovSupport from '../MovSupport.astro';
 import FileSizeCheck from '../FileSizeCheck.astro';
 import WhatsAppTime from '../WhatsAppTime.astro';
 import EmailBudget from '../EmailBudget.astro';
@@ -37,6 +39,8 @@ const seoTitle = lang === 'en' && slug === 'email-video-compressor'
     ? 'Compress Video for WhatsApp Free | EZ Video Compressor'
     : title + ' | EZ Video Compressor';
 const { faqs } = page;
+const isMP4 = slug === 'compress-mp4';
+const isMOV = lang === 'en' && slug === 'compress-mov-to-mp4';
 const reference = lang === 'en' ? base?.reference : undefined;
 ---
 <Layout hero lang={lang} title={seoTitle} description={description} schema={useCaseSchema(Astro.site!, Astro.url.pathname, title, description, faqs, lang, copy?.home)}>
@@ -47,6 +51,8 @@ const reference = lang === 'en' ? base?.reference : undefined;
     </h1>
     <p class="mt-6 max-w-xl text-xl text-white/90">
       {page.intro}
+      {isMP4 && <a href="#mp4-target" class="mt-4 block font-semibold text-butter underline">Find a target for my upload limit</a>}
+      {isMOV && <a href="#mov-support" class="mt-4 block font-semibold text-butter underline">Check MOV compatibility</a>}
       {cap && <a href="#size-check" class="mt-4 block font-semibold text-butter underline">Check my file size</a>}
       {lang === 'en' && slug === 'whatsapp-video-compressor' && (
         <a href="#whatsapp-time" class="mt-4 block font-semibold text-butter underline">Compare upload times</a>
@@ -56,7 +62,7 @@ const reference = lang === 'en' ? base?.reference : undefined;
       )}
     </p>
     <div class="relative z-10 mt-10 -mb-28 sm:-mb-24">
-      <Compressor lang={lang} limits={page.limits} balancedMP4={page.balanced} targetNote={lang === 'en' ? base?.targetNote : undefined} />
+      <Compressor lang={lang} limits={page.limits} balancedMP4={page.balanced} showMovHelp={isMOV} targetNote={lang === 'en' ? base?.targetNote : undefined} />
     </div>
   </section>
 
@@ -90,6 +96,8 @@ const reference = lang === 'en' ? base?.reference : undefined;
       </section>
     )}
 
+    {isMP4 && <Mp4Target />}
+    {isMOV && <MovSupport />}
     {cap && <FileSizeCheck cap={cap} />}
     {reference && (
       <table class="w-full border-collapse text-left text-sm sm:text-base">

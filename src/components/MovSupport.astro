@@ -1,0 +1,56 @@
+<section aria-labelledby="mov-support" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+  <div class="min-w-0">
+    <h2 id="mov-support" class="text-4xl font-bold sm:text-5xl">Can this browser convert my MOV?</h2>
+    <p class="mt-4 max-w-prose text-muted">MOV is a container. Two iPhone videos with the same extension can use different codecs. Your browser needs to read the original video and write H.264 to create a widely playable MP4.</p>
+    <div id="mov-controls" hidden>
+      <button type="button" class="btn-primary mt-4" id="check-mov" aria-describedby="mov-hint">Check this browser</button>
+      <p class="mt-4 text-sm text-muted" id="mov-hint">This local check tests common 720p settings without opening your file. A 4K, HDR or ProRes recording may need different support.</p>
+      <div role="status" aria-atomic="true" id="mov-result"></div>
+    </div>
+  </div>
+  <div class="min-w-0">
+    <h3 id="mov-help" class="text-2xl font-semibold">What if my iPhone video won’t open?</h3>
+    <p class="mt-3 max-w-prose text-muted">Choose the recording in the <a href="#tool" class="font-semibold text-cobalt underline dark:text-butter">MOV converter</a> to check the actual file. If the browser can’t read HEVC, try another device or make an H.264 copy first.</p>
+    <ol class="mt-4 flex flex-col gap-4">
+      <li><strong>1. On a Mac,</strong> open the original in QuickTime Player. Choose File → Export As and select a resolution.</li>
+      <li><strong>2. Choose Greater Compatibility (H.264)</strong> if available, or deselect HEVC. Save a copy and keep the original.</li>
+      <li><strong>3. Open the copy here.</strong> Leave H.264 selected, compress and play the MP4 to check the picture and sound.</li>
+    </ol>
+    <p class="mt-4 max-w-prose text-muted">For future recordings on a supported iPhone, choose Settings → Camera → Formats → Most Compatible. This leaves existing clips unchanged. See <a href="https://support.apple.com/en-us/116944" class="font-semibold text-cobalt underline dark:text-butter">Apple’s HEVC guide</a>.</p>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const button = document.getElementById('check-mov');
+    const result = document.getElementById('mov-result');
+    async function check(api, config) {
+      if (!api?.isConfigSupported) return 'Check unavailable';
+      try {
+        const { supported } = await api.isConfigSupported(config);
+        return supported ? 'Supported' : 'Unsupported';
+      } catch {
+        return 'Check unavailable';
+      }
+    }
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      result.textContent = 'Checking video support…';
+      const h264 = 'avc1.42001f';
+      const input = { codedWidth: 1280, codedHeight: 720 };
+      const statuses = await Promise.all([
+        check(window.VideoDecoder, { ...input, codec: h264 }),
+        check(window.VideoDecoder, { ...input, codec: 'hvc1.1.6.L93.B0' }),
+        check(window.VideoEncoder, { codec: h264, width: 1280, height: 720, bitrate: 2000000, framerate: 30 }),
+      ]);
+      const labels = ['Read H.264', 'Read HEVC Main', 'Write H.264'];
+      result.replaceChildren(...statuses.map((status, index) => {
+        const line = document.createElement('p');
+        line.className = 'mt-2 font-medium';
+        line.textContent = labels[index] + ' · ' + status;
+        return line;
+      }));
+      button.disabled = false;
+    });
+    document.getElementById('mov-controls').hidden = false;
+  })();
+</script>

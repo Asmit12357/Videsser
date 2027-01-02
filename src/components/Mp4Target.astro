@@ -1,0 +1,84 @@
+---
+import { englishOnlyTools, pages } from '../lib/useCases';
+
+// Keep the links and recommendations aligned with the individual upload tools.
+const targets = englishOnlyTools.flatMap(({ slug }) => {
+  if (!slug.startsWith('compress-video-to-')) return [];
+  const preset = pages[slug].limits?.[0];
+  if (!preset?.limit) return [];
+  return [{ slug, limit: preset.limit, aimMB: preset.aimMB }];
+});
+---
+<section aria-labelledby="mp4-target" class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+  <div class="min-w-0">
+    <h2 id="mp4-target" class="text-4xl font-bold sm:text-5xl">What MP4 size should I aim for?</h2>
+    <p class="mt-4 max-w-prose text-muted">If a form sets a maximum, aim a little below it. If there’s no limit, start with Balanced MP4 for a smaller file or Best quality for fine detail.</p>
+    <p class="mt-4 max-w-prose text-muted">Already below the limit? Keep the original if it plays on the receiving device.</p>
+  </div>
+  <div class="min-w-0">
+    <div id="mp4-controls" hidden>
+      <label class="font-medium">Upload limit (MB)
+        <input class="field" id="mp4-limit" type="number" min="1" step="any" required inputmode="decimal" value="10" aria-describedby="mp4-hint" />
+      </label>
+      <p class="mt-2 text-sm text-muted" id="mp4-hint">Enter the maximum for one video. This sets a target without starting compression.</p>
+      <p class="mt-4 font-display text-2xl font-semibold tabular" id="mp4-result" role="status"></p>
+      <button type="button" class="btn-primary mt-4" id="mp4-apply">Use this target</button>
+    </div>
+    <table class="mt-6 w-full border-collapse text-left">
+      <caption class="mb-3 text-left text-sm text-muted">MP4 targets for common upload limits</caption>
+      <thead><tr class="border-b-2 border-cobalt dark:border-butter">
+        <th scope="col" class="py-3 pr-3">Size guide</th><th scope="col" class="py-3">Aim for</th>
+      </tr></thead>
+      <tbody id="mp4-targets">
+        {targets.map(({ slug, limit, aimMB }) => (
+          <tr class="border-b border-line" data-limit={parseFloat(limit)} data-aim={aimMB}>
+            <th scope="row" class="py-3 pr-3"><a href={'/' + slug + '/'} class="font-semibold text-cobalt underline dark:text-butter">Under {limit}</a></th>
+            <td class="py-3">{aimMB} MB</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="mt-4 max-w-prose text-muted">The compressor counts 1,048,576 bytes per MB. Some forms count only 1,000,000. For limits outside this table, we take 90% of your entry and round down to a tenth. Check the downloaded size before submitting.</p>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const input = document.getElementById('mp4-limit');
+    const apply = document.getElementById('mp4-apply');
+    const result = document.getElementById('mp4-result');
+    const tool = document.getElementById('tool');
+    const presets = new Map(Array.from(document.querySelectorAll('#mp4-targets tr'),
+      row => [Number(row.dataset.limit), Number(row.dataset.aim)]));
+
+    function suggest() {
+      const limit = input.valueAsNumber;
+      const target = presets.get(limit) ?? Math.floor(limit * 9) / 10;
+      const valid = input.checkValidity() && Number.isSafeInteger(Math.ceil(target * 1024 ** 2));
+      input.setAttribute('aria-invalid', String(!valid));
+      apply.disabled = !valid;
+      result.textContent = valid ? 'Aim for ' + target + ' MB.' : 'Enter a valid upload limit of at least 1 MB.';
+      return target;
+    }
+
+    input.addEventListener('input', suggest);
+    apply.addEventListener('click', () => {
+      const target = suggest();
+      if (apply.disabled) return;
+      if (!['idle', 'ready'].includes(tool.dataset.state)) {
+        result.textContent = 'Return to the video settings before changing the target.';
+        return;
+      }
+      const size = tool.querySelector('#target-size');
+      tool.querySelector('input[name="mode"][value="target"]').click();
+      tool.querySelector('#target-unit').value = 'MB';
+      size.value = String(target);
+      size.dispatchEvent(new Event('input', { bubbles: true }));
+      result.textContent = 'Target set to ' + target + ' MB.';
+      const next = tool.dataset.state === 'idle' ? tool.querySelector('input[type="file"]') : size;
+      next.focus({ preventScroll: true });
+      tool.scrollIntoView({ block: 'start' });
+    });
+    suggest();
+    document.getElementById('mp4-controls').hidden = false;
+  })();
+</script>

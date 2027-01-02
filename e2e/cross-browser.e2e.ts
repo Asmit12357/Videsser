@@ -4,12 +4,12 @@ import { compress, download, el, fixture, pick, tool, waitReady, watch } from '.
 
 // Runs in Playwright's own Firefox and WebKit (`npm run test:cross`). They are the real engines,
 // emulated on this computer, not the browsers people install: Playwright's WebKit for Windows has no
-// WebCodecs, while Safari on a Mac or an iPhone does. So WebKit here checks the pages and the plain
-// "can't compress" message, and Firefox also compresses a clip. BROWSER-CHECKLIST.md covers real devices.
+// WebCodecs, while the Linux build includes them. Exercise the actual MP4 export where available and the plain
+// "can't compress" message otherwise. BROWSER-CHECKLIST.md covers real devices.
 
 const NOT_VIDEO = "That doesn't look like a video. Choose an MP4, MOV, MKV or WebM file.";
 const NO_SUPPORT = "This browser can't compress video yet. Try the latest Chrome, Edge, Safari or Firefox on a computer.";
-const PAGES = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/es/', '/ja/', '/no-such-page'];
+const PAGES = ['/', '/discord-video-compressor/', '/compress-mp4/', '/compress-mov-to-mp4/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/es/', '/ja/', '/no-such-page'];
 
 for (const path of PAGES) {
   test(`${path} loads cleanly and fits a phone and a desktop`, async ({ page }) => {
@@ -64,7 +64,7 @@ test('the tool compresses, or says plainly that this browser cannot', async ({ p
   const webCodecs = await page.evaluate(() => typeof VideoEncoder !== 'undefined' && typeof VideoDecoder !== 'undefined');
   testInfo.annotations.push({ type: 'WebCodecs', description: String(webCodecs) });
   // Recorded on purpose, so a change in either engine shows up here rather than going unnoticed.
-  expect(webCodecs).toBe(browserName !== 'webkit');
+  expect(webCodecs).toBe(browserName !== 'webkit' || process.platform !== 'win32');
 
   if (!webCodecs) {
     await expect(tool(page)).toHaveAttribute('data-state', 'error');
@@ -97,4 +97,22 @@ test('the tool compresses, or says plainly that this browser cannot', async ({ p
   expect(log.pageErrors).toEqual([]);
   expect(log.sent).toEqual([]);
   expect(log.external).toEqual([]);
+});
+
+test('MP4 suggestions and MOV checks work without sharing a video', async ({ page }) => {
+  const log = await watch(page);
+  await page.goto('/compress-mp4/');
+  await page.locator('#mp4-limit').fill('25');
+  await expect(page.locator('#mp4-result')).toHaveText('Aim for 22 MB.');
+  if (await tool(page).getAttribute('data-state') === 'idle') {
+    await page.locator('#mp4-apply').click();
+    await expect(page.locator('#target-size')).toHaveValue('22');
+  }
+  await page.goto('/compress-mov-to-mp4/');
+  await page.locator('#check-mov').click();
+  await expect(page.locator('#mov-result p')).toHaveCount(3);
+  await expect(page.locator('#mov-result')).toContainText('Read HEVC Main');
+  expect(log.sent).toEqual([]);
+  expect(log.external).toEqual([]);
+  expect(log.pageErrors).toEqual([]);
 });

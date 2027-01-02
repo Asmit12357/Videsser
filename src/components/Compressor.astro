@@ -11,11 +11,12 @@ interface Props {
    */
   limits?: { label: string; limit?: string; aimMB: number }[];
   targetNote?: string;
+  showMovHelp?: boolean;
   balancedMP4?: boolean;
   lang?: Lang;
 }
 
-const { limits, targetNote, balancedMP4 = false, lang = DEFAULT_LANG } = Astro.props;
+const { limits, targetNote, showMovHelp, balancedMP4 = false, lang = DEFAULT_LANG } = Astro.props;
 const { tool: t, messages } = dict(lang);
 const presets = Object.entries(PRESETS).map(([id, preset]) => [id, { ...preset, ...t.presets[id as PresetId] }] as const);
 const [orBefore, orFile, orAfter] = marked(t.orChoose);
@@ -277,6 +278,7 @@ const units = messages.units.split(' ');
   <div data-panel="error" hidden class="flex flex-col items-start gap-5 py-6">
     <p class="font-display text-3xl font-bold">{t.failed}</p>
     <p class="max-w-xl text-lg" data-el="errorMessage"></p>
+    {showMovHelp && <a class="font-semibold text-cobalt underline dark:text-butter" href="#mov-help">Get help opening an iPhone MOV</a>}
     <div class="flex flex-wrap gap-3">
       <button type="button" class="btn-primary" data-action="adjust">{t.tryAgain}</button>
       <button type="button" class="btn-quiet" data-action="another">{t.chooseAnother}</button>

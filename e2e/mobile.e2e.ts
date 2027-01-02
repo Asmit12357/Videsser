@@ -92,7 +92,7 @@ for (const [name, device] of Object.entries(SCREENS)) {
     if (device) test.use(device);
 
     const translated = TRANSLATED_LANGS.flatMap((lang) => [...TRANSLATED_PAGES.map((page) => localePath(lang, page)), `/${lang}/404.html`]);
-    for (const path of ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html', ...translated]) {
+    for (const path of ['/', '/discord-video-compressor/', '/compress-mp4/', '/compress-mov-to-mp4/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html', ...translated]) {
       test(`${path} fits the screen`, async ({ page }) => {
         await page.goto(path);
         await expectNoSidewaysScroll(page);

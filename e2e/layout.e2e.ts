@@ -7,7 +7,7 @@ import { choose, el, encoder, fixture, hookEncoder, openTool, pick, tool, waitRe
 // This is the browser resizing its window, not a real device; mobile.e2e.ts adds touch and phone screens.
 
 const WIDTHS = [320, 375, 390, 768, 1024, 1440];
-const ENGLISH = ['/', '/discord-video-compressor/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html'];
+const ENGLISH = ['/', '/discord-video-compressor/', '/compress-mp4/', '/compress-mov-to-mp4/', '/how-it-works/', '/about/', '/contact/', '/privacy/', '/terms/', '/no-such-page', '/500.html'];
 
 /**
  * Everything that makes a layout unusable: sideways scrolling, controls off the edge or covered by
